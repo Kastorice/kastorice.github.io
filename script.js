@@ -1,181 +1,156 @@
-(function() {
-    const signatureTextEl = document.getElementById('signatureText');
-    const cursorEl = document.getElementById('signatureCursor');
+(() => {
+  const chapters = [
+    ['home','序幕','OVERTURE'], ['about','关于','PROFILE'],
+    ['skills','技能','TOOLKIT'], ['projects','项目','PROJECTS'],
+    ['experience','经历','TIMELINE'], ['articles','文章','WRITING'],
+    ['contact','联系','CONTACT']
+  ];
+  const dialog = document.querySelector('#index-panel');
+  const track = document.querySelector('#track');
+  const links = document.querySelector('#index-links');
+  const sections = chapters.map(([id]) => document.getElementById(id));
+  const motion = document.getElementById('motion');
+  const sound = document.getElementById('sound');
+  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let motionOn = !systemMotion.matches;
+  let manualMotion = false;
+  let audioContext;
+  let soundOn = false;
+  let pulseTimer;
+  let current = -1;
+  let updateFrame = 0;
+  const pad = (number, size = 2) => String(number).padStart(size, '0');
+  const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, {detail}));
 
-    const signaturePool = [
-        "Crafting ideas, one block at a time.",
-        "Exploring the vast world of code.",
-        "Building bridges between pixels and reality.",
-        "Every adventure begins with a single block.",
-        "Mining deep into the caverns of creativity.",
-        "Redstone circuits and digital dreams.",
-        "From spawn point to far lands.",
-        "Crafting table of thoughts and stories.",
-        "In the realm of infinite possibilities.",
-        "Where imagination meets persistence.",
-        "Pixel by pixel, building my world.",
-        "Surviving and thriving in the code biome.",
-        "Enchanting the web with crafted designs.",
-        "Beyond the blocks, into the bytes.",
-    ];
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        signatureTextEl.textContent = signaturePool[0];
-        cursorEl.hidden = true;
-        return;
+  chapters.forEach(([id,label,en], index) => {
+    const tick = document.createElement('a');
+    tick.href = '#' + id;
+    tick.setAttribute('aria-label', label);
+    tick.title = label;
+    track.append(tick);
+    const item = tick.cloneNode();
+    item.removeAttribute('aria-label');
+    for (const [tag, text] of [['small', pad(index+1)], ['b',label], ['em',en]]) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      item.append(node);
     }
+    item.addEventListener('click', () => dialog.close());
+    links.append(item);
+  });
 
-    function shuffleArray(arr) {
-        const shuffled = arr.slice();
-        for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        return shuffled;
-    }
-
-    let shuffledPool = shuffleArray(signaturePool);
-    let poolIndex = 0;
-    let currentText = '';
-    let isTyping = false;
-    let isDeleting = false;
-    let isPausing = false;
-    let charIndex = 0;
-    let timeoutId = null;
-
-    const TYPE_SPEED = 55;
-    const DELETE_SPEED = 25;
-    const PAUSE_AFTER_TYPE = 2200;
-    const PAUSE_AFTER_DELETE = 350;
-
-    function getNextSignature() {
-        if (poolIndex >= shuffledPool.length) {
-            shuffledPool = shuffleArray(signaturePool);
-            poolIndex = 0;
-            if (shuffledPool[0] === currentText && shuffledPool.length > 1) {
-                [shuffledPool[0], shuffledPool[1]] = [shuffledPool[1], shuffledPool[0]];
-            }
-        }
-        const next = shuffledPool[poolIndex];
-        poolIndex++;
-        return next;
-    }
-
-    function typeCharacter() {
-        if (isPausing || isDeleting) return;
-        if (charIndex < currentText.length) {
-            charIndex++;
-            signatureTextEl.textContent = currentText.substring(0, charIndex);
-            cursorEl.style.display = 'inline-block';
-            timeoutId = setTimeout(typeCharacter, TYPE_SPEED);
-        } else {
-            isTyping = false;
-            isPausing = true;
-            cursorEl.style.display = 'inline-block';
-            timeoutId = setTimeout(startDeleting, PAUSE_AFTER_TYPE);
-        }
-    }
-
-    function deleteCharacter() {
-        if (isPausing || isTyping) return;
-        if (charIndex > 0) {
-            charIndex--;
-            signatureTextEl.textContent = currentText.substring(0, charIndex);
-            cursorEl.style.display = 'inline-block';
-            timeoutId = setTimeout(deleteCharacter, DELETE_SPEED);
-        } else {
-            isDeleting = false;
-            signatureTextEl.textContent = '';
-            cursorEl.style.display = 'inline-block';
-            timeoutId = setTimeout(startTyping, PAUSE_AFTER_DELETE);
-        }
-    }
-
-    function startDeleting() {
-        isPausing = false;
-        isDeleting = true;
-        cursorEl.style.display = 'inline-block';
-        deleteCharacter();
-    }
-
-    function startTyping() {
-        currentText = getNextSignature();
-        charIndex = 0;
-        isTyping = true;
-        isDeleting = false;
-        isPausing = false;
-        signatureTextEl.textContent = '';
-        cursorEl.style.display = 'inline-block';
-        typeCharacter();
-    }
-
-    function clearAllTimers() {
-        if (timeoutId) {
-            clearTimeout(timeoutId);
-            timeoutId = null;
-        }
-    }
-
-    const heroSection = document.querySelector('.hero');
-    let isHeroVisible = true;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !isHeroVisible) {
-                isHeroVisible = true;
-                isTyping = false;
-                isDeleting = false;
-                isPausing = false;
-                charIndex = 0;
-                clearAllTimers();
-                signatureTextEl.textContent = '';
-                cursorEl.style.display = 'inline-block';
-                timeoutId = setTimeout(startTyping, 400);
-            } else if (!entry.isIntersecting && isHeroVisible) {
-                isHeroVisible = false;
-                clearAllTimers();
-                isTyping = false;
-                isDeleting = false;
-                isPausing = false;
-            }
-        });
-    }, { threshold: 0.2 });
-
-    if (heroSection) {
-        observer.observe(heroSection);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden && isHeroVisible) {
-            clearAllTimers();
-            isTyping = false;
-            isDeleting = false;
-            isPausing = false;
-        } else if (!document.hidden && isHeroVisible && !isTyping && !isDeleting && !isPausing) {
-            const currentLength = signatureTextEl.textContent.length;
-            if (currentLength === 0) {
-                timeoutId = setTimeout(startTyping, 300);
-            } else if (currentLength === (currentText || '').length && currentText) {
-                isPausing = true;
-                timeoutId = setTimeout(startDeleting, PAUSE_AFTER_TYPE);
-            }
-        }
+  function sync() {
+    updateFrame = 0;
+    const margin = innerHeight * .4;
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top <= margin) index = i;
     });
-
-    function initTypewriter() {
-        clearAllTimers();
-        signatureTextEl.textContent = '';
-        cursorEl.style.display = 'inline-block';
-        charIndex = 0;
-        isTyping = false;
-        isDeleting = false;
-        isPausing = false;
-        currentText = '';
-        shuffledPool = shuffleArray(signaturePool);
-        poolIndex = 0;
-        timeoutId = setTimeout(startTyping, 500);
+    const maximum = Math.max(1, document.documentElement.scrollHeight-innerHeight);
+    const progress = Math.max(0,Math.min(1,scrollY/maximum));
+    if (progress > .999) index = chapters.length - 1;
+    if (index !== current) {
+      const previous = current;
+      current = index;
+      const [id,label] = chapters[index];
+      if (previous >= 0 && motionOn && !dialog.open && !document.body.classList.contains('in-cockpit')) {
+        const cut = document.querySelector('.chapter-cut');
+        cut.firstElementChild.textContent=pad(index+1)+' / '+chapters[index][2];
+        cut.classList.remove('crossing');
+        void cut.offsetWidth;
+        cut.classList.add('crossing');
+      }
+      document.getElementById('current-no').textContent = pad(index+1);
+      document.getElementById('current-name').textContent = label;
+      document.querySelector('.transport-chapter').href = '#' + id;
+      [...track.children].forEach((tick,i) => {
+        if (i === index) tick.setAttribute('aria-current','location');
+        else tick.removeAttribute('aria-current');
+        tick.toggleAttribute('data-past', i < index);
+      });
     }
+    document.getElementById('progress').textContent = pad(Math.round(progress*100),3)+'%';
+  }
+  function scheduleSync() { if (!updateFrame) updateFrame=requestAnimationFrame(sync); }
+  addEventListener('scroll',scheduleSync,{passive:true});
+  addEventListener('resize',scheduleSync);
+  new ResizeObserver(scheduleSync).observe(document.body);
+  sync();
 
-    initTypewriter();
+  function setMotion(on) {
+    motionOn=on;
+    motion.setAttribute('aria-pressed',String(on));
+    motion.querySelector('.motion-glyph').textContent=on?'Ⅱ':'▷';
+    motion.setAttribute('aria-label',on?'暂停动态效果':'恢复动态效果');
+    document.body.classList.toggle('still',!on);
+    emit('stage-motion',on);
+  }
+  motion.onclick=()=>{manualMotion=true;setMotion(!motionOn);};
+  systemMotion.addEventListener('change', e=>{if(!manualMotion)setMotion(!e.matches);});
+  setMotion(motionOn);
+  function tone(from, to, duration, type='sine') {
+    if (!soundOn || audioContext?.state!=='running') return;
+    const time = audioContext.currentTime;
+    const osc = audioContext.createOscillator(), volume = audioContext.createGain();
+    osc.type=type;
+    osc.frequency.setValueAtTime(from,time);
+    osc.frequency.exponentialRampToValueAtTime(to,time+duration);
+    volume.gain.setValueAtTime(.0001,time);
+    volume.gain.exponentialRampToValueAtTime(.085,time+.015);
+    volume.gain.exponentialRampToValueAtTime(.0001,time+duration);
+    osc.connect(volume).connect(audioContext.destination);
+    osc.start(time);osc.stop(time+duration);
+    osc.onended=()=>{osc.disconnect();volume.disconnect();};
+  }
+  sound.onclick=async()=>{
+    if(!soundOn) {
+      try {
+        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+        await audioContext.resume();
+      } catch { sound.title='当前浏览器无法启用音效';return; }
+    }
+    soundOn=!soundOn;
+    sound.setAttribute('aria-pressed',String(soundOn));
+    sound.setAttribute('aria-label',soundOn?'关闭音效':'开启音效');
+    if(soundOn) tone(270,620,.19);
+    else if(audioContext) await audioContext.suspend();
+  };
+  function openIndex() {
+    if(dialog.open) return;
+    dialog.showModal();
+    document.body.classList.add('index-open');
+    tone(350,510,.11);
+  }
+  document.getElementById('open-index').onclick=openIndex;
+  document.getElementById('close-index').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>document.body.classList.remove('index-open'));
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+  });
 
+  const cover=document.querySelector('.cover');
+  const pulse=document.getElementById('pulse');
+  pulse.onclick=()=>{
+    emit('stage-pulse');
+    tone(210,42,.84);
+    clearTimeout(pulseTimer);
+    document.body.classList.remove('firing');
+    if(motionOn){void document.body.offsetWidth;document.body.classList.add('firing');}
+    pulse.querySelector('span').textContent='脉冲已发射';
+    pulseTimer=setTimeout(()=>{
+      document.body.classList.remove('firing');
+      pulse.querySelector('span').textContent='发射脉冲';
+    },1000);
+  };
+  cover.addEventListener('pointermove',e=>{
+    if(!motionOn)return;
+    const delta=Math.round((e.clientX / innerWidth - .5)*90);
+    document.getElementById('azimuth').textContent=(delta<0?'−':'+')+pad(Math.abs(delta),3);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea,select,[contenteditable=true]') || e.ctrlKey || e.metaKey || e.altKey || e.repeat)return;
+    if(e.key.toLowerCase()==='i'){e.preventDefault();if(dialog.open)dialog.close();else openIndex();}
+  });
 })();

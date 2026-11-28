@@ -2,52 +2,171 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kastorice's Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="Kastorice 的交互现场手记。穿过七个章节，探索创作实验、开发笔记与文章。">
+  <title>Kastorice — Signal Engine / 交互现场手记</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chapters.css">
+  <script src="chapters.js" defer></script>
+  <script src="stage.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="pilot.js" defer></script>
 </head>
 <body>
-  <nav class="navbar" aria-label="主导航">
-    <a class="navbar-brand" href="index.html">Kastorice's Blog</a>
-    <div class="navbar-links"><a href="#archive">文章归档</a><a href="https://github.com/Kastorice">关于我</a></div>
-  </nav>
+  <a href="#about" class="skip">跳至正文</a>
+  <div class="stage-field" aria-hidden="true">
+    <canvas id="stage"></canvas>
+    <div class="stage-grain"></div>
+  </div>
+  <div class="chapter-cut" aria-hidden="true"><span></span></div>
+  <div class="pulse-wave" aria-hidden="true"></div>
+  <header class="mast">
+    <a class="wordmark" href="#home" aria-label="Kastorice 首页"><i class="monogram" aria-hidden="true"></i>KASTORICE</a>
+    <span class="mast-edition">INDEPENDENT FIELD JOURNAL</span>
+    <div class="mast-controls">
+      <button type="button" id="motion" aria-pressed="true" title="切换动态效果"><span aria-hidden="true" class="motion-glyph">Ⅱ</span><span class="option-label">动态</span></button>
+      <button type="button" id="sound" aria-pressed="false" title="切换合成音效"><span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="option-label">声音</span></button>
+      <button type="button" id="open-index" aria-haspopup="dialog" aria-controls="index-panel"><span class="menu-mark" aria-hidden="true"></span>索引</button>
+    </div>
+  </header>
   <main>
-    <section class="hero" aria-labelledby="cover">
-      <div class="intro">
-        <p class="kicker">KASTORICE / FIELD NOTES</p>
-        <h1 id="cover">方块<span>手记</span></h1>
-        <p class="lead">关于 Minecraft 基岩版开发与像素网页的实践记录。</p>
-        <p class="signature"><span id="signatureText">Crafting ideas, one block at a time.</span><span id="signatureCursor" aria-hidden="true"></span></p>
-        <a class="button" href="#archive">浏览文章</a>
+    <section id="home" class="cover" data-scene="0" aria-labelledby="cover-title">
+      <div class="cover-top"><span class="tag">FIG. 01</span><span>交互现场手记</span><span class="hair"></span></div>
+      <div class="cover-copy">
+        <p class="cover-kicker"><i></i> KASTORICE <span>/</span> PERSONAL ARCHIVE</p>
+        <h1 id="cover-title" lang="en">SIGNAL<span>ENGINE<span class="period">.</span></span></h1>
+        <p class="cover-deck">把代码、声音与运动，印在同一张海报上。</p>
+        <div class="cover-actions"><button class="burn" type="button" id="takeover" aria-haspopup="dialog" aria-controls="pilot"><i aria-hidden="true"></i>接管引擎</button><button class="pulse-link" type="button" id="pulse"><span>发射脉冲</span> ⌁</button></div>
       </div>
-      <figure class="workbench">
-        <div class="instrument"><b>地形检视器</b><span>VOXEL / ISO</span></div>
-        <div class="viewport">
-          <img src="images/terrain.svg" alt="阶梯状方块地形的等轴测图">
-          <canvas hidden aria-label="可旋转及分层显示的立体方块地形"></canvas>
-          <code class="probe" hidden></code>
-        </div>
-        <div class="controls" hidden>
-          <button type="button" id="rotate">旋转 45°</button>
-          <button type="button" id="explode" aria-pressed="false">分层拆解</button>
-          <button type="button" id="shell" aria-expanded="false" aria-controls="console">终端 &gt;_</button>
-        </div>
-        <form id="console" hidden>
-          <label for="command">terrain $</label>
-          <input id="command" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令">
-          <button>执行</button>
-          <output id="reply" aria-live="polite"></output>
-        </form>
-      </figure>
+      <div class="scope-label" aria-hidden="true"><b>OPTICAL CORE</b><span>AZ <em id="azimuth">+000</em>°</span></div>
+      <div class="hero-baseline"><span class="registration">⊕</span><span>PLATE / K—01</span><i></i><a href="#about" aria-label="向下进入关于章节">向下探索 ↓</a></div>
     </section>
-    <section class="archive" id="archive" aria-labelledby="archive-title">
-      <header><h2 id="archive-title">文章归档</h2><span>2026 / 06</span></header>
-      <a class="entry" href="posts/20260630.html"><time datetime="2026-06-30">06.30</time><div><small>网页设计</small><h3>像素化表格与响应式图片实战</h3><p>用纯 CSS 构建方块风格的表格与图片。</p></div></a>
-      <a class="entry" href="posts/20260629.html"><time datetime="2026-06-29">06.29</time><div><small>基岩版开发</small><h3>Minecraft 基岩版行为包制作全流程教程</h3><p>从开发环境到行为包，理解基岩版 Add-on 的制作流程。</p></div></a>
-    </section>
+    <section class="folio folio-about" id="about" data-scene="1" aria-labelledby="about-name">
+  <div class="folio-wrap about-wrap">
+    <div class="paper-sheet">
+      <div class="sheet-caption"><span>PERSONNEL FILE</span><span>K / 01</span></div>
+      <p class="folio-label">关于我</p>
+      <h2 id="about-name" class="author-name">KASTO<br><span>RICE.</span></h2>
+      <div class="author-prose">
+        <p class="folio-standfirst">我喜欢把好奇心拆成零件，直到它们能在浏览器里运转。</p>
+        <p>这里收着两类东西。一类是做完以后值得留档的技术笔记，另一类是还带着毛边的想法。你可以沿着章节往下走，也可以径直去翻文章里的代码。</p>
+      </div>
+      <div class="sheet-sign"><span>个人创作手记</span><a href="https://github.com/Kastorice" aria-label="在 GitHub 查看 Kastorice">@Kastorice</a></div>
+    </div>
+  </div>
+</section>
+<section class="folio folio-skills" id="skills" data-scene="2" aria-labelledby="skills-title">
+  <div class="folio-wrap">
+    <div class="folio-heading"><p class="folio-label">技能 / TOOLKIT</p><h2 id="skills-title">工作台</h2></div>
+    <div class="skill-console">
+      <fieldset class="skill-picker">
+        <legend>选择工具，查看工作方法</legend>
+        <input class="folio-radio" type="radio" id="tool-type" name="skill-channel" checked>
+        <label for="tool-type"><span>A</span>版式与字体</label>
+        <input class="folio-radio" type="radio" id="tool-motion" name="skill-channel">
+        <label for="tool-motion"><span>B</span>程序化动效</label>
+        <input class="folio-radio" type="radio" id="tool-code" name="skill-channel">
+        <label for="tool-code"><span>C</span>技术写作</label>
+        <div class="skill-pane pane-type">
+          <div class="tool-sample type-sample" aria-hidden="true"><i>Aa</i><b>Aa</b><span>BASELINE</span></div>
+          <h3>先搭骨架，再排文字。</h3>
+          <p>标题抓住视线，正文留出喘息的间距。用同一行字测试不同字重，靠基线、字距和留白安排读者的视线。</p>
+          <small>CSS Grid · 流式字号 · 字体层级</small>
+        </div>
+        <div class="skill-pane pane-motion">
+          <div class="tool-sample motion-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>给每一次输入一个回声。</h3>
+          <p>指针决定方向，滚动决定进度。把位置和速度分开计算，再给转动留一点惯性，机械结构就有了重量。</p>
+          <small>Canvas · 指针输入 · 动画节奏</small>
+        </div>
+        <div class="skill-pane pane-code">
+          <div class="tool-sample code-sample" aria-hidden="true"><code>read(input)<br><em>trace</em>(change)<br>write(note)</code></div>
+          <h3>记下复现过程。</h3>
+          <p>把报错时的条件、改动的那一行和最后的结果放在一起。下次遇到相同症状，笔记就能成为一条可重复走通的路。</p>
+          <small>最小示例 · 故障排查 · 开发笔记</small>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>
+<section class="folio folio-projects" id="projects" data-scene="3" aria-labelledby="projects-title">
+  <div class="folio-wrap">
+    <div class="project-sheet">
+      <div class="folio-heading"><p class="folio-label">项目 / CONCEPT LAB</p><h2 id="projects-title">实验样机</h2></div>
+      <p class="project-intro">三份交互概念稿。切换样机，观察背景装置如何改变。</p>
+      <fieldset class="project-picker">
+        <legend>选择样机</legend>
+        <input class="folio-radio" type="radio" name="project-mode" id="mode-rotor" value="0" checked>
+        <label for="mode-rotor">转子</label>
+        <input class="folio-radio" type="radio" name="project-mode" id="mode-prism" value="1">
+        <label for="mode-prism">光谱</label>
+        <input class="folio-radio" type="radio" name="project-mode" id="mode-echo" value="2">
+        <label for="mode-echo">回声</label>
+        <article class="project-pane pane-rotor"><p class="model-name">ROTOR<span>/01</span></p><h3>惯性转子</h3><p>让一组同心叶片像唱盘一样运行。外环给出方向，内环积蓄速度，每一次转向都留下一段可观察的余振。</p><small>研究变量　角速度 / 相位差</small></article>
+        <article class="project-pane pane-prism"><p class="model-name">PRISM<span>/02</span></p><h3>分光机</h3><p>想象一束信号经过多层镜片。把色彩限制到墨黑、暖白与朱红，再用线密度变化，表现从遮蔽到穿透的过程。</p><small>研究变量　环间距 / 光强</small></article>
+        <article class="project-pane pane-echo"><p class="model-name">ECHO<span>/03</span></p><h3>回声采样器</h3><p>一次输入沿轨道向外传播。近处的线先响应，远处的边界随后收到信号，让时间差变成画面里可读的距离。</p><small>研究变量　脉冲 / 衰减</small></article>
+      </fieldset>
+    </div>
+  </div>
+</section>
+<section class="folio folio-experience" id="experience" data-scene="4" aria-labelledby="experience-title">
+  <div class="folio-wrap log-wrap">
+    <div class="folio-heading"><p class="folio-label">经历 / WORKLOG</p><h2 id="experience-title">制作日志</h2><p>沿着日期读回去，看想法如何留下记录。</p></div>
+    <div class="worklog">
+      <details open><summary><span class="log-time">2026.06.29</span><span>整理行为包制作流程</span></summary><div><p>把工具准备、目录结构、配置与调试写成一篇完整教程，把最容易漏掉的路径和命名规则放进同一份笔记。</p><a href="posts/20260629.html">阅读这篇教程</a></div></details>
+      <details><summary><span class="log-time">2026.06.30</span><span>记录像素网页排版</span></summary><div><p>从游戏界面的表格和图片入手，观察边框、比例与屏幕宽度怎样共同影响阅读。</p><a href="posts/20260630.html">查看版式实验</a></div></details>
+      <details><summary><span class="log-time">构想 / NEXT</span><span>为实验留一份底片</span></summary><div><p>下一份概念提案想收集同一段交互在不同参数下的表现，把运动轨迹、静止帧与实测笔记并排陈列。这一页留给未来的实现记录。</p></div></details>
+    </div>
+  </div>
+</section>
+<section class="folio folio-articles" id="articles" data-scene="5" aria-labelledby="articles-title">
+  <div class="folio-wrap notes-wrap">
+    <div class="folio-heading"><p class="folio-label">文章 / FIELD NOTES</p><h2 id="articles-title">技术手记</h2></div>
+    <div class="note-index">
+      <a class="folio-note" href="posts/20260630.html"><div class="note-meta"><time datetime="2026-06-30">2026.06.30</time><span>WEB DESIGN</span></div><h3>像素化表格与<br>响应式图片实战</h3><p>从表格的边框到窄屏里的图片尺寸，拆开一页像素风网页的排版细节。</p><span class="note-link">阅读全文</span></a>
+      <a class="folio-note" href="posts/20260629.html"><div class="note-meta"><time datetime="2026-06-29">2026.06.29</time><span>BEDROCK</span></div><h3>Minecraft 基岩版<br>行为包制作全流程教程</h3><p>准备开发环境，配置清单与目录，沿着完整的制作流程定位常见错误。</p><span class="note-link">阅读全文</span></a>
+    </div>
+  </div>
+</section>
+<section class="folio folio-contact" id="contact" data-scene="6" aria-labelledby="contact-title">
+  <div class="folio-wrap">
+    <div class="contact-panel"><p class="folio-label">联系 / OPEN CHANNEL</p><h2 id="contact-title">保持<br><em>联络。</em></h2>
+      <p>如果某段代码让你停下来多看了一眼，或者你也在琢磨相似的交互，可以从 GitHub 找到我和这份站点的源文件。</p>
+      <div class="contact-links"><a href="https://github.com/Kastorice">GitHub 主页</a><a href="https://github.com/Kastorice/kastorice.github.io">浏览站点仓库</a></div>
+    </div>
+  </div>
+</section>
   </main>
-  <footer class="footer"><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
-  <script src="terrain.js" defer></script>
-  <script src="script.js" defer></script>
+  <nav class="transport" aria-label="章节进度">
+    <a class="transport-chapter" href="#home"><b id="current-no">01</b><span>/ 07</span><strong id="current-name">序幕</strong></a>
+    <div class="track" id="track"></div>
+    <output id="progress" aria-label="页面阅读进度">000%</output>
+  </nav>
+  <dialog id="pilot" aria-labelledby="pilot-title">
+    <div class="pilot-head"><div><small>MANUAL OVERRIDE</small><h2 id="pilot-title">引擎控制室</h2></div><div class="pilot-toolbar"><button type="button" id="theater" hidden>全屏</button><button type="button" id="release" autofocus>退出操控 ×</button></div></div>
+    <div class="pilot-reticle" aria-hidden="true"></div>
+    <div class="pilot-base">
+      <div class="pilot-rack">
+        <fieldset><legend>光学模式</legend>
+          <label><input type="radio" name="optics" value="0" checked><span>01 转子</span></label>
+          <label><input type="radio" name="optics" value="1"><span>02 分光</span></label>
+          <label><input type="radio" name="optics" value="2"><span>03 回声</span></label>
+        </fieldset>
+        <label class="throttle" for="drive"><span>驱动速度 <output id="drive-value" for="drive">40%</output></span><input id="drive" type="range" min="0" max="100" value="40"></label>
+        <button type="button" class="burn" id="pilot-pulse"><i aria-hidden="true"></i>发射脉冲</button>
+      </div>
+      <details class="command-bay"><summary>指令终端 &gt;_</summary>
+        <form><label for="pilot-command">engine $</label><input id="pilot-command" maxlength="48" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="help"><button type="submit">执行</button></form>
+        <output aria-live="polite">help · inspect · pulse · drive 80 · mode echo</output>
+      </details>
+      <p>移动指针改变观察角度，轻触场景释放脉冲。</p>
+    </div>
+  </dialog>
+  <dialog id="index-panel" aria-labelledby="index-title">
+    <div class="index-bar"><span>KASTORICE / NAVIGATION</span><button type="button" id="close-index" autofocus>关闭 ×</button></div>
+    <p class="index-kicker">CONTENTS</p><h2 id="index-title">现场索引</h2>
+    <nav id="index-links" aria-label="全站章节"></nav>
+  </dialog>
 </body>
 </html>

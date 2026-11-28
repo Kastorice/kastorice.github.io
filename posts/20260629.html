@@ -1,35 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101211">
     <title>Minecraft 基岩版行为包制作全流程教程 — Kastorice's Blog</title>
-    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../posts_style.css">
+    <script src="../posts_script.js" defer></script>
 </head>
-
-<body>
-    <nav class="navbar" aria-label="主导航">
-    <a class="navbar-brand" href="../index.html">Kastorice's Blog</a>
-    <div class="navbar-links"><a href="../index.html#archive">文章归档</a><a href="https://github.com/Kastorice">关于我</a></div>
-  </nav>
-
-    <main class="article-page">
-        <article class="article-container">
-            <header class="article-header">
-                <h1 class="article-title">Minecraft 基岩版行为包制作全流程教程</h1>
-                <time class="article-date" datetime="2026-06-29">2026-06-29</time>
-            </header>
-            <hr class="article-divider">
-
-            <div class="article-body">
-                <p>本教程旨在为有一定 Minecraft 游戏基础、想深入了解或投身于基岩版 Add-on
+<body id="top">
+    <a class="skip" href="#reading">跳到正文</a>
+    <nav class="site-nav" aria-label="主导航">
+        <a class="wordmark" href="../index.html"><i aria-hidden="true"></i>KASTORICE</a>
+        <div><a href="../index.html#articles">文章归档</a><a href="../index.html#contact">联系</a></div>
+    </nav>
+    <main>
+        <header class="cover">
+            <div class="scope" aria-hidden="true"><i></i><b></b><span></span></div>
+            <div class="cover-inner">
+                <p class="eyebrow" lang="en">BEDROCK DEVELOPMENT</p>
+                <h1>Minecraft 基岩版行为包制作全流程教程</h1>
+                <p class="byline"><span>开发手册</span><time datetime="2026-06-29">2026-06-29</time></p>
+            </div>
+        </header>
+        <div class="reader-strip" aria-label="阅读位置" hidden>
+            <div class="reader-status"><a class="toc-shortcut" href="#contents">目录</a><span class="current-heading"></span><span class="progress-label"></span></div>
+            <progress aria-label="文章阅读进度" max="100" value="0"></progress>
+        </div>
+        <div class="reading-layout">
+            <aside class="contents" id="contents">
+                <details open>
+                    <summary>篇章目录</summary>
+                    <nav aria-label="文章目录"><ol>
+                        <li><a href="#section-1">开发前的准备工作</a></li>
+                        <li><a href="#section-2">行为包的核心目录结构</a></li>
+                        <li><a href="#section-3">核心基础：编写manifest.json文件</a></li>
+                        <li><a href="#section-4">实战演练一：修改原版生物行为（让牛掉落钻石）</a></li>
+                        <li><a href="#section-5">实战演练二：从零创建自定义物品与合成表</a></li>
+                        <li><a href="#section-6">进阶开发：引入 Script API</a></li>
+                        <li><a href="#section-7">调试、测试与常见错误排查</a></li>
+                        <li><a href="#section-8">结语</a></li>
+                    </ol></nav>
+                </details>
+            </aside>
+            <article class="article-body" id="reading" tabindex="-1" aria-label="Minecraft 基岩版行为包制作全流程教程">
+<p>本教程旨在为有一定 Minecraft 游戏基础、想深入了解或投身于基岩版 Add-on
                     开发的创作者提供系统化的指导。行为包是基岩版模组开发的核心，它决定了游戏内生物的行为、物品的属性、方块的功能以及底层的逻辑运行。</p>
 
                 <p>写代码和配置文件是一项需要极其严谨心态的工作。在制作行为包的过程中，哪怕只是漏掉了一个逗号，或者大小写拼错，都会导致整个行为包失效。请务必保持耐心，严格按照规范操作。</p>
 
-                <h2>一、开发前的准备工作</h2>
+                <h2 id="section-1" tabindex="-1">一、开发前的准备工作</h2>
                 <p>在开始之前，搭建一个高效、规范的开发环境可以让你事半功倍。</p>
 
                 <h3>1. 必备工具</h3>
@@ -47,7 +67,7 @@
                     <li><strong>内容日志文件：</strong>在游戏的“设置”>“全局资源”或“存储”侧边栏中，务必开启“内容日志历史记录”。当行为包报错时，这里会准确指出哪一行代码出了问题。</li>
                 </ol>
 
-                <h2>二、行为包的核心目录结构</h2>
+                <h2 id="section-2" tabindex="-1">二、行为包的核心目录结构</h2>
                 <p>基岩版的Add-on采用了数据驱动的设计理念，所有的机制都通过特定目录下的 JSON 文件来定义。一个标准且完整的行为包结构如下：</p>
                 <pre class="code-block" data-lang="Plaintext"><code>
 MyBehaviorPack/
@@ -70,7 +90,7 @@ MyBehaviorPack/
     └── main.js</code></pre>
                 <p>需要注意的是，文件夹的名称必须完全使用小写英文字母，且拼写不得有误，否则游戏引擎无法识别。</p>
 
-                <h2>三、核心基础：编写<code class="inline-code">manifest.json</code>文件</h2>
+                <h2 id="section-3" tabindex="-1">三、核心基础：编写<code class="inline-code">manifest.json</code>文件</h2>
                 <p><code class="inline-code">manifest.json</code>是行为包的身份证，没有它，游戏根本不会读取该文件夹。它定义了包的名字、描述、唯一UUID以及版本号。</p>
                 <p>在你的工作目录下新建一个名为<code class="inline-code">manifest.json</code>的文件，填入以下标准模板：</p>
                 <pre class="code-block" data-lang="Javascript"><code>
@@ -105,7 +125,7 @@ MyBehaviorPack/
                     </li>
                 </ol>
 
-                <h2>四、实战演练一：修改原版生物行为（让牛掉落钻石）</h2>
+                <h2 id="section-4" tabindex="-1">四、实战演练一：修改原版生物行为（让牛掉落钻石）</h2>
                 <p>接下来通过一个经典的改动来熟悉数据驱动的逻辑。我们将修改原版的“牛”，让它在被击杀时不再只掉落皮革和牛肉，而是有概率掉落钻石。</p>
 
                 <h3>步骤1：创建掉落物文件</h3>
@@ -167,7 +187,7 @@ MyBehaviorPack/
                     </p>
                 </blockquote>
 
-                <h2>步骤2：覆写生物组件</h2>
+                <h3>步骤2：覆写生物组件</h3>
                 <p>若要完全控制牛的行为，可以在<code class="inline-code">entities/</code> 文件夹下创建 <code
                         class="inline-code">cow.json</code>。基岩版允许我们通过定义与原版同名的文件来覆盖原版行为。</p>
                 <p>你可以通过官方提供的<code class="inline-code">Vanilla Add-ons</code>模板获取原版牛的完整组件，修改其<code
@@ -175,7 +195,7 @@ MyBehaviorPack/
                 <pre class="code-block" data-lang="JSON"><code>"minecraft:loot": {
     "table": "loot_tables/entities/cow.json"}</code></pre>
 
-                <h2>五、实战演练二：从零创建自定义物品与合成表</h2>
+                <h2 id="section-5" tabindex="-1">五、实战演练二：从零创建自定义物品与合成表</h2>
                 <p>仅仅修改原版内容是不够的，Add-on 的真正魅力在于创造全新的事物。下面我们将制作一把“红宝石神剑”。</p>
                 <h3>1. 编写物品行为文件</h3>
                 <p>在<code class="inline-code">items/</code> 文件夹下创建<code class="inline-code">ruby_sword.json</code>：</p>
@@ -262,7 +282,7 @@ MyBehaviorPack/
                     </ol>
                 </blockquote>
 
-                <h2>六、进阶开发：引入 Script API</h2>
+                <h2 id="section-6" tabindex="-1">六、进阶开发：引入 Script API</h2>
                 <p>传统的 JSON 行为包采用的是数据声明式的逻辑，无法处理极其复杂的动态条件（比如：判断玩家的血量是否低于 20% 从而触发雷击）。为了解决这个问题，现代基岩版（1.19+）引入了基于 JavaScript 的 Script API。</p>
                 <p>如果你想让你的行为包具有更高的自由度，可以通过以下步骤引入脚本。</p>
                 <h3>1. 修改<code class="inline-code">manifest.json</code>以支持脚本</h3>
@@ -315,7 +335,7 @@ world.afterEvents.playerBreakBlock.subscribe((eventData) => {
                 <h3>为什么脚本开发需要谨慎？</h3>
                 <p>JavaScript 是图灵完备的编程语言。这意味着，错误的循环逻辑（例如死循环<code class="inline-code">while(true)</code>）会直接导致整个游戏客户端或服务器卡死崩溃。在使用 Script API 时，必须严格遵循事件订阅机制，并注意对象的生命周期。</p>
 
-                <h2>七、调试、测试与常见错误排查</h2>
+                <h2 id="section-7" tabindex="-1">七、调试、测试与常见错误排查</h2>
                 <p>编写好代码后，直接将其放入游戏中进行检验是唯一的试金石。</p>
                 <h3>1. 如何导入游戏</h3>
                 <p>最推荐的方法是在开发阶段目录内导入。不要把行为包直接打包，而是将你的整个开发文件夹（例如<code class="inline-code">MyBehaviorPack</code>）复制到基岩版的专用开发目录下：<code class="inline-code">%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\development_behavior_packs\</code>。放到这里的文件夹会自动实时同步到游戏内，修改代码后只需退出并重新进入世界即可刷新，无需反复导入。</p>
@@ -329,16 +349,16 @@ world.afterEvents.playerBreakBlock.subscribe((eventData) => {
                     <li><strong>检查 UUID 冲突：</strong>如果你复制了别人的<code class="inline-code">manifest.json</code></code>却忘记修改 UUID，游戏会直接忽略你的包，且不会报任何错误。</li>
                     <li><strong>大写与小写敏感：</strong>基岩版对文件的路径和文件名大小写极其敏感。如果在 JSON 里写了<code class="inline-code">"table": "loot_tables/entities/Cow.json"</code>，而实际文件名是<code class="inline-code">cow.json</code>（小写），在 Windows 系统上可能偶尔能跑通，但在移动端（Android/iOS）或服务器（Linux）上必定失效。</li>
                 </ol>
-                <h2>八、结语</h2>
+                <h2 id="section-8" tabindex="-1">八、结语</h2>
                 <p>制作 Minecraft 基岩版行为包是一个将创意转化为现实的过程。从最基础的修改原版生物属性，到利用 JSON 构建全新的方块物品，再到利用 Script API 编写复杂的微型玩法模块，它的上限极高。</p>
                 <p>初学者往往会被枯燥的代码和频繁的报错劝退，但只要你掌握了规范的目录结构，学会利用 VS Code 插件进行语法纠错，并养成了看内容日志的习惯，你会发现 Add-on 开发具有极强的逻辑美感。多参考官方公开的原版模板文件，多动手实践，是通往高阶创作者的唯一路径。</p>
-            </div>
-        </article>
+            </article>
+        </div>
+        <nav class="continue" aria-label="延伸阅读">
+            <a class="next-article" href="20260630.html"><span>继续阅读</span><strong>像素化表格与响应式图片实战</strong></a>
+            <a class="back-top" href="#top">回到页首</a>
+        </nav>
     </main>
-
-    <footer class="footer"><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
-
-    <script src="../posts_script.js" defer></script>
+    <footer><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
 </body>
-
 </html>

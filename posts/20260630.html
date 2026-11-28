@@ -1,30 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101211">
     <title>像素化表格与响应式图片实战 — Kastorice's Blog</title>
-    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../posts_style.css">
+    <script src="../posts_script.js" defer></script>
 </head>
-<body>
-    <nav class="navbar" aria-label="主导航">
-    <a class="navbar-brand" href="../index.html">Kastorice's Blog</a>
-    <div class="navbar-links"><a href="../index.html#archive">文章归档</a><a href="https://github.com/Kastorice">关于我</a></div>
-  </nav>
+<body id="top">
+    <a class="skip" href="#reading">跳到正文</a>
+    <nav class="site-nav" aria-label="主导航">
+        <a class="wordmark" href="../index.html"><i aria-hidden="true"></i>KASTORICE</a>
+        <div><a href="../index.html#articles">文章归档</a><a href="../index.html#contact">联系</a></div>
+    </nav>
+    <main>
+        <header class="cover">
+            <div class="scope" aria-hidden="true"><i></i><b></b><span></span></div>
+            <div class="cover-inner">
+                <p class="eyebrow" lang="en">RESPONSIVE DESIGN</p>
+                <h1>像素化表格与响应式图片实战</h1>
+                <p class="byline"><span>设计手记</span><time datetime="2026-06-30">2026-06-30</time></p>
+            </div>
+        </header>
+        <div class="reader-strip" aria-label="阅读位置" hidden>
+            <div class="reader-status"><a class="toc-shortcut" href="#contents">目录</a><span class="current-heading"></span><span class="progress-label"></span></div>
+            <progress aria-label="文章阅读进度" max="100" value="0"></progress>
+        </div>
+        <div class="reading-layout">
+            <aside class="contents" id="contents">
+                <details open>
+                    <summary>篇章目录</summary>
+                    <nav aria-label="文章目录"><ol>
+                        <li><a href="#section-1">像素风格表格设计</a></li>
+                        <li><a href="#section-2">响应式图片适配</a></li>
+                    </ol></nav>
+                </details>
+            </aside>
+            <article class="article-body" id="reading" tabindex="-1" aria-label="像素化表格与响应式图片实战">
+<p>在 Minecraft 风格的网页中，表格和图片同样需要遵循像素化、块状的设计语言。本文将展示如何使用纯 CSS 让表格和图片融入方块世界，同时保持良好的可读性与响应式表现。</p>
 
-    <main class="article-page">
-        <article class="article-container">
-            <header class="article-header">
-                <h1 class="article-title">像素化表格与响应式图片实战</h1>
-                <time class="article-date" datetime="2026-06-30">2026-06-30</time>
-            </header>
-            <hr class="article-divider">
-
-            <div class="article-body">
-                <p>在 Minecraft 风格的网页中，表格和图片同样需要遵循像素化、块状的设计语言。本文将展示如何使用纯 CSS 让表格和图片融入方块世界，同时保持良好的可读性与响应式表现。</p>
-
-                <h2>像素风格表格设计</h2>
+                <h2 id="section-1" tabindex="-1">像素风格表格设计</h2>
                 <p>表格必须保留直角、双线边框和立体阴影，与卡片风格一致。表头使用深色背景与大写字母，数据行交替时不做额外装饰，保持硬朗感。</p>
 
                 <h3>基础表格结构</h3>
@@ -94,16 +110,16 @@
                     <p>注意：表格边框使用 separate 模式是为了保留单元格之间的间隙，这样才能实现双线效果。若使用 collapse，边框会合并成一条，失去像素感。</p>
                 </blockquote>
 
-                <h2>响应式图片适配</h2>
+                <h2 id="section-2" tabindex="-1">响应式图片适配</h2>
                 <p>图片在 Minecraft 风格中需要像素化边框，并且根据横竖方向自适应。横版图片占满内容宽度，竖版图片限制最大高度并居中。</p>
 
                 <h3>横版图片示例</h3>
                 <p>下方是一张宽幅截图，自动撑满容器宽度。</p>
-                <img src="../images/demo1.png" alt="横版示例图片" loading="lazy">
+                <img src="../images/demo1.png" width="1069" height="376" alt="横版示例图片" loading="lazy">
 
                 <h3>竖版图片示例</h3>
                 <p>竖版图片会按比例缩小，最大高度不超过视口高度的 70%，保持居中。</p>
-                <img src="../images/demo2.png" alt="竖版示例图片" loading="lazy">
+                <img src="../images/demo2.png" width="843" height="1125" alt="竖版示例图片" loading="lazy">
 
                 <h4>图片 CSS 关键规则</h4>
                 <p>通过 <code class="inline-code">max-width: 100%</code> 和 <code class="inline-code">max-height: 70vh</code> 实现自适应，同时赋予像素化边框。</p>
@@ -123,12 +139,13 @@
                 <hr class="article-divider">
 
                 <p>以上就是表格和图片在像素风博客中的实现方法。将这套样式应用到实际项目中，你的页面就能轻松融入 Minecraft 的美学体系。</p>
-            </div>
-        </article>
+            </article>
+        </div>
+        <nav class="continue" aria-label="延伸阅读">
+            <a class="next-article" href="20260629.html"><span>继续阅读</span><strong>Minecraft 基岩版行为包制作全流程教程</strong></a>
+            <a class="back-top" href="#top">回到页首</a>
+        </nav>
     </main>
-
-    <footer class="footer"><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
-
-    <script src="../posts_script.js" defer></script>
+    <footer><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
 </body>
 </html>
