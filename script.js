@@ -19,6 +19,12 @@
         "Beyond the blocks, into the bytes.",
     ];
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        signatureTextEl.textContent = signaturePool[0];
+        cursorEl.hidden = true;
+        return;
+    }
+
     function shuffleArray(arr) {
         const shuffled = arr.slice();
         for (let i = shuffled.length - 1; i > 0; i--) {
@@ -172,16 +178,4 @@
 
     initTypewriter();
 
-    const navLinks = document.querySelectorAll('.navbar-links a');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            navLinks.forEach(l => l.blur());
-        });
-    });
-
-    console.log('%c Kastorice\'s Blog %c Ready.',
-        'font-family: "Mojangles", sans-serif; font-size: 14px; color: #5cb843; background: #0d0d0d; padding: 8px 12px; border: 3px solid #4a9e35;',
-        'font-family: sans-serif; color: #b0a890;');
-    console.log('%c Created by DeepSeek',
-        'font-family: "Mojangles", sans-serif; font-size: 10px; color: #8b6b42;');
 })();
