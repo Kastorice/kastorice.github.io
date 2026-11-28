@@ -15,3 +15,13 @@
 .article-body table { width: 100%; border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: .45em; text-align: left; }
 th { background: var(--ink); color: var(--paper); }
+
+.reader-strip {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline;
+  gap: 1em; padding: .6em clamp(12px, 4vw, 60px); background: #212420;
+  color: var(--paper); font: .85rem/1.6 var(--mono);
+}
+.reader-strip span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-strip b { color: #ffa381; }
+.reader-strip i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  transform-origin: left; transform: scaleX(0); background: #ff8059; }

@@ -20,7 +20,25 @@
         <p class="signature"><span id="signatureText">Crafting ideas, one block at a time.</span><span id="signatureCursor" aria-hidden="true"></span></p>
         <a class="button" href="#archive">浏览文章</a>
       </div>
-      <figure><img src="images/terrain.svg" alt="由六乘六方块构成的阶梯地形等轴测图，最高的一块用朱红色标出"><figcaption><b>方块地形剖面</b><span>ISOMETRIC VIEW</span></figcaption></figure>
+      <figure class="workbench">
+        <div class="instrument"><b>地形检视器</b><span>VOXEL / ISO</span></div>
+        <div class="viewport">
+          <img src="images/terrain.svg" alt="阶梯状方块地形的等轴测图">
+          <canvas hidden aria-label="可旋转及分层显示的立体方块地形"></canvas>
+          <code class="probe" hidden></code>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" id="rotate">旋转 45°</button>
+          <button type="button" id="explode" aria-pressed="false">分层拆解</button>
+          <button type="button" id="shell" aria-expanded="false" aria-controls="console">终端 &gt;_</button>
+        </div>
+        <form id="console" hidden>
+          <label for="command">terrain $</label>
+          <input id="command" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令">
+          <button>执行</button>
+          <output id="reply" aria-live="polite"></output>
+        </form>
+      </figure>
     </section>
     <section class="archive" id="archive" aria-labelledby="archive-title">
       <header><h2 id="archive-title">文章归档</h2><span>2026 / 06</span></header>
@@ -29,6 +47,7 @@
     </section>
   </main>
   <footer class="footer"><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
+  <script src="terrain.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
