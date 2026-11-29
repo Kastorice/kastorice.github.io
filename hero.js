@@ -15,6 +15,7 @@
   const matte = portrait.querySelector('.portrait-matte');
   const rim = portrait.querySelector('.portrait-rim');
   const geometry = svg.querySelector('.poster-geometry');
+  const paperSlash = geometry.querySelector('.poster-paper-slash');
   const gate = svg.querySelector('.poster-gate');
   const ghost = svg.querySelector('.poster-ghost');
   const branch = svg.querySelector('.poster-branch');
@@ -30,7 +31,7 @@
   const dockStart = .43;
   const dockEnd = .80;
   const mastOpen = .89;
-  const transitionMs = 1260;
+  const transitionMs = 880;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
   const mix = (from, to, t) => from + (to - from) * t;
@@ -95,6 +96,11 @@
 
     if (!layered) return;
     svg.setAttribute('viewBox', [x, y, width, height].join(' '));
+    // Carry a paper diagonal through the left glyph at every crop.
+    const slashWidth = layout.titleSize * .235;
+    const slashTop = layout.titleX[0] - layout.titleSize * .22 + (layout.titleY[0] - y) * .4;
+    const slashBottom = slashTop - height * .4;
+    paperSlash.setAttribute('d', `M ${slashTop} ${y} h ${slashWidth} L ${slashBottom + slashWidth} ${y + height} h ${-slashWidth} Z`);
     artwork.setAttribute('transform', place(faceOffsetX, faceOffsetY, subjectScale, faceX, faceY));
     for (const circle of [mask, matte, rim]) {
       circle.setAttribute('cx', cx);

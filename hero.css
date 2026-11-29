@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Barlow Condensed Upright";
+  src: url(assets/barlow-condensed-black.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 .cover-run {
   --cover-height: max(300px, 100vh);
   --cover-height: max(300px, 100svh);
@@ -116,14 +124,14 @@
 }
 
 .latin-name {
-  padding: 0.04em 0.13em 0.085em 0.09em;
-  transform: rotate(-5deg);
+  padding: 0.04em 0.13em 0.085em;
+  transform: rotate(-5deg) skewX(-8deg);
   transform-origin: left bottom;
   border: 1px solid var(--paper);
   background: var(--red);
   box-shadow: 5px 5px 0 var(--ink);
   color: var(--paper);
-  font: italic 900 clamp(2.45rem, min(6vw, 9svh), 7.25rem)/0.88 var(--wide);
+  font: 900 clamp(2.45rem, min(6vw, 9svh), 7.25rem)/0.88 "Barlow Condensed Upright", Impact, sans-serif;
   letter-spacing: -0.025em;
 }
 
