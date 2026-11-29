@@ -32,7 +32,6 @@
     </nav>
     <a class="mast-mail" href="mailto:kastorice@foxmail.com" aria-label="给松川发邮件">联系我 <b aria-hidden="true">↗</b></a>
     <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>目录 <span aria-hidden="true">☰</span></button>
-    <div class="mast-progress" aria-hidden="true"></div>
   </header>
   <nav hidden class="mobile-index" id="mobile-index" aria-label="章节目录"><a href="#about">关于我</a>
         <a href="#skills">技能</a>
@@ -58,33 +57,30 @@
                 <use href="assets/hu-tao-layers.svg#poster-blossom" width="1672" height="940.5"></use>
               </g>
               <clipPath id="portrait-mask"><circle></circle></clipPath>
-              <filter id="poster-lights" color-interpolation-filters="sRGB">
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncR type="linear" slope="4" intercept="-1.5"></feFuncR>
-                  <feFuncG type="linear" slope="4" intercept="-1.5"></feFuncG>
-                  <feFuncB type="linear" slope="4" intercept="-1.5"></feFuncB>
-                </feComponentTransfer>
-              </filter>
-              <mask id="poster-letter-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
-                <use href="#poster-backdrop" filter="url(#poster-lights)"></use>
-              </mask>
+              <linearGradient id="poster-song-color" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#af9488"></stop>
+                <stop offset=".25" stop-color="#af9488"></stop>
+                <stop offset=".25" stop-color="#f2e8d5"></stop>
+                <stop offset="1" stop-color="#f2e8d5"></stop>
+              </linearGradient>
+              <linearGradient id="poster-chuan-color" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1a1919"></stop>
+                <stop offset=".70" stop-color="#1a1919"></stop>
+                <stop offset=".70" stop-color="#f2e8d5"></stop>
+                <stop offset="1" stop-color="#f2e8d5"></stop>
+              </linearGradient>
             </defs>
-            <g id="poster-backdrop">
+            <g>
               <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
-              <g class="poster-geometry">
-                <use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use>
-                <path class="poster-paper-slash" fill="#dfd2c8"></path>
-              </g>
+              <g class="poster-geometry"><use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use></g>
               <g class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
               <g class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
             </g>
-            <g class="poster-lettering" aria-hidden="true">
-              <g id="poster-name" text-anchor="middle" dominant-baseline="central">
-                <text>松</text>
-                <text>川</text>
+            <g class="poster-lettering" aria-hidden="true" text-anchor="middle" dominant-baseline="central">
+              <g id="poster-name">
+                <text fill="url(#poster-song-color) #f2e8d5">松</text>
+                <text fill="url(#poster-chuan-color) #1a1919">川</text>
               </g>
-              <use href="#poster-name" class="poster-name-ink" mask="url(#poster-letter-mask)"></use>
             </g>
             <g class="poster-portrait" clip-path="url(#portrait-mask)">
               <circle class="portrait-matte" fill="#991d20" opacity="0"></circle>

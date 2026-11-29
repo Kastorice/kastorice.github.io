@@ -3,6 +3,7 @@
   const poster = run.querySelector('.cover-poster');
   const svg = poster.querySelector('.cover-art');
   const chrome = poster.querySelector('.cover-chrome');
+  const coverCopy = chrome.querySelector('.cover-text');
   const next = poster.querySelector('.cover-next');
   const about = document.querySelector('#about');
   const aboutHeading = about.querySelector('h2');
@@ -15,13 +16,21 @@
   const matte = portrait.querySelector('.portrait-matte');
   const rim = portrait.querySelector('.portrait-rim');
   const geometry = svg.querySelector('.poster-geometry');
-  const paperSlash = geometry.querySelector('.poster-paper-slash');
   const gate = svg.querySelector('.poster-gate');
   const ghost = svg.querySelector('.poster-ghost');
   const branch = svg.querySelector('.poster-branch');
   const lettering = svg.querySelector('.poster-lettering');
   const names = [...svg.querySelectorAll('#poster-name text')];
+  const nameColors = [svg.querySelector('#poster-song-color'), svg.querySelector('#poster-chuan-color')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const parallaxLayers = [
+    [gate, 10, 6, 4.2],
+    [ghost, 19, 12, 5.4],
+    [branch, 25, 15, 6.6],
+    [lettering, 22, 13, 7.2],
+    [coverCopy, 13, 8, 9],
+    [next, 11, 6, 8]
+  ].map(([element, reachX, reachY, damping]) => ({element, reachX, reachY, damping, x: 0, y: 0}));
 
   const artWidth = 1672;
   const artHeight = 940.5;
@@ -53,7 +62,12 @@
   let playback = null;
   let lastWheel = -Infinity;
   let wheelRelease = -Infinity;
+  let releasedDirection = 0;
   let swipe = null;
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerRestTimer = 0;
+  let lastParallaxFrame = 0;
 
   function measure() {
     const pixels = poster.getBoundingClientRect();
@@ -74,11 +88,14 @@
     const cornerY = Math.max(cy - y, y + height - cy);
     const target = dock.getBoundingClientRect();
     const heroTop = run.getBoundingClientRect().top + window.scrollY;
-    const chapterTop = about.getBoundingClientRect().top + window.scrollY - mast.offsetHeight;
+    const chapter = about.getBoundingClientRect();
+    const chapterTop = chapter.top + window.scrollY - mast.offsetHeight;
+    const chapterEnd = chapter.bottom + window.scrollY - mast.offsetHeight;
     const artworkDistance = Math.max(1, (chapterTop - heroTop) * .78);
 
     layout = {
-      width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, artworkDistance,
+      width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, chapterEnd, artworkDistance,
+      posterWidth: pixels.width,
       firstRadius: Math.hypot(cornerX, cornerY) + 2,
       faceLeft: pixels.left + (cx - x) * pxPerUnit,
       faceTop: (cy - y) * pxPerUnit,
@@ -96,11 +113,6 @@
 
     if (!layered) return;
     svg.setAttribute('viewBox', [x, y, width, height].join(' '));
-    // Carry a paper diagonal through the left glyph at every crop.
-    const slashWidth = layout.titleSize * .235;
-    const slashTop = layout.titleX[0] - layout.titleSize * .22 + (layout.titleY[0] - y) * .4;
-    const slashBottom = slashTop - height * .4;
-    paperSlash.setAttribute('d', `M ${slashTop} ${y} h ${slashWidth} L ${slashBottom + slashWidth} ${y + height} h ${-slashWidth} Z`);
     artwork.setAttribute('transform', place(faceOffsetX, faceOffsetY, subjectScale, faceX, faceY));
     for (const circle of [mask, matte, rim]) {
       circle.setAttribute('cx', cx);
@@ -109,9 +121,17 @@
     matte.setAttribute('r', finalRadius);
     rim.setAttribute('stroke-width', 2 * subjectScale);
     names.forEach((letter, i) => {
-      letter.setAttribute('x', layout.titleX[i]);
-      letter.setAttribute('y', layout.titleY[i]);
-      letter.setAttribute('font-size', layout.titleSize);
+      const x = layout.titleX[i];
+      const y = layout.titleY[i];
+      const size = layout.titleSize;
+      letter.setAttribute('x', x);
+      letter.setAttribute('y', y);
+      letter.setAttribute('font-size', size);
+      // Anchor the sharp color cut to the visible character, independent of font metrics.
+      nameColors[i].setAttribute('x1', x - size * .08);
+      nameColors[i].setAttribute('y1', y - size * .44);
+      nameColors[i].setAttribute('x2', x + size * .09);
+      nameColors[i].setAttribute('y2', y + size * .44);
     });
   }
 
@@ -179,25 +199,56 @@
     mast.inert = amount < .99;
   }
 
-  function canStart() {
-    return motion && layout && window.scrollY < layout.chapterTop - 3;
+  function drawParallax(now) {
+    const dt = lastParallaxFrame ? Math.min(.05, (now - lastParallaxFrame) / 1000) : 1 / 60;
+    const span = clamp(layout.posterWidth / 1100, .42, 1);
+    let settling = false;
+    for (const layer of parallaxLayers) {
+      const targetX = pointerX * layer.reachX * span;
+      const targetY = pointerY * layer.reachY * span;
+      const ease = 1 - Math.exp(-dt * layer.damping);
+      const x = Math.abs(targetX - layer.x) < .045 ? targetX : mix(layer.x, targetX, ease);
+      const y = Math.abs(targetY - layer.y) < .045 ? targetY : mix(layer.y, targetY, ease);
+      if (x !== layer.x || y !== layer.y) {
+        layer.x = x;
+        layer.y = y;
+        layer.element.style.setProperty('--pointer-x', x.toFixed(3) + 'px');
+        layer.element.style.setProperty('--pointer-y', y.toFixed(3) + 'px');
+      }
+      settling ||= x !== targetX || y !== targetY;
+    }
+    lastParallaxFrame = settling ? now : 0;
+    if (settling) schedule();
   }
 
-  function startPlayback(fromLink = false) {
+  function canPlay(direction) {
+    if (!motion || !layout) return false;
+    const top = window.scrollY;
+    return direction > 0
+      ? top < layout.chapterTop - 3
+      : top > layout.heroTop + 3 && top < layout.chapterEnd - 2;
+  }
+
+  function startPlayback(direction, fromLink = false) {
     const start = window.scrollY;
-    const remaining = (layout.chapterTop - start) / Math.max(1, layout.chapterTop - layout.heroTop);
-    const duration = Math.max(1, transitionMs * clamp(remaining));
-    playback = {start, duration, fromLink, lastScroll: start, started: null};
+    const target = direction > 0 ? layout.chapterTop : layout.heroTop;
+    const remaining = Math.abs(target - start) / Math.max(1, layout.chapterTop - layout.heroTop);
+    const duration = Math.max(1, transitionMs * clamp(remaining, 0, 1.4));
+    window.scrollTo({top: start, behavior: 'instant'});
+    playback = {start, target, direction, duration, fromLink, lastScroll: start, started: null};
     schedule();
   }
 
   function finishPlayback() {
-    const {fromLink} = playback;
+    const {fromLink, direction} = playback;
     playback = null;
     wheelRelease = performance.now() + 260;
+    releasedDirection = direction;
     if (fromLink) {
       if (location.hash !== next.hash) history.pushState(null, '', next.hash);
       aboutHeading.focus({preventScroll: true});
+    } else if (direction < 0 && location.hash && location.hash !== '#home') {
+      history.replaceState(history.state, '', '#home');
     }
   }
 
@@ -209,8 +260,8 @@
     }
     playback.started ??= now;
     const time = now - playback.started;
-    const {start, duration} = playback;
-    const top = mix(start, layout.chapterTop, phase(time, 0, duration));
+    const {start, target, duration} = playback;
+    const top = mix(start, target, phase(time, 0, duration));
     window.scrollTo({top, behavior: 'instant'});
     playback.lastScroll = window.scrollY;
     if (time >= duration) finishPlayback();
@@ -224,10 +275,14 @@
       const previousChapterTop = layout?.chapterTop;
       measure();
       layoutDirty = false;
-      if (playback && Math.abs(previousChapterTop - layout.chapterTop) > 1) startPlayback(playback.fromLink);
+      if (playback && Math.abs(previousChapterTop - layout.chapterTop) > 1) {
+        startPlayback(playback.direction, playback.fromLink);
+      }
     }
 
     if (!motion) {
+      poster.removeAttribute('data-breathing');
+      document.documentElement.removeAttribute('data-cover-return');
       const aboutTop = about.getBoundingClientRect().top;
       drawMast(aboutTop < poster.offsetHeight * .36 ? 1 : 0);
       if (layered && (resized || lastProgress !== 0)) {
@@ -239,6 +294,11 @@
     }
 
     advancePlayback(now);
+    document.documentElement.toggleAttribute('data-cover-return', canPlay(-1));
+    const onCover = !playback && window.scrollY <= layout.heroTop + 1;
+    poster.toggleAttribute('data-breathing', onCover);
+    if (!onCover) pointerX = pointerY = 0;
+    drawParallax(now);
     // The chapter starts rising with the mask and finishes over a clean red field.
     const progress = clamp((window.scrollY - layout.heroTop) / layout.artworkDistance);
     if (!resized && progress === lastProgress) return;
@@ -255,11 +315,25 @@
     layoutDirty = true;
     schedule();
   }
+  function restPointer() {
+    if (pointerX === 0 && pointerY === 0) return;
+    pointerX = pointerY = 0;
+    schedule();
+  }
   function setMotion() {
     motion = layered && !reduced.matches;
     document.body.classList.toggle('poster-motion', motion);
+    if (!motion) {
+      pointerX = pointerY = lastParallaxFrame = 0;
+      for (const layer of parallaxLayers) {
+        layer.x = layer.y = 0;
+        layer.element.style.removeProperty('--pointer-x');
+        layer.element.style.removeProperty('--pointer-y');
+      }
+    }
     if (!motion && playback) {
-      about.scrollIntoView({behavior: 'instant'});
+      const destination = playback.direction > 0 ? about : run;
+      destination.scrollIntoView({behavior: 'instant'});
       finishPlayback();
     }
     resize();
@@ -284,47 +358,64 @@
   }
 
   mast.inert = true;
+  poster.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !poster.hasAttribute('data-breathing') || !layout) return;
+    const {left, top, width, height} = poster.getBoundingClientRect();
+    pointerX = clamp((event.clientX - left) / width * 2 - 1, -1, 1);
+    pointerY = clamp((event.clientY - top) / height * 2 - 1, -1, 1);
+    clearTimeout(pointerRestTimer);
+    pointerRestTimer = setTimeout(restPointer, 650);
+    schedule();
+  }, {passive: true});
+  poster.addEventListener('pointerleave', () => {
+    clearTimeout(pointerRestTimer);
+    restPointer();
+  });
   next.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !canStart()) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !canPlay(1)) return;
+    if (playback?.direction < 0) return;
     event.preventDefault();
     if (playback) playback.fromLink = true;
-    else startPlayback(true);
+    else startPlayback(1, true);
   });
   addEventListener('wheel', event => {
     const {deltaY, deltaX} = event;
     if (!motion || event.ctrlKey || event.shiftKey || !deltaY || Math.abs(deltaY) <= Math.abs(deltaX)) return;
     const now = performance.now();
-    const tail = deltaY > 0 && now < wheelRelease && now - lastWheel < 160;
-    if (!playback && !tail && (deltaY < 0 || !canStart())) return;
+    const direction = Math.sign(deltaY);
+    const tail = direction === releasedDirection && now < wheelRelease && now - lastWheel < 160;
+    if (!playback && !tail && !canPlay(direction)) return;
     if (event.cancelable) event.preventDefault();
-    if (deltaY > 0) lastWheel = now;
-    if (!playback && !tail) startPlayback();
+    lastWheel = now;
+    if (!playback && !tail) startPlayback(direction);
   }, {passive: false});
-  poster.addEventListener('touchstart', event => {
+  function rememberSwipe(event) {
     const finger = event.touches[0];
-    swipe = canStart() && event.touches.length === 1
-      ? {x: finger.clientX, y: finger.clientY, top: window.scrollY, direction: 0} : null;
-  }, {passive: true});
-  poster.addEventListener('touchmove', event => {
+    swipe = event.touches.length === 1 && (playback || canPlay(1) || canPlay(-1))
+      ? {x: finger.clientX, y: finger.clientY, captured: false} : null;
+  }
+  function readSwipe(event) {
     if (!swipe || event.touches.length !== 1) return;
     const finger = event.touches[0];
     const delta = swipe.y - finger.clientY;
-    if (swipe.direction === 0) {
-      if (Math.abs(delta) < Math.max(12, Math.abs(finger.clientX - swipe.x))) return;
-      swipe.direction = Math.sign(delta);
-      if (swipe.direction > 0 && !playback && canStart()) startPlayback();
-    }
+    const direction = Math.sign(delta);
+    if (!swipe.captured && (Math.abs(delta) < Math.max(4, Math.abs(finger.clientX - swipe.x))
+      || (!playback && !canPlay(direction)))) return;
     if (event.cancelable) event.preventDefault();
-    if (swipe.direction < 0 && !playback) {
-      window.scrollTo({top: Math.max(layout.heroTop, swipe.top + delta), behavior: 'instant'});
+    if (!swipe.captured && Math.abs(delta) >= 12) {
+      swipe.captured = true;
+      if (!playback && canPlay(direction)) startPlayback(direction);
     }
-  }, {passive: false});
+  }
+  addEventListener('touchstart', rememberSwipe, {passive: true});
+  addEventListener('touchmove', readSwipe, {passive: false});
   addEventListener('keydown', event => {
-    if (!['ArrowDown', 'PageDown', ' '].includes(event.key) || event.defaultPrevented || event.shiftKey
+    if (!['ArrowUp', 'PageUp', 'ArrowDown', 'PageDown', ' '].includes(event.key) || event.defaultPrevented || event.shiftKey
       || event.ctrlKey || event.altKey || event.metaKey || event.target.closest?.('a, button, input, textarea, select, [contenteditable]')) return;
-    if (!playback && !canStart()) return;
+    const direction = ['ArrowUp', 'PageUp'].includes(event.key) ? -1 : 1;
+    if (!playback && !canPlay(direction)) return;
     event.preventDefault();
-    if (!playback && !event.repeat) startPlayback();
+    if (!playback && !event.repeat) startPlayback(direction);
   });
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', resize, {passive: true});
@@ -332,6 +423,7 @@
   const geometryObserver = new ResizeObserver(resize);
   geometryObserver.observe(poster);
   geometryObserver.observe(dock);
+  geometryObserver.observe(about);
   schedule();
   requestAnimationFrame(enableLayers);
 })();

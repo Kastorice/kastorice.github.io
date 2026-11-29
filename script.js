@@ -31,16 +31,12 @@
 
   function updateScroll() {
     frame = 0;
-    const top = window.scrollY;
-    const height = document.documentElement.scrollHeight;
-    const fraction = Math.min(1, Math.max(0, top / Math.max(1, height - innerHeight)));
-    header.style.setProperty('--progress', fraction.toFixed(4));
     const offset = header.offsetHeight;
     let active = -1;
     for (const [i, chapter] of chapters.entries()) {
       if (chapter.getBoundingClientRect().top <= offset + innerHeight * .27) active = i;
     }
-    if (fraction >= .999) active = chapters.length - 1;
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = chapters.length - 1;
     if (active !== current) {
       for (const link of [...navLinks, ...menu.querySelectorAll('a')]) {
         if (link.hash === navLinks[active]?.hash) link.setAttribute('aria-current', 'location');

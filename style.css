@@ -56,7 +56,6 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .desktop-index a:hover,.desktop-index a[aria-current]{color:var(--red);border-color:var(--red)}
 .mast-mail,.index-toggle{border:2px solid var(--ink);padding:.3em .8em;background:var(--ink);color:var(--paper)}
 .mast-mail b{margin-left:5px}.mast-mail:hover,.index-toggle:hover{background:var(--red)}
-.mast-progress{position:absolute;bottom:-2px;left:0;width:100%;height:3px;background:var(--red);transform:scaleX(var(--progress,0));transform-origin:left}
 .mobile-index{position:fixed;top:var(--bar);left:0;right:0;z-index:19;background:var(--paper);border-bottom:4px solid;display:grid;grid-template-columns:1fr 1fr;padding:16px;gap:0 18px}
 .mobile-index a{padding:13px 0;border-bottom:1px solid;text-decoration:none;font-weight:bold}
 .end-matter{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:1rem;padding:25px var(--edge);font:700 .8rem var(--mono)}
