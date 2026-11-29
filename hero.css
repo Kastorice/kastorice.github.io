@@ -1,7 +1,6 @@
 .cover-run {
   --cover-height: max(300px, 100vh);
   --cover-height: max(300px, 100svh);
-  --cover-travel: clamp(330px, 70svh, 780px);
   --cover-inset: clamp(18px, 4.2vw, 72px);
   position: relative;
   isolation: isolate;
@@ -20,7 +19,7 @@
 
 /* The next chapter stays in the document flow and passes over the pinned poster. */
 .poster-motion .cover-run {
-  min-height: calc(2 * var(--cover-height) + var(--cover-travel));
+  min-height: calc(2 * var(--cover-height));
   margin-bottom: calc(-1 * var(--cover-height));
 }
 

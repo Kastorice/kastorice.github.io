@@ -30,8 +30,7 @@
   const dockStart = .43;
   const dockEnd = .80;
   const mastOpen = .89;
-  const artworkMs = 820;
-  const chapterMs = 540;
+  const transitionMs = 1260;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
   const mix = (from, to, t) => from + (to - from) * t;
@@ -75,10 +74,10 @@
     const target = dock.getBoundingClientRect();
     const heroTop = run.getBoundingClientRect().top + window.scrollY;
     const chapterTop = about.getBoundingClientRect().top + window.scrollY - mast.offsetHeight;
-    const travel = Math.max(1, chapterTop + mast.offsetHeight - heroTop - pixels.height);
+    const artworkDistance = Math.max(1, (chapterTop - heroTop) * .78);
 
     layout = {
-      width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, travel,
+      width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, artworkDistance,
       firstRadius: Math.hypot(cornerX, cornerY) + 2,
       faceLeft: pixels.left + (cx - x) * pxPerUnit,
       faceTop: (cy - y) * pxPerUnit,
@@ -180,12 +179,9 @@
 
   function startPlayback(fromLink = false) {
     const start = window.scrollY;
-    const handoff = layout.heroTop + layout.travel;
-    const chapterStart = Math.max(handoff, start);
-    // Scroll the chapter into view after the artwork has left the pinned poster.
-    const artworkTime = artworkMs * clamp((handoff - start) / layout.travel);
-    const chapterTime = chapterMs * clamp((layout.chapterTop - chapterStart) / Math.max(1, layout.chapterTop - handoff));
-    playback = {start, chapterStart, handoff, artworkTime, chapterTime, fromLink, lastScroll: start, started: null};
+    const remaining = (layout.chapterTop - start) / Math.max(1, layout.chapterTop - layout.heroTop);
+    const duration = Math.max(1, transitionMs * clamp(remaining));
+    playback = {start, duration, fromLink, lastScroll: start, started: null};
     schedule();
   }
 
@@ -207,13 +203,11 @@
     }
     playback.started ??= now;
     const time = now - playback.started;
-    const {start, handoff, chapterStart, artworkTime, chapterTime} = playback;
-    const top = time < artworkTime
-      ? mix(start, handoff, time / artworkTime)
-      : mix(chapterStart, layout.chapterTop, phase(time, artworkTime, artworkTime + Math.max(1, chapterTime)));
+    const {start, duration} = playback;
+    const top = mix(start, layout.chapterTop, phase(time, 0, duration));
     window.scrollTo({top, behavior: 'instant'});
     playback.lastScroll = window.scrollY;
-    if (time >= artworkTime + chapterTime) finishPlayback();
+    if (time >= duration) finishPlayback();
     else schedule();
   }
 
@@ -239,7 +233,8 @@
     }
 
     advancePlayback(now);
-    const progress = clamp((window.scrollY - layout.heroTop) / layout.travel);
+    // The chapter starts rising with the mask and finishes over a clean red field.
+    const progress = clamp((window.scrollY - layout.heroTop) / layout.artworkDistance);
     if (!resized && progress === lastProgress) return;
     drawPortrait(progress);
     drawPlates(progress);
