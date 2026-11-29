@@ -17,6 +17,7 @@
   const rim = portrait.querySelector('.portrait-rim');
   const geometry = svg.querySelector('.poster-geometry');
   const gate = svg.querySelector('.poster-gate');
+  const gateCut = svg.querySelector('.poster-gate-cut');
   const ghost = svg.querySelector('.poster-ghost');
   const branch = svg.querySelector('.poster-branch');
   const lettering = svg.querySelector('.poster-lettering');
@@ -26,13 +27,15 @@
   const chuanCut = svg.querySelector('#poster-chuan-cut');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const parallaxLayers = [
-    [gate, 10, 6, 4.2],
+    [gate, 10, 6, 4.2, gateCut],
     [ghost, 19, 12, 5.4],
     [branch, 25, 15, 6.6],
     [lettering, 22, 13, 7.2],
     [coverCopy, 13, 8, 9],
     [next, 11, 6, 8]
-  ].map(([element, reachX, reachY, damping]) => ({element, reachX, reachY, damping, x: 0, y: 0}));
+  ].map(([element, reachX, reachY, damping, companion]) => ({
+    elements: companion ? [element, companion] : [element], reachX, reachY, damping, x: 0, y: 0
+  }));
 
   const artWidth = 1672;
   const artHeight = 940.5;
@@ -170,8 +173,11 @@
     geometry.setAttribute('transform', geometryShift);
     songDiagonal.setAttribute('transform', geometryShift);
     geometry.setAttribute('opacity', 1 - geometryOut);
-    gate.setAttribute('transform', `translate(${-width * .18 * gateOut} ${height * .13 * gateOut})`);
-    gate.setAttribute('opacity', 1 - gateOut);
+    const gateShift = `translate(${-width * .18 * gateOut} ${height * .13 * gateOut})`;
+    for (const rail of [gate, gateCut]) {
+      rail.setAttribute('transform', gateShift);
+      rail.setAttribute('opacity', 1 - gateOut);
+    }
     ghost.setAttribute('transform', place(ghostX + width * .16 * ghostOut, ghostY - height * .12 * ghostOut, mix(1, .60, narrow), 1325, 260));
     ghost.setAttribute('opacity', 1 - ghostOut);
     branch.setAttribute('transform', place(branchX + width * .14 * branchOut, height * .16 * branchOut, mix(1, .74, narrow), 1340, 796));
@@ -212,8 +218,10 @@
       if (x !== layer.x || y !== layer.y) {
         layer.x = x;
         layer.y = y;
-        layer.element.style.setProperty('--pointer-x', x.toFixed(3) + 'px');
-        layer.element.style.setProperty('--pointer-y', y.toFixed(3) + 'px');
+        for (const element of layer.elements) {
+          element.style.setProperty('--pointer-x', x.toFixed(3) + 'px');
+          element.style.setProperty('--pointer-y', y.toFixed(3) + 'px');
+        }
       }
       settling ||= x !== targetX || y !== targetY;
     }
@@ -327,8 +335,10 @@
       pointerX = pointerY = lastParallaxFrame = 0;
       for (const layer of parallaxLayers) {
         layer.x = layer.y = 0;
-        layer.element.style.removeProperty('--pointer-x');
-        layer.element.style.removeProperty('--pointer-y');
+        for (const element of layer.elements) {
+          element.style.removeProperty('--pointer-x');
+          element.style.removeProperty('--pointer-y');
+        }
       }
     }
     if (!motion && playback) {

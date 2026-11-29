@@ -57,13 +57,10 @@
                 <use href="assets/hu-tao-layers.svg#poster-blossom" width="1672" height="940.5"></use>
               </g>
               <clipPath id="portrait-mask"><circle></circle></clipPath>
-              <filter id="poster-ink-silhouette">
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix>
-              </filter>
               <mask id="poster-song-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="941">
                 <!-- Lower edge of the original black diagonal. -->
                 <path fill="white" d="M0 454L878 92H1672V941H0Z"></path>
-                <use href="#cover-gate" filter="url(#poster-ink-silhouette)"></use>
+                <use class="poster-gate-cut" href="assets/hu-tao-layers.svg#poster-gate-rail" fill="black"></use>
               </mask>
               <mask id="poster-chuan-cut" maskUnits="userSpaceOnUse" x="836" y="0" width="836" height="941" mask-type="alpha">
                 <use href="#cover-ghost"></use>
@@ -72,7 +69,7 @@
             <g>
               <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
               <g class="poster-geometry"><use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use></g>
-              <g id="cover-gate" class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
+              <g class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
               <g id="cover-ghost" class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
             </g>
             <g class="poster-lettering" aria-hidden="true">

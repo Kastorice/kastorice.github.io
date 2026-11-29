@@ -15,8 +15,9 @@
   </symbol>
   <symbol id="poster-gate" viewBox="0 0 1672 940.5" overflow="visible">
     <g id="gate" fill="#262528">
-          <path d="M142 382L151 361L413 490L410 509ZM187 350L201 338L359 421L355 438ZM255 320L272 309L207 737L189 754ZM343 422L359 421L328 639L310 668ZM333 495L404 527L392 609L310 667Z"/>
-        </g>
+      <path id="poster-gate-rail" d="M142 382L151 361L413 490L410 509Z"/>
+      <path d="M187 350L201 338L359 421L355 438ZM255 320L272 309L207 737L189 754ZM343 422L359 421L328 639L310 668ZM333 495L404 527L392 609L310 667Z"/>
+    </g>
     <path id="left-petal" fill="#dfd2c8" d="M133 647C134 624 147 602 170 602C177 603 182 598 187 593L182 607L187 605C183 631 164 642 139 640Z"/>
   </symbol>
   <symbol id="poster-ghost" viewBox="0 0 1672 940.5" overflow="visible">

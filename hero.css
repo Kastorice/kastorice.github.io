@@ -220,13 +220,13 @@
   .cover-poster[data-breathing] { --sway-state: running; }
 
   #poster-name,
-  .poster-gate, .poster-ghost, .poster-branch,
+  .poster-gate, .poster-gate-cut, .poster-ghost, .poster-branch,
   .cover-text, .cover-chrome .cover-next {
     animation: cover-sway 9.4s ease-in-out infinite;
     animation-play-state: var(--sway-state, paused);
   }
 
-  .poster-gate { --sway-x: 3px; --sway-y: 2px; }
+  .poster-gate, .poster-gate-cut { --sway-x: 3px; --sway-y: 2px; }
   .poster-ghost, .poster-branch { --sway-x: 8px; --sway-y: 5px; }
   .cover-text, .cover-chrome .cover-next { --sway-x: 9px; --sway-y: 5px; }
 
