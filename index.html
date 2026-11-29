@@ -9,14 +9,19 @@
   <link rel="preload" as="image" href="assets/hu-tao-solid.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/nameplate.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="chapters.css">
   <link rel="stylesheet" href="projects.css">
   <script src="script.js" defer></script>
+  <script src="hero.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#about">跳到关于我</a>
   <header class="folio-mast">
-    <a class="identity" href="#home" aria-label="松川，回到封面"><i aria-hidden="true"></i><b>KASTORICE</b><span>松川</span></a>
+    <a class="identity mast-identity" href="#home" aria-label="松川 / Kastorice，回到封面">
+      <svg class="mast-portrait portrait-badge" viewBox="550 108 380 380" aria-hidden="true"><use href="#hu-tao-portrait"></use></svg>
+      <span class="identity-name">松川</span><b lang="en">Kastorice</b>
+    </a>
     <nav class="desktop-index" aria-label="主导航">
         <a href="#about">关于我</a>
         <a href="#skills">技能</a>
@@ -25,7 +30,7 @@
         <a href="#articles">文章</a>
         <a href="#contact">联系</a>
     </nav>
-    <a class="mast-mail" href="mailto:kastorice@foxmail.com" aria-label="给松川发邮件">来信 <b aria-hidden="true">↗</b></a>
+    <a class="mast-mail" href="mailto:kastorice@foxmail.com" aria-label="给松川发邮件">联系我 <b aria-hidden="true">↗</b></a>
     <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>目录 <span aria-hidden="true">☰</span></button>
     <div class="mast-progress" aria-hidden="true"></div>
   </header>
@@ -35,26 +40,53 @@
         <a href="#experience">经历</a>
         <a href="#articles">文章</a>
         <a href="#contact">联系</a></nav>
+  <svg class="flying-portrait portrait-badge" viewBox="550 108 380 380" aria-hidden="true" hidden>
+    <use href="#hu-tao-portrait"></use>
+    <circle cx="740" cy="298" r="189" fill="none" stroke="#f2e8d5" stroke-width="2"></circle>
+  </svg>
   <main>
     <section id="home" class="cover-run" aria-labelledby="cover-name">
       <div class="cover-pin">
         <div class="cover-poster">
-          <div class="poster-image"><img class="hero-art" src="assets/hu-tao-solid.svg" width="1920" height="1080" alt="胡桃侧身望向左上方，帽上梅花与右侧枝条呼应，身后是深红、炭黑与纸色构成的对角线。"><img class="hero-proof" src="assets/hu-tao-solid.svg" width="1920" height="1080" alt="" aria-hidden="true"></div>
-          <div class="paper-plane" aria-hidden="true"></div>
-          <h1 class="cover-name" id="cover-name" aria-label="松川 / Kastorice">松川</h1>
-          <div class="name-on-print" aria-hidden="true"><span class="cover-name">松川</span></div>
-          <div class="subject-layer" aria-hidden="true">
-            <div class="poster-image"><img src="assets/hu-tao-foreground.svg" width="1920" height="1080" alt=""><img class="hero-proof" src="assets/hu-tao-foreground.svg" width="1920" height="1080" alt=""></div>
+          <h1 id="cover-name" class="sr-only">松川 / Kastorice</h1>
+          <img class="cover-fallback" src="assets/hu-tao-solid.svg" width="1920" height="1080" alt="胡桃构成主义海报">
+          <div class="cover-fallback-name" aria-hidden="true"><span>松</span><span>川</span></div>
+          <svg class="cover-art" viewBox="0 0 1672 940.5" preserveAspectRatio="xMidYMid slice" role="img" aria-label="胡桃构成主义海报，「松」与「川」在人物两侧">
+            <defs>
+              <g id="hu-tao-portrait">
+                <use href="assets/hu-tao-layers.svg#poster-subject" width="1672" height="940.5"></use>
+                <use href="assets/hu-tao-layers.svg#poster-blossom" width="1672" height="940.5"></use>
+              </g>
+              <clipPath id="portrait-mask"><circle></circle></clipPath>
+            </defs>
+            <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
+            <g class="poster-ground">
+              <use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use>
+              <use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use>
+            </g>
+            <g class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
+            <g id="poster-name" aria-hidden="true" text-anchor="middle" dominant-baseline="central">
+              <text>松</text>
+              <text>川</text>
+            </g>
+            <g class="poster-portrait" clip-path="url(#portrait-mask)">
+              <circle class="portrait-matte" fill="#991d20" opacity="0"></circle>
+              <use href="#hu-tao-portrait"></use>
+              <circle class="portrait-rim" fill="none" stroke="#f2e8d5" opacity="0"></circle>
+            </g>
+            <g class="poster-branch"><use href="assets/hu-tao-layers.svg#poster-branch" width="1672" height="940.5"></use></g>
+          </svg>
+          <div class="cover-chrome">
+            <div class="cover-meta"><b>个人作品集</b><span>PORTFOLIO / 2026</span></div>
+            <div class="cover-text">
+              <span class="latin-name" lang="en">KASTORICE</span>
+              <p>交互实验、开发手记与网页排版。</p>
+              <a href="#projects" class="print-action"><span>翻看我的作品</span><b aria-hidden="true">↘</b></a>
+            </div>
+            <button type="button" class="proof-trigger" hidden><i aria-hidden="true"></i> 分色看封面 <span aria-hidden="true">＋</span></button>
+            <a class="cover-next" href="#about">向下翻阅 <b aria-hidden="true">↓</b></a>
           </div>
-          <div class="cover-meta"><b>个人作品集</b><span>PORTFOLIO / 2026</span></div>
-          <div class="cover-text">
-            <span class="latin-name" lang="en">KASTORICE</span>
-            <p>我做交互实验，写开发手记，<br>也把网页当成可以翻阅的海报。</p>
-            <a href="#projects" class="print-action"><span>翻看我的作品</span><b aria-hidden="true">↘</b></a>
-          </div>
-          <button type="button" class="proof-trigger" hidden><i aria-hidden="true"></i> 分色看封面 <span aria-hidden="true">＋</span></button>
         </div>
-        <div class="caption-rule"><div><i class="register-mark" aria-hidden="true"></i><b>封面图版</b><span>胡桃 / HU TAO</span></div><a href="#about"><span class="scroll-rule" aria-hidden="true"></span> 向下翻阅 ↓</a></div>
       </div>
     </section>
     <section id="about" class="leaf leaf-about" data-scene="1" aria-labelledby="leaf-about-title">

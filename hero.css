@@ -1,0 +1,263 @@
+.cover-run {
+  --cover-height: max(300px, 100vh);
+  --cover-height: max(300px, 100svh);
+  --cover-travel: clamp(330px, 70svh, 780px);
+  --cover-inset: clamp(18px, 4.2vw, 72px);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  background: #991d20;
+}
+
+.cover-run .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The next chapter stays in the document flow and passes over the pinned poster. */
+.poster-motion .cover-run {
+  min-height: calc(2 * var(--cover-height) + var(--cover-travel));
+  margin-bottom: calc(-1 * var(--cover-height));
+}
+
+.poster-motion .cover-pin {
+  position: sticky;
+  top: 0;
+}
+
+.poster-motion .leaf-about {
+  z-index: 1;
+  border-top: 5px solid var(--red);
+}
+
+.cover-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: var(--cover-height);
+  background: #991d20;
+  color: var(--paper);
+}
+
+.cover-art, .cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-art {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-fallback {
+  object-fit: cover;
+  object-position: 45% center;
+}
+
+.poster-layered .cover-art {
+  visibility: visible;
+}
+
+.poster-layered :is(.cover-fallback, .cover-fallback-name) {
+  display: none;
+}
+
+#poster-name {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 6px;
+  stroke-linejoin: bevel;
+  paint-order: stroke fill;
+  font-family: Nameplate, "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+}
+
+.cover-fallback-name span {
+  position: absolute;
+  color: var(--paper);
+  font: 900 clamp(65px, min(21vw, 36svh), 360px)/1 Nameplate, "Microsoft YaHei", sans-serif;
+  -webkit-text-stroke: 0.018em var(--ink);
+  paint-order: stroke fill;
+}
+
+.cover-fallback-name span:first-child {
+  top: 22%;
+  left: 5%;
+  transform: rotate(-11deg);
+}
+
+.cover-fallback-name span:last-child {
+  top: 26%;
+  right: 5%;
+  transform: rotate(-8deg);
+}
+
+.cover-chrome {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--cover-chrome-opacity, 1);
+  pointer-events: none;
+}
+
+.cover-meta {
+  position: absolute;
+  top: max(var(--cover-inset), env(safe-area-inset-top));
+  left: var(--cover-inset);
+  display: grid;
+  justify-items: start;
+  font: 700 0.72rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.cover-meta b {
+  padding: 7px 9px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.cover-meta span {
+  padding: 5px 8px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cover-text {
+  position: absolute;
+  left: var(--cover-inset);
+  bottom: max(var(--cover-inset), env(safe-area-inset-bottom));
+  display: grid;
+  max-width: calc(100% - 2 * var(--cover-inset));
+  justify-items: start;
+  gap: clamp(6px, 1.3svh, 13px);
+}
+
+.latin-name {
+  padding: 0.04em 0.13em 0.085em 0.09em;
+  transform: rotate(-5deg);
+  transform-origin: left bottom;
+  border: 1px solid var(--paper);
+  background: var(--red);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--paper);
+  font: italic 900 clamp(2.45rem, min(6vw, 9svh), 7.25rem)/0.88 var(--wide);
+  letter-spacing: -0.025em;
+}
+
+.cover-text p {
+  margin: 0;
+  padding: 0.32em 0.62em;
+  border-left: 4px solid var(--red);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(0.84rem, 1.07vw, 1.075rem);
+  font-weight: 700;
+}
+
+.cover-chrome :is(.print-action, .proof-trigger, .cover-next),
+.reader-close {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  overflow: hidden;
+  padding: 0.35em 0.75em;
+  border: 1px solid var(--paper);
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.cover-chrome :is(.print-action, .proof-trigger, .cover-next)::before,
+.reader-close::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--red);
+  content: "";
+  transform: translateX(-100%);
+  transition: transform 100ms linear;
+}
+
+.cover-chrome :is(.print-action, .proof-trigger, .cover-next):is(:hover, :focus-visible)::before,
+.reader-close:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+
+.cover-chrome :is(.print-action, .proof-trigger, .cover-next):active,
+.reader-close:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cover-chrome .proof-trigger,
+.cover-chrome .cover-next {
+  position: absolute;
+  right: var(--cover-inset);
+}
+
+.cover-chrome .proof-trigger {
+  top: max(var(--cover-inset), env(safe-area-inset-top));
+}
+
+.proof-trigger i {
+  flex: 0 0 10px;
+  height: 10px;
+  border: 1px solid var(--paper);
+  background: var(--red);
+  box-shadow: -3px -3px 0 var(--paper);
+}
+
+.cover-chrome .cover-next {
+  bottom: max(var(--cover-inset), env(safe-area-inset-bottom));
+}
+
+.cover-chrome .cover-next b {
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cover-run { --cover-inset: 15px; }
+  .cover-meta span { display: none; }
+  .latin-name { font-size: clamp(2.15rem, 10.5vw, 3.9rem); }
+
+  .cover-chrome :is(.print-action, .proof-trigger, .cover-next) {
+    gap: 7px;
+    min-height: 36px;
+    font-size: 0.76rem;
+  }
+
+  .cover-chrome .cover-next { font-family: var(--mono); }
+}
+
+@media (max-width: 365px) {
+  .cover-run { --cover-inset: 12px; }
+  .cover-text p { font-size: 0.78rem; }
+}
+
+@media (max-height: 475px) and (orientation: landscape) {
+  .cover-run { --cover-inset: 12px; }
+  .cover-text { gap: 5px; }
+  .cover-meta span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-chrome :is(.print-action, .proof-trigger, .cover-next)::before,
+  .reader-close::before { transition: none; }
+}

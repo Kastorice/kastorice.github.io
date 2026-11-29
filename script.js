@@ -1,7 +1,5 @@
 (() => {
   const header = document.querySelector('.folio-mast');
-  const cover = document.querySelector('.cover-run');
-  const poster = document.querySelector('.cover-poster');
   const menu = document.querySelector('#mobile-index');
   const toggle = document.querySelector('.index-toggle');
   const dialog = document.querySelector('#proof-reader');
@@ -11,7 +9,6 @@
   const note = dialog.querySelector('.reader-note');
   const navLinks = [...header.querySelectorAll('.desktop-index a')];
   const chapters = navLinks.map(link => document.querySelector(link.hash));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width:850px)');
   let current = -2;
   let frame = 0;
@@ -33,6 +30,9 @@
     if (event.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
   });
   mobile.addEventListener('change', closeMenu);
+  new MutationObserver(() => {
+    if (header.inert && !menu.hidden) closeMenu();
+  }).observe(header, {attributeFilter: ['inert']});
 
   function updateScroll() {
     frame = 0;
@@ -53,15 +53,10 @@
       }
       current = active;
     }
-    if (reduced.matches || top > cover.offsetHeight) return;
-    const progress = Math.min(1, Math.max(0, top / Math.max(1, cover.offsetHeight - innerHeight + offset)));
-    poster.style.setProperty('--reveal', (100 - progress * 90).toFixed(1) + '%');
-    poster.style.setProperty('--image-shift', (progress * -5).toFixed(1) + 'px');
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(updateScroll); }
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);
-  reduced.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   updateScroll();
 
