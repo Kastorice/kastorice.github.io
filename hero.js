@@ -4,9 +4,8 @@
   const svg = poster.querySelector('.cover-art');
   const chrome = poster.querySelector('.cover-chrome');
   const coverCopy = chrome.querySelector('.cover-text');
-  const next = poster.querySelector('.cover-next');
+  const github = poster.querySelector('.cover-github');
   const about = document.querySelector('#about');
-  const aboutHeading = about.querySelector('h2');
   const mast = document.querySelector('.folio-mast');
   const dock = mast.querySelector('.mast-portrait');
   const flyer = document.querySelector('.flying-portrait');
@@ -32,7 +31,7 @@
     [branch, 25, 15, 6.6],
     [lettering, 22, 13, 7.2],
     [coverCopy, 13, 8, 9],
-    [next, 11, 6, 8]
+    [github, 11, 6, 8]
   ].map(([element, reachX, reachY, damping, companion]) => ({
     elements: companion ? [element, companion] : [element], reachX, reachY, damping, x: 0, y: 0
   }));
@@ -42,10 +41,11 @@
   const crop = flyer.viewBox.baseVal;
   const faceX = crop.x + crop.width / 2;
   const faceY = crop.y + crop.height / 2;
-  const dockStart = .43;
-  const dockEnd = .80;
-  const mastOpen = .89;
-  const transitionMs = 880;
+  const maskStart = .065;
+  const flightStart = .51;
+  const dockEnd = .95;
+  const mastStart = .73;
+  const transitionMs = 520;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
   const mix = (from, to, t) => from + (to - from) * t;
@@ -96,7 +96,7 @@
     const chapter = about.getBoundingClientRect();
     const chapterTop = chapter.top + window.scrollY - mast.offsetHeight;
     const chapterEnd = chapter.bottom + window.scrollY - mast.offsetHeight;
-    const artworkDistance = Math.max(1, (chapterTop - heroTop) * .78);
+    const artworkDistance = Math.max(1, (chapterTop - heroTop) * .82);
 
     layout = {
       width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, chapterEnd, artworkDistance,
@@ -137,9 +137,9 @@
   }
 
   function drawPortrait(progress) {
-    const maskAmount = phase(progress, .025, dockStart);
-    const lifted = progress > dockStart;
-    const handedOff = progress >= mastOpen;
+    const maskAmount = phase(progress, maskStart, flightStart);
+    const lifted = progress > flightStart;
+    const handedOff = progress >= dockEnd;
     const showFloating = lifted && !handedOff;
     portrait.setAttribute('visibility', lifted ? 'hidden' : 'visible');
     flyer.toggleAttribute('hidden', !showFloating);
@@ -147,13 +147,13 @@
     if (!lifted) {
       const radius = mix(layout.firstRadius, layout.finalRadius, maskAmount);
       mask.setAttribute('r', radius);
-      const outline = phase(progress, .32, dockStart);
+      const outline = phase(progress, .36, flightStart);
       rim.setAttribute('r', radius - layout.subjectScale);
       matte.setAttribute('opacity', outline);
       rim.setAttribute('opacity', outline);
     }
     if (showFloating) {
-      const t = phase(progress, dockStart, dockEnd);
+      const t = phase(progress, flightStart, dockEnd);
       const arc = Math.sin(Math.PI * t);
       const x = mix(layout.faceLeft, layout.targetX, t) + arc * Math.min(58, layout.faceLeft * .16);
       const y = mix(layout.faceTop, layout.targetY, t) - arc * Math.min(64, layout.faceTop * .14);
@@ -164,11 +164,11 @@
 
   function drawPlates(progress) {
     const {width, height, narrow, ghostX, ghostY, branchX, titleX, titleY} = layout;
-    const geometryOut = phase(progress, .12, .84);
-    const gateOut = phase(progress, .075, .60);
-    const ghostOut = phase(progress, .09, .69);
-    const branchOut = phase(progress, .06, .74);
-    const lettersOut = phase(progress, .13, .73);
+    const geometryOut = phase(progress, .10, dockEnd);
+    const gateOut = phase(progress, .05, .76);
+    const ghostOut = phase(progress, .07, .85);
+    const branchOut = phase(progress, .06, .88);
+    const lettersOut = phase(progress, .09, .87);
     const geometryShift = `translate(${-width * .13 * geometryOut} ${-height * .082 * geometryOut})`;
     geometry.setAttribute('transform', geometryShift);
     songDiagonal.setAttribute('transform', geometryShift);
@@ -189,7 +189,7 @@
       const direction = i === 0 ? -1 : 1;
       letter.setAttribute('transform', `translate(${direction * width * .115 * lettersOut} ${-height * .045 * lettersOut}) rotate(${angle} ${titleX[i]} ${titleY[i]})`);
     });
-    const chromeOut = phase(progress, .065, .48);
+    const chromeOut = phase(progress, maskStart, .68);
     const opacity = 1 - chromeOut;
     chrome.style.setProperty('--cover-chrome-opacity', opacity);
     chrome.style.setProperty('--cover-chrome-shift', (18 * chromeOut) + 'px');
@@ -237,25 +237,22 @@
       : top > layout.heroTop + 3 && top < layout.chapterEnd - 2;
   }
 
-  function startPlayback(direction, fromLink = false) {
+  function startPlayback(direction) {
     const start = window.scrollY;
     const target = direction > 0 ? layout.chapterTop : layout.heroTop;
     const remaining = Math.abs(target - start) / Math.max(1, layout.chapterTop - layout.heroTop);
     const duration = Math.max(1, transitionMs * clamp(remaining, 0, 1.4));
     window.scrollTo({top: start, behavior: 'instant'});
-    playback = {start, target, direction, duration, fromLink, lastScroll: start, started: null};
+    playback = {start, target, direction, duration, lastScroll: start, started: performance.now()};
     schedule();
   }
 
   function finishPlayback() {
-    const {fromLink, direction} = playback;
+    const {direction} = playback;
     playback = null;
     wheelRelease = performance.now() + 260;
     releasedDirection = direction;
-    if (fromLink) {
-      if (location.hash !== next.hash) history.pushState(null, '', next.hash);
-      aboutHeading.focus({preventScroll: true});
-    } else if (direction < 0 && location.hash && location.hash !== '#home') {
+    if (direction < 0 && location.hash && location.hash !== '#home') {
       history.replaceState(history.state, '', '#home');
     }
   }
@@ -266,13 +263,13 @@
       playback = null;
       return;
     }
-    playback.started ??= now;
-    const time = now - playback.started;
-    const {start, target, duration} = playback;
-    const top = mix(start, target, phase(time, 0, duration));
+    const {start, target, duration, started} = playback;
+    const time = clamp((now - started) / duration);
+    const eased = time + time * time * (1 - time);
+    const top = mix(start, target, eased);
     window.scrollTo({top, behavior: 'instant'});
     playback.lastScroll = window.scrollY;
-    if (time >= duration) finishPlayback();
+    if (time === 1) finishPlayback();
     else schedule();
   }
 
@@ -284,7 +281,7 @@
       measure();
       layoutDirty = false;
       if (playback && Math.abs(previousChapterTop - layout.chapterTop) > 1) {
-        startPlayback(playback.direction, playback.fromLink);
+        startPlayback(playback.direction);
       }
     }
 
@@ -312,7 +309,7 @@
     if (!resized && progress === lastProgress) return;
     drawPortrait(progress);
     drawPlates(progress);
-    drawMast(phase(progress, .73, mastOpen));
+    drawMast(phase(progress, mastStart, dockEnd));
     lastProgress = progress;
   }
 
@@ -381,13 +378,6 @@
     clearTimeout(pointerRestTimer);
     restPointer();
   });
-  next.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !canPlay(1)) return;
-    if (playback?.direction < 0) return;
-    event.preventDefault();
-    if (playback) playback.fromLink = true;
-    else startPlayback(1, true);
-  });
   addEventListener('wheel', event => {
     const {deltaY, deltaX} = event;
     if (!motion || event.ctrlKey || event.shiftKey || !deltaY || Math.abs(deltaY) <= Math.abs(deltaX)) return;
@@ -412,7 +402,7 @@
     if (!swipe.captured && (Math.abs(delta) < Math.max(4, Math.abs(finger.clientX - swipe.x))
       || (!playback && !canPlay(direction)))) return;
     if (event.cancelable) event.preventDefault();
-    if (!swipe.captured && Math.abs(delta) >= 12) {
+    if (!swipe.captured && Math.abs(delta) >= 10) {
       swipe.captured = true;
       if (!playback && canPlay(direction)) startPlayback(direction);
     }

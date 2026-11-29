@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Hu Tao Title";
+  src: url(assets/hu-tao-title.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+6843, U+80E1;
+}
+
 .cover-run {
   --cover-height: max(300px, 100vh);
   --cover-height: max(300px, 100svh);
@@ -80,14 +88,14 @@
 }
 
 .poster-lettering {
-  font-family: Nameplate, "Microsoft YaHei", sans-serif;
+  font-family: "Hu Tao Title", "Microsoft YaHei", sans-serif;
   font-weight: 900;
 }
 
 .cover-fallback-name span {
   position: absolute;
   color: var(--paper);
-  font: 900 clamp(65px, min(21vw, 36svh), 360px)/1 Nameplate, "Microsoft YaHei", sans-serif;
+  font: 900 clamp(65px, min(21vw, 36svh), 360px)/1 "Hu Tao Title", "Microsoft YaHei", sans-serif;
 }
 
 .cover-fallback-name span:first-child {
@@ -122,15 +130,27 @@
 }
 
 .latin-name {
-  padding: 0.04em 0.13em 0.085em;
+  display: grid;
+  justify-items: start;
   transform: rotate(-5deg) skewX(-8deg);
   transform-origin: left bottom;
-  border: 1px solid var(--paper);
-  background: var(--red);
-  box-shadow: 5px 5px 0 var(--ink);
+  filter: drop-shadow(5px 5px 0 var(--ink));
   color: var(--paper);
   font: 900 clamp(2.45rem, min(6vw, 9svh), 7.25rem)/0.88 "Barlow Condensed Upright", Impact, sans-serif;
   letter-spacing: -0.025em;
+}
+
+.latin-name span {
+  padding: 0.04em 0.13em;
+  border: 1px solid var(--paper);
+  background: var(--red);
+}
+
+.latin-name span + span {
+  margin-top: -1px;
+  padding-top: 0;
+  padding-bottom: 0.085em;
+  border-top: 0;
 }
 
 .cover-text p {
@@ -143,7 +163,7 @@
   font-weight: 700;
 }
 
-.cover-chrome :is(.print-action, .cover-next) {
+.cover-chrome :is(.print-action, .cover-github) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -164,7 +184,7 @@
   pointer-events: auto;
 }
 
-.cover-chrome :is(.print-action, .cover-next)::before {
+.cover-chrome :is(.print-action, .cover-github)::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -174,36 +194,36 @@
   transition: transform 100ms linear;
 }
 
-.cover-chrome :is(.print-action, .cover-next):is(:hover, :focus-visible)::before {
+.cover-chrome :is(.print-action, .cover-github):is(:hover, :focus-visible)::before {
   transform: none;
 }
 
-.cover-chrome :is(.print-action, .cover-next):active {
+.cover-chrome :is(.print-action, .cover-github):active {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
 
-.cover-chrome .cover-next {
+.cover-chrome .cover-github {
   position: absolute;
   right: var(--cover-inset);
   bottom: max(var(--cover-inset), env(safe-area-inset-bottom));
 }
 
-.cover-chrome .cover-next b {
-  font-size: 1rem;
+.cover-chrome .cover-github svg {
+  flex: none;
 }
 
 @media (max-width: 640px) {
   .cover-run { --cover-inset: 15px; }
   .latin-name { font-size: clamp(2.15rem, 10.5vw, 3.9rem); }
 
-  .cover-chrome :is(.print-action, .cover-next) {
+  .cover-chrome :is(.print-action, .cover-github) {
     gap: 7px;
     min-height: 36px;
     font-size: 0.76rem;
   }
 
-  .cover-chrome .cover-next { font-family: var(--mono); }
+  .cover-chrome .cover-github { font-family: var(--mono); }
 }
 
 @media (max-width: 365px) {
@@ -221,14 +241,14 @@
 
   #poster-name,
   .poster-gate, .poster-gate-cut, .poster-ghost, .poster-branch,
-  .cover-text, .cover-chrome .cover-next {
+  .cover-text, .cover-chrome .cover-github {
     animation: cover-sway 9.4s ease-in-out infinite;
     animation-play-state: var(--sway-state, paused);
   }
 
   .poster-gate, .poster-gate-cut { --sway-x: 3px; --sway-y: 2px; }
   .poster-ghost, .poster-branch { --sway-x: 8px; --sway-y: 5px; }
-  .cover-text, .cover-chrome .cover-next { --sway-x: 9px; --sway-y: 5px; }
+  .cover-text, .cover-chrome .cover-github { --sway-x: 9px; --sway-y: 5px; }
 
   @keyframes cover-sway {
     0%, 100% { translate: var(--pointer-x, 0px) calc(var(--pointer-y, 0px) + var(--sway-y, 7px)); }
@@ -239,5 +259,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cover-chrome :is(.print-action, .cover-next)::before { transition: none; }
+  .cover-chrome :is(.print-action, .cover-github)::before { transition: none; }
 }
