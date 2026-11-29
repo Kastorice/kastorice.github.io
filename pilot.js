@@ -1,69 +1,74 @@
 (() => {
   const panel = document.getElementById('pilot');
-  const input = panel.querySelector('#drive');
-  const emit = (name,detail) => window.dispatchEvent(new CustomEvent(name,{detail}));
+  const modes = ['rotor', 'prism', 'echo'];
+  const controls = [...panel.querySelectorAll('[name="optics"]')];
+  const speed = panel.querySelector('#drive');
   const theater = panel.querySelector('#theater');
-  let ownsFullscreen = false;
-  theater.hidden = !document.fullscreenEnabled;
-  theater.onclick = async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else { await document.documentElement.requestFullscreen(); ownsFullscreen = true; }
-    } catch { theater.textContent='全屏不可用'; }
-  };
-  document.addEventListener('fullscreenchange', () => {
-    theater.textContent = document.fullscreenElement ? '窗口模式' : '全屏';
-    if (!document.fullscreenElement) ownsFullscreen=false;
-  });
-  document.getElementById('takeover').addEventListener('click', () => {
-    panel.showModal();
-    document.body.classList.add('in-cockpit');
-    emit('stage-pilot',true);
-    emit('stage-mode',Number(panel.querySelector(':checked').value));
-    emit('stage-drive',Number(input.value)/100);
-  });
-  panel.querySelector('#release').onclick = () => panel.close();
-  panel.addEventListener('close', () => {
-    if (ownsFullscreen && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-    document.body.classList.remove('in-cockpit');
-    emit('stage-pilot',false);
-    emit('stage-mode',Number(document.querySelector('[name="project-mode"]:checked')?.value || 0));
-    emit('stage-drive',.4);
-  });
-  panel.querySelectorAll('[name=optics]').forEach(radio=>{
-    radio.onchange=()=>emit('stage-mode',Number(radio.value));
-  });
-  input.oninput=()=>{
-    panel.querySelector('#drive-value').textContent=input.value+'%';
-    emit('stage-drive',Number(input.value)/100);
-  };
-  const fire = () => document.querySelector('#pulse').click();
+  const motion = panel.querySelector('#motion');
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
   const terminal = panel.querySelector('.command-bay');
   const command = terminal.querySelector('input');
-  const response = terminal.querySelector('output');
-  const modes = ['rotor','prism','echo'];
-  terminal.addEventListener('toggle',()=>{ if(terminal.open) command.focus(); });
-  terminal.querySelector('form').onsubmit = event => {
+  const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, {detail}));
+  const fire = () => emit('stage-pulse');
+  let motionOverride = false;
+
+  emit('stage-pilot', true);
+  function setSpeed() {
+    panel.querySelector('#drive-value').value = speed.value + '%';
+    emit('stage-drive', Number(speed.value) / 100);
+  }
+  function setMotion(enabled) {
+    motion.setAttribute('aria-pressed', String(enabled));
+    motion.textContent = enabled ? '暂停动态' : '恢复动态';
+    emit('stage-motion', enabled);
+  }
+  controls.forEach(radio => {
+    radio.addEventListener('change', () => emit('stage-mode', Number(radio.value)));
+  });
+  speed.addEventListener('input', setSpeed);
+  panel.querySelector('#fire').addEventListener('click', fire);
+  motion.addEventListener('click', () => {
+    motionOverride = true;
+    setMotion(motion.getAttribute('aria-pressed') !== 'true');
+  });
+  system.addEventListener('change', () => {
+    if (!motionOverride) setMotion(!system.matches);
+  });
+  setMotion(!system.matches);
+
+  theater.hidden = !document.fullscreenEnabled;
+  theater.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await panel.requestFullscreen();
+    } catch {
+      theater.textContent = '全屏不可用';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    theater.textContent = document.fullscreenElement ? '退出全屏' : '全屏显示';
+  });
+
+  terminal.addEventListener('toggle', () => { if (terminal.open) command.focus(); });
+  terminal.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
-    const tokens=command.value.trim().toLowerCase().split(/\s+/);
-    let result='可用指令：help / inspect / pulse / drive 0–100 / mode rotor|prism|echo';
-    if(tokens[0]==='pulse'){fire(); result='pulse → emitted';}
-    if(tokens[0]==='inspect'){
-      const mode=modes[Number(panel.querySelector(':checked').value)];
-      result='optics.mode = '+mode+'   drive = '+input.value+'%';
+    const [action, arg] = command.value.trim().toLowerCase().split(/\s+/);
+    let result = 'help / inspect / pulse / drive 0–100 / mode rotor|prism|echo';
+    if (action === 'inspect') {
+      const active = controls.find(radio => radio.checked);
+      result = 'optics.mode = ' + modes[Number(active.value)] + ' · drive = ' + speed.value + '%';
+    } else if (action === 'pulse') {
+      fire();
+      result = 'pulse → emitted';
+    } else if (action === 'mode' && modes.includes(arg)) {
+      controls[modes.indexOf(arg)].click();
+      result = 'optics.mode → ' + arg;
+    } else if (action === 'drive' && /^\d{1,3}$/.test(arg) && Number(arg) <= 100) {
+      speed.value = arg;
+      setSpeed();
+      result = 'drive → ' + speed.value + '%';
     }
-    if(tokens[0]==='mode' && modes.includes(tokens[1])){
-      panel.querySelectorAll('[name=optics]')[modes.indexOf(tokens[1])].click();
-      result='optics.mode → '+tokens[1];
-    }
-    if(tokens[0]==='drive' && /^\d{1,3}$/.test(tokens[1]) && Number(tokens[1])<=100){
-      input.value=tokens[1];input.dispatchEvent(new Event('input'));
-      result='drive → '+input.value+'%';
-    }
-    response.textContent=result;command.select();
-  };
-  panel.querySelector('#pilot-pulse').onclick=fire;
-  panel.addEventListener('click', event => {
-    if (event.target === panel || event.target.classList.contains('pilot-reticle')) fire();
+    terminal.querySelector('output').value = result;
+    command.select();
   });
 })();

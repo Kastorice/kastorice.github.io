@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101211">
-    <title>Minecraft 基岩版行为包制作全流程教程 — Kastorice's Blog</title>
+    <meta name="theme-color" content="#f2e8d5">
+    <title>Minecraft 基岩版行为包制作全流程教程 — 松川的手记</title>
     <link rel="stylesheet" href="../posts_style.css">
     <script src="../posts_script.js" defer></script>
 </head>
 <body id="top">
     <a class="skip" href="#reading">跳到正文</a>
     <nav class="site-nav" aria-label="主导航">
-        <a class="wordmark" href="../index.html"><i aria-hidden="true"></i>KASTORICE</a>
+        <a class="wordmark" href="../index.html"><strong>松川</strong><small lang="en">KASTORICE</small></a>
         <div><a href="../index.html#articles">文章归档</a><a href="../index.html#contact">联系</a></div>
     </nav>
     <main>
-        <header class="cover">
-            <div class="scope" aria-hidden="true"><i></i><b></b><span></span></div>
+        <header class="cover bedrock">
             <div class="cover-inner">
-                <p class="eyebrow" lang="en">BEDROCK DEVELOPMENT</p>
-                <h1>Minecraft 基岩版行为包制作全流程教程</h1>
-                <p class="byline"><span>开发手册</span><time datetime="2026-06-29">2026-06-29</time></p>
+                <div class="lead-title">
+                    <p class="eyebrow"><span>开发手册</span> <b lang="en">BEDROCK / ADD-ON</b></p>
+                    <h1>Minecraft 基岩版<br>行为包制作全流程教程</h1>
+                    <p class="deck">从一份清单文件开始，改造生物掉落物，写自己的物品与合成表，再用 Script API 为游戏加入行为。</p>
+                </div>
+                <div class="print-slip" aria-hidden="true"><b>{ }</b><span>manifest.json</span><span>entities / items</span><span>recipes / scripts</span></div>
             </div>
+            <div class="byline"><a href="../index.html#about">松川 / Kastorice</a><time datetime="2026-06-29">2026-06-29</time><span>共 8 节</span></div>
         </header>
         <div class="reader-strip" aria-label="阅读位置" hidden>
             <div class="reader-status"><a class="toc-shortcut" href="#contents">目录</a><span class="current-heading"></span><span class="progress-label"></span></div>
@@ -44,7 +47,7 @@
                 </details>
             </aside>
             <article class="article-body" id="reading" tabindex="-1" aria-label="Minecraft 基岩版行为包制作全流程教程">
-<p>本教程旨在为有一定 Minecraft 游戏基础、想深入了解或投身于基岩版 Add-on
+                <p>本教程旨在为有一定 Minecraft 游戏基础、想深入了解或投身于基岩版 Add-on
                     开发的创作者提供系统化的指导。行为包是基岩版模组开发的核心，它决定了游戏内生物的行为、物品的属性、方块的功能以及底层的逻辑运行。</p>
 
                 <p>写代码和配置文件是一项需要极其严谨心态的工作。在制作行为包的过程中，哪怕只是漏掉了一个逗号，或者大小写拼错，都会导致整个行为包失效。请务必保持耐心，严格按照规范操作。</p>
@@ -359,6 +362,6 @@ world.afterEvents.playerBreakBlock.subscribe((eventData) => {
             <a class="back-top" href="#top">回到页首</a>
         </nav>
     </main>
-    <footer><span>© 2026 Kastorice's Blog · Created by DeepSeek</span><a href="https://github.com/Kastorice">GitHub</a></footer>
+    <footer><span>© 2026 松川 / Kastorice</span><div><a href="mailto:kastorice@foxmail.com">联系松川</a><a href="https://github.com/Kastorice">GitHub</a></div></footer>
 </body>
 </html>

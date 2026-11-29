@@ -1,156 +1,99 @@
 (() => {
-  const chapters = [
-    ['home','序幕','OVERTURE'], ['about','关于','PROFILE'],
-    ['skills','技能','TOOLKIT'], ['projects','项目','PROJECTS'],
-    ['experience','经历','TIMELINE'], ['articles','文章','WRITING'],
-    ['contact','联系','CONTACT']
-  ];
-  const dialog = document.querySelector('#index-panel');
-  const track = document.querySelector('#track');
-  const links = document.querySelector('#index-links');
-  const sections = chapters.map(([id]) => document.getElementById(id));
-  const motion = document.getElementById('motion');
-  const sound = document.getElementById('sound');
-  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let motionOn = !systemMotion.matches;
-  let manualMotion = false;
-  let audioContext;
-  let soundOn = false;
-  let pulseTimer;
-  let current = -1;
-  let updateFrame = 0;
-  const pad = (number, size = 2) => String(number).padStart(size, '0');
-  const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, {detail}));
+  const header = document.querySelector('.folio-mast');
+  const cover = document.querySelector('.cover-run');
+  const poster = document.querySelector('.cover-poster');
+  const menu = document.querySelector('#mobile-index');
+  const toggle = document.querySelector('.index-toggle');
+  const dialog = document.querySelector('#proof-reader');
+  const openProof = document.querySelector('.proof-trigger');
+  const sheet = dialog.querySelector('.reader-sheet');
+  const slider = dialog.querySelector('#split');
+  const note = dialog.querySelector('.reader-note');
+  const navLinks = [...header.querySelectorAll('.desktop-index a')];
+  const chapters = navLinks.map(link => document.querySelector(link.hash));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width:850px)');
+  let current = -2;
+  let frame = 0;
 
-  chapters.forEach(([id,label,en], index) => {
-    const tick = document.createElement('a');
-    tick.href = '#' + id;
-    tick.setAttribute('aria-label', label);
-    tick.title = label;
-    track.append(tick);
-    const item = tick.cloneNode();
-    item.removeAttribute('aria-label');
-    for (const [tag, text] of [['small', pad(index+1)], ['b',label], ['em',en]]) {
-      const node = document.createElement(tag);
-      node.textContent = text;
-      item.append(node);
-    }
-    item.addEventListener('click', () => dialog.close());
-    links.append(item);
+  function closeMenu() {
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+  }
+  toggle.hidden = false;
+  toggle.onclick = () => {
+    if (!menu.hidden) closeMenu();
+    else { menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); }
+  };
+  menu.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+  document.addEventListener('pointerdown', event => {
+    if (!menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
+  });
+  mobile.addEventListener('change', closeMenu);
 
-  function sync() {
-    updateFrame = 0;
-    const margin = innerHeight * .4;
-    let index = 0;
-    sections.forEach((section, i) => {
-      if (section && section.getBoundingClientRect().top <= margin) index = i;
-    });
-    const maximum = Math.max(1, document.documentElement.scrollHeight-innerHeight);
-    const progress = Math.max(0,Math.min(1,scrollY/maximum));
-    if (progress > .999) index = chapters.length - 1;
-    if (index !== current) {
-      const previous = current;
-      current = index;
-      const [id,label] = chapters[index];
-      if (previous >= 0 && motionOn && !dialog.open && !document.body.classList.contains('in-cockpit')) {
-        const cut = document.querySelector('.chapter-cut');
-        cut.firstElementChild.textContent=pad(index+1)+' / '+chapters[index][2];
-        cut.classList.remove('crossing');
-        void cut.offsetWidth;
-        cut.classList.add('crossing');
+  function updateScroll() {
+    frame = 0;
+    const top = window.scrollY;
+    const height = document.documentElement.scrollHeight;
+    const fraction = Math.min(1, Math.max(0, top / Math.max(1, height - innerHeight)));
+    header.style.setProperty('--progress', fraction.toFixed(4));
+    const offset = header.offsetHeight;
+    let active = -1;
+    for (const [i, chapter] of chapters.entries()) {
+      if (chapter.getBoundingClientRect().top <= offset + innerHeight * .27) active = i;
+    }
+    if (fraction >= .999) active = chapters.length - 1;
+    if (active !== current) {
+      for (const link of [...navLinks, ...menu.querySelectorAll('a')]) {
+        if (link.hash === navLinks[active]?.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       }
-      document.getElementById('current-no').textContent = pad(index+1);
-      document.getElementById('current-name').textContent = label;
-      document.querySelector('.transport-chapter').href = '#' + id;
-      [...track.children].forEach((tick,i) => {
-        if (i === index) tick.setAttribute('aria-current','location');
-        else tick.removeAttribute('aria-current');
-        tick.toggleAttribute('data-past', i < index);
-      });
+      current = active;
     }
-    document.getElementById('progress').textContent = pad(Math.round(progress*100),3)+'%';
+    if (reduced.matches || top > cover.offsetHeight) return;
+    const progress = Math.min(1, Math.max(0, top / Math.max(1, cover.offsetHeight - innerHeight + offset)));
+    poster.style.setProperty('--reveal', (100 - progress * 90).toFixed(1) + '%');
+    poster.style.setProperty('--image-shift', (progress * -5).toFixed(1) + 'px');
   }
-  function scheduleSync() { if (!updateFrame) updateFrame=requestAnimationFrame(sync); }
-  addEventListener('scroll',scheduleSync,{passive:true});
-  addEventListener('resize',scheduleSync);
-  new ResizeObserver(scheduleSync).observe(document.body);
-  sync();
+  function schedule() { if (!frame) frame = requestAnimationFrame(updateScroll); }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  updateScroll();
 
-  function setMotion(on) {
-    motionOn=on;
-    motion.setAttribute('aria-pressed',String(on));
-    motion.querySelector('.motion-glyph').textContent=on?'Ⅱ':'▷';
-    motion.setAttribute('aria-label',on?'暂停动态效果':'恢复动态效果');
-    document.body.classList.toggle('still',!on);
-    emit('stage-motion',on);
-  }
-  motion.onclick=()=>{manualMotion=true;setMotion(!motionOn);};
-  systemMotion.addEventListener('change', e=>{if(!manualMotion)setMotion(!e.matches);});
-  setMotion(motionOn);
-  function tone(from, to, duration, type='sine') {
-    if (!soundOn || audioContext?.state!=='running') return;
-    const time = audioContext.currentTime;
-    const osc = audioContext.createOscillator(), volume = audioContext.createGain();
-    osc.type=type;
-    osc.frequency.setValueAtTime(from,time);
-    osc.frequency.exponentialRampToValueAtTime(to,time+duration);
-    volume.gain.setValueAtTime(.0001,time);
-    volume.gain.exponentialRampToValueAtTime(.085,time+.015);
-    volume.gain.exponentialRampToValueAtTime(.0001,time+duration);
-    osc.connect(volume).connect(audioContext.destination);
-    osc.start(time);osc.stop(time+duration);
-    osc.onended=()=>{osc.disconnect();volume.disconnect();};
-  }
-  sound.onclick=async()=>{
-    if(!soundOn) {
-      try {
-        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-        await audioContext.resume();
-      } catch { sound.title='当前浏览器无法启用音效';return; }
-    }
-    soundOn=!soundOn;
-    sound.setAttribute('aria-pressed',String(soundOn));
-    sound.setAttribute('aria-label',soundOn?'关闭音效':'开启音效');
-    if(soundOn) tone(270,620,.19);
-    else if(audioContext) await audioContext.suspend();
+  const notes = {
+    original: '原稿保留了人物发丝、梅花与背景色块的完整层次。',
+    red: '朱红版提取帽花、衣饰和背景里的红色。拖动滑块，对照它们在原稿中的位置。',
+    ink: '墨黑版提取帽檐、发束与斜向轮廓。拖动滑块，看看暗部如何连成一整块。'
   };
-  function openIndex() {
-    if(dialog.open) return;
-    dialog.showModal();
-    document.body.classList.add('index-open');
-    tone(350,510,.11);
+  function splitAt(value) {
+    sheet.style.setProperty('--right', (100 - value) + '%');
+    dialog.querySelector('#split-amount').value = value + '%';
   }
-  document.getElementById('open-index').onclick=openIndex;
-  document.getElementById('close-index').onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>document.body.classList.remove('index-open'));
-  dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
-    const r=dialog.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+  function selectPlate(plate) {
+    sheet.dataset.plate = plate;
+    slider.disabled = plate === 'original';
+    slider.value = '100';
+    splitAt(100);
+    note.textContent = notes[plate];
+  }
+  dialog.querySelectorAll('[name=plate]').forEach(radio => {
+    radio.onchange = () => selectPlate(radio.value);
   });
-
-  const cover=document.querySelector('.cover');
-  const pulse=document.getElementById('pulse');
-  pulse.onclick=()=>{
-    emit('stage-pulse');
-    tone(210,42,.84);
-    clearTimeout(pulseTimer);
-    document.body.classList.remove('firing');
-    if(motionOn){void document.body.offsetWidth;document.body.classList.add('firing');}
-    pulse.querySelector('span').textContent='脉冲已发射';
-    pulseTimer=setTimeout(()=>{
-      document.body.classList.remove('firing');
-      pulse.querySelector('span').textContent='发射脉冲';
-    },1000);
+  slider.oninput = () => splitAt(Number(slider.value));
+  openProof.hidden = false;
+  openProof.onclick = () => {
+    closeMenu();dialog.showModal();document.body.classList.add('proof-open');
   };
-  cover.addEventListener('pointermove',e=>{
-    if(!motionOn)return;
-    const delta=Math.round((e.clientX / innerWidth - .5)*90);
-    document.getElementById('azimuth').textContent=(delta<0?'−':'+')+pad(Math.abs(delta),3);
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.target.closest('input,textarea,select,[contenteditable=true]') || e.ctrlKey || e.metaKey || e.altKey || e.repeat)return;
-    if(e.key.toLowerCase()==='i'){e.preventDefault();if(dialog.open)dialog.close();else openIndex();}
+  dialog.querySelector('.reader-close').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => document.body.classList.remove('proof-open'));
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
 })();

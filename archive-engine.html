@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1919">
+  <title>Signal Engine · 松川的互动作品</title>
+  <link rel="stylesheet" href="archive-engine.css">
+  <script src="stage.js" defer></script>
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+  <header class="edition-bar"><a href="index.html#projects">返回项目选集</a><strong>松川 <span>/ KASTORICE</span></strong></header>
+  <main id="pilot">
+    <header class="engine-title"><div><p>松川的交互作品</p><h1 lang="en">Signal Engine</h1></div><div class="view-controls"><button type="button" id="motion" aria-pressed="true">动态</button><button type="button" id="theater" hidden>全屏显示</button></div></header>
+    <section class="engine-view" data-scene="0" aria-label="光学引擎画布">
+      <canvas id="stage" aria-label="多层镜片、叶轮与光圈的实时动画">当前浏览器无法绘制光学引擎。</canvas>
+      <noscript><p>启用 JavaScript 后可以操作这台光学引擎。</p></noscript>
+      <p class="view-caption">移动指针观察镜组，轻触画面发射脉冲。</p>
+    </section>
+    <div class="engine-deck">
+      <fieldset class="mode-select"><legend>光学模式</legend>
+        <label><input name="optics" type="radio" value="0" checked><span>转子</span></label>
+        <label><input name="optics" type="radio" value="1"><span>分光</span></label>
+        <label><input name="optics" type="radio" value="2"><span>回声</span></label>
+      </fieldset>
+      <label class="throttle" for="drive"><span>驱动速度 <output for="drive" id="drive-value">40%</output></span><input id="drive" type="range" min="0" max="100" value="40"></label>
+      <button type="button" id="fire">发射脉冲</button>
+    </div>
+    <details class="command-bay"><summary>指令终端 &gt;_</summary>
+      <form><label for="command">engine $</label><input id="command" autocomplete="off" spellcheck="false" maxlength="48" placeholder="help"><button>执行</button></form>
+      <output aria-live="polite">输入 help 查看指令，也可用上方控件操作引擎。</output>
+    </details>
+  </main>
+</body>
+</html>

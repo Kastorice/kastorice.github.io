@@ -1,0 +1,52 @@
+:root { --paper: #f2e8d5; --ink: #1a1919; --red: #bf2525; font-family: system-ui, "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--paper); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+button, .edition-bar a { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 800; font-size: .9rem; padding: .55rem .85rem; }
+button:hover, .edition-bar a:hover { color: var(--paper); background: var(--ink); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px dashed var(--red); outline-offset: 3px; }
+.edition-bar, .engine-title, .engine-deck { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem,5vw,5rem); }
+.edition-bar { padding-block: .55rem; border-bottom: 4px solid; }
+.edition-bar a { border: 0; padding: .35rem 0; text-underline-offset: .3em; }
+.edition-bar strong span, .view-caption, .command-bay { font-family: Consolas, "Microsoft YaHei", monospace; }
+#pilot { background: var(--paper); }
+#pilot:fullscreen { overflow-y: auto; }
+.engine-title { padding-block: clamp(.8rem,2.2vh,1.5rem); border-bottom: 3px solid var(--ink); }
+.engine-title p, .engine-title h1 { margin: 0; }
+.engine-title p { color: var(--red); font-size: .84rem; font-weight: 900; letter-spacing: .12em; }
+.engine-title h1 { font: 900 italic clamp(2.1rem,5.4vw,5.3rem)/.98 Impact,"Arial Black",sans-serif; text-transform: uppercase; letter-spacing: -.04em; }
+.view-controls { display: flex; gap: .4rem; }
+.engine-view { position: relative; height: clamp(310px,57svh,770px); overflow: hidden; background: #141613; color: var(--paper); }
+#stage { display: block; width: 100%; height: 100%; }
+.view-caption, .engine-view noscript { position: absolute; margin: 0; left: clamp(1rem,5vw,5rem); bottom: .8rem; padding: .25rem .6rem; background: #171916; font-size: .8rem; }
+.engine-view noscript { top: 15%; bottom: auto; }
+.engine-deck { flex-wrap: wrap; justify-content: center; gap: clamp(1.2rem,4vw,4rem); padding-block: 1.2rem; border-block: 3px solid; }
+.mode-select { padding: 0; margin: 0; border: 0; display: flex; gap: .4rem; }
+.mode-select legend, .throttle > span { margin: 0 0 .4rem; font-size: .88rem; font-weight: 900; }
+.mode-select input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.mode-select span { display: block; background: var(--paper); font-weight: 900; border: 2px solid; padding: .4rem .7rem; cursor: pointer; }
+.mode-select input:checked + span { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.mode-select input:focus-visible + span { outline: 3px dashed var(--red); outline-offset: 2px; }
+.throttle { min-width: min(190px,100%); display: grid; }
+.throttle > span { display: flex; justify-content: space-between; }
+.throttle output { color: var(--red); }
+.throttle input { width: 100%; accent-color: var(--red); }
+#fire { background: var(--red); color: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+#fire:is(:hover,:active) { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+.command-bay { margin: 0 auto; max-width: 800px; padding: .8rem 1rem; }
+.command-bay summary { font-weight: 900; }
+.command-bay form { display: flex; align-items: center; gap: .65rem; margin: .8rem 0; }
+.command-bay label { color: var(--red); font-weight: 900; }
+.command-bay input { flex: 1; width: 0; border: 2px solid; background: transparent; color: inherit; padding: .45rem; }
+.command-bay output { overflow-wrap: anywhere; }
+@media(max-width:640px) {
+  .edition-bar strong span { display: none; }
+  .engine-title { align-items: end; }
+  .engine-title h1 { font-size: clamp(2rem,7.6vw,3.6rem); }
+  .view-controls { flex-wrap: wrap; justify-content: end; }
+  .view-controls button { padding: .45rem .55rem; font-size: .82rem; }
+  .engine-view { height: clamp(280px,49svh,550px); }
+  .engine-deck { display: grid; grid-template-columns: 1fr auto; gap: .8rem; }
+  .mode-select { grid-column: 1/-1; }
+}
