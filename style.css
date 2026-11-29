@@ -31,7 +31,20 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .cover-meta b{padding:4px 8px;background:var(--ink);color:var(--paper)}
 .cover-meta span{color:var(--red)}
 .cover-text{position:absolute;top:61%;left:var(--edge);width:40%;z-index:4}
-.cover-name{position:absolute;z-index:1;left:var(--edge);bottom:40%;margin:0;white-space:nowrap;font:900 clamp(150px,min(24vw,43svh),500px)/.95 Nameplate,"Microsoft YaHei",sans-serif;letter-spacing:-.085em;transform:rotate(-5deg);transform-origin:left bottom}
+.cover-name {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  left: 31.5%;
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+  font: 900 clamp(96px, min(15vw, 26svh), 290px)/1 Nameplate, "Microsoft YaHei", sans-serif;
+  letter-spacing: -.065em;
+  transform: rotate(-5deg);
+  transform-origin: left bottom;
+}
 .name-on-print,.subject-layer{position:absolute;inset:0;pointer-events:none;clip-path:var(--print-edge)}
 .name-on-print{z-index:2;color:var(--paper)}
 .subject-layer{z-index:3}
@@ -84,6 +97,8 @@ body.proof-open{overflow:hidden}
  :root{--bar:55px}.desktop-index{display:none}.mast-mail{margin-left:auto}.folio-mast{gap:10px}
  .index-toggle:not([hidden]){display:block}
  .cover-poster{min-height:510px}.latin-name{font-size:clamp(2.65rem,6.5vw,4rem)}
+ .poster-image img{object-position:43% 44%}
+ .cover-name{left:27.5%}
 }
 @media(min-width:851px){.index-toggle{display:none!important}.mobile-index{display:none!important}}
 @media(max-width:640px){
@@ -92,14 +107,18 @@ body.proof-open{overflow:hidden}
  .cover-poster{height:calc(100svh - var(--bar) - 38px);min-height:605px;max-height:850px}
  .cover-poster{--print-edge:polygon(0 0,100% 0,100% 43%,0 58%)}
  .poster-image{inset:0 0 33%}
- .poster-image img{object-position:44% 28%}
+ .poster-image img{object-position:30% 28%}
  .paper-plane{clip-path:polygon(0 51%,100% 39%,100% 100%,0 100%)}
  .name-on-print{clip-path:polygon(0 0,100% 0,100% 39%,0 51%)}
  .subject-layer{clip-path:polygon(0 0,100% 0,100% 41%,0 55%)}
  .cover-meta{top:auto;bottom:auto;top:12px;left:var(--edge);gap:6px;transform:rotate(-6deg);transform-origin:left}
  .cover-meta span{display:none}
  .cover-text{top:71%;bottom:auto;transform:none;width:calc(100% - 2 * var(--edge))}
- .cover-name{left:var(--edge);bottom:31%;font-size:clamp(100px,34vw,190px)}
+ .cover-name {
+   top: 11%;
+   left: clamp(var(--edge), calc(30vw - 102px), 105px);
+   font-size: clamp(75px, min(26vw, 13.5svh), 136px);
+ }
  .latin-name{font-size:clamp(2.1rem,9vw,3rem);margin-top:0}
  .cover-text p{font-size:.94rem;line-height:1.55;margin:13px 0 11px}
  .print-action{font-size:.84rem;padding:.42em .78em}
