@@ -21,7 +21,7 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .mobile-index a{padding:13px 0;border-bottom:1px solid;text-decoration:none;font-weight:bold}
 .cover-run{position:relative;min-height:calc(122svh - var(--bar));background:var(--paper)}
 .cover-pin{position:sticky;top:var(--bar)}
-.cover-poster{position:relative;isolation:isolate;overflow:hidden;min-height:560px;height:calc(100svh - var(--bar) - 43px);max-height:1050px;background:#991d20}
+.cover-poster{position:relative;isolation:isolate;overflow:hidden;--print-edge:polygon(44% 0,100% 0,100% 100%,34% 100%);min-height:560px;height:calc(100svh - var(--bar) - 43px);max-height:1050px;background:#991d20}
 .poster-image{position:absolute;inset:0 0 0 31%;background:var(--paper);overflow:hidden}
 .poster-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:49% 44%;transform:scale(1.018) translateY(var(--image-shift,0px))}
 .hero-proof{position:absolute;inset:0;background:var(--paper);clip-path:inset(0 0 0 var(--reveal,100%));filter:grayscale(1) contrast(1.45)}
@@ -30,10 +30,14 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .cover-meta b,.cover-meta span,.caption-rule,.proof-trigger,.reader-bar small{font:700 .77rem/1.45 var(--mono);letter-spacing:.065em}
 .cover-meta b{padding:4px 8px;background:var(--ink);color:var(--paper)}
 .cover-meta span{color:var(--red)}
-.cover-text{position:absolute;top:48%;left:var(--edge);transform:translateY(-43%);width:40%;z-index:1}
-.cover-text h1{display:flex;flex-direction:column;align-items:flex-start;font-weight:900;margin:0}
-.kanji{font:900 clamp(6rem,min(12.1vw,21vh),15rem)/1 Nameplate,"Microsoft YaHei",sans-serif;letter-spacing:-.11em;transform:rotate(-5deg);transform-origin:left bottom}
-.latin-name{position:relative;display:block;margin:.075em 0 0 .26em;padding:.01em .18em .065em .12em;transform:rotate(-6deg);transform-origin:left;background:var(--red);color:var(--paper);font:italic 900 clamp(3.1rem,min(6.3vw,10.7vh),8rem)/.89 var(--wide);letter-spacing:-.025em;box-shadow:5px 5px 0 var(--ink)}
+.cover-text{position:absolute;top:61%;left:var(--edge);width:40%;z-index:4}
+.cover-name{position:absolute;z-index:1;left:var(--edge);bottom:40%;margin:0;white-space:nowrap;font:900 clamp(150px,min(24vw,43svh),500px)/.95 Nameplate,"Microsoft YaHei",sans-serif;letter-spacing:-.085em;transform:rotate(-5deg);transform-origin:left bottom}
+.name-on-print,.subject-layer{position:absolute;inset:0;pointer-events:none;clip-path:var(--print-edge)}
+.name-on-print{z-index:2;color:var(--paper)}
+.subject-layer{z-index:3}
+.subject-layer .poster-image,.subject-layer .hero-proof{background:transparent}
+.cover-meta,.proof-trigger{z-index:5}
+.latin-name{position:relative;display:table;margin:.075em 0 0 .26em;padding:.01em .18em .065em .12em;transform:rotate(-6deg);transform-origin:left;background:var(--red);color:var(--paper);font:italic 900 clamp(3.1rem,min(6.3vw,10.7vh),8rem)/.89 var(--wide);letter-spacing:-.025em;box-shadow:5px 5px 0 var(--ink)}
 .cover-text p{margin:clamp(28px,4.4vh,54px) 0 19px;font-weight:650;font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.7}
 .print-action,.proof-trigger,.reader-close{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--paper);border:2px solid var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:18px;padding:.58em 1em;font-size:.92rem;font-weight:800;box-shadow:4px 4px 0 var(--red);transition:transform 90ms linear,box-shadow 90ms linear}
 .print-action::before,.proof-trigger::before,.reader-close::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:translateX(-101%);transition:transform 100ms linear}
@@ -79,20 +83,23 @@ body.proof-open{overflow:hidden}
 @media(max-width:850px){
  :root{--bar:55px}.desktop-index{display:none}.mast-mail{margin-left:auto}.folio-mast{gap:10px}
  .index-toggle:not([hidden]){display:block}
- .cover-poster{min-height:510px}.kanji{font-size:clamp(5.4rem,12.5vw,7.9rem)}.latin-name{font-size:clamp(2.65rem,6.5vw,4rem)}
+ .cover-poster{min-height:510px}.latin-name{font-size:clamp(2.65rem,6.5vw,4rem)}
 }
 @media(min-width:851px){.index-toggle{display:none!important}.mobile-index{display:none!important}}
 @media(max-width:640px){
  .identity{gap:6px}.identity i{width:20px;height:21px}.identity b{font-size:1.36rem}
  .cover-run{min-height:calc(113svh - var(--bar))}
  .cover-poster{height:calc(100svh - var(--bar) - 38px);min-height:605px;max-height:850px}
+ .cover-poster{--print-edge:polygon(0 0,100% 0,100% 43%,0 58%)}
  .poster-image{inset:0 0 33%}
- .poster-image img{object-position:47% 28%}
- .paper-plane{clip-path:polygon(0 58%,100% 43%,100% 100%,0 100%)}
- .cover-meta{top:auto;bottom:43%;left:var(--edge);gap:6px;transform:rotate(-6deg);transform-origin:left}
+ .poster-image img{object-position:44% 28%}
+ .paper-plane{clip-path:polygon(0 51%,100% 39%,100% 100%,0 100%)}
+ .name-on-print{clip-path:polygon(0 0,100% 0,100% 39%,0 51%)}
+ .subject-layer{clip-path:polygon(0 0,100% 0,100% 41%,0 55%)}
+ .cover-meta{top:auto;bottom:auto;top:12px;left:var(--edge);gap:6px;transform:rotate(-6deg);transform-origin:left}
  .cover-meta span{display:none}
- .cover-text{top:auto;bottom:22px;transform:none;width:calc(100% - 2 * var(--edge))}
- .kanji{font-size:clamp(4.1rem,min(19vw,10svh),6.1rem)}
+ .cover-text{top:71%;bottom:auto;transform:none;width:calc(100% - 2 * var(--edge))}
+ .cover-name{left:var(--edge);bottom:31%;font-size:clamp(100px,34vw,190px)}
  .latin-name{font-size:clamp(2.1rem,9vw,3rem);margin-top:0}
  .cover-text p{font-size:.94rem;line-height:1.55;margin:13px 0 11px}
  .print-action{font-size:.84rem;padding:.42em .78em}
@@ -107,6 +114,7 @@ body.proof-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.cover-run{min-height:0}.cover-pin{position:relative;top:0}.poster-image img{transform:none}.print-action,.proof-trigger,.reader-close,.print-action::before,.proof-trigger::before,.reader-close::before{transition:none}}
 
 @media (min-height:720px) and (max-width:640px) {
-  .kanji {font-size:clamp(5.5rem,25vw,7rem)}
   .latin-name {font-size:clamp(2.75rem,12vw,3.8rem)}
 }
+
+@media(max-width:360px){.folio-mast{gap:6px;padding-inline:12px}.identity span{display:none}.mast-mail,.index-toggle{white-space:nowrap;padding-inline:.5em}}
