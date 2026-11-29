@@ -80,7 +80,6 @@
 }
 
 .poster-lettering {
-  fill: var(--paper);
   font-family: Nameplate, "Microsoft YaHei", sans-serif;
   font-weight: 900;
 }
@@ -220,7 +219,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .cover-poster[data-breathing] { --sway-state: running; }
 
-  .poster-lettering,
+  #poster-name,
   .poster-gate, .poster-ghost, .poster-branch,
   .cover-text, .cover-chrome .cover-next {
     animation: cover-sway 9.4s ease-in-out infinite;

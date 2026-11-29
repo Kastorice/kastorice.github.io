@@ -57,29 +57,35 @@
                 <use href="assets/hu-tao-layers.svg#poster-blossom" width="1672" height="940.5"></use>
               </g>
               <clipPath id="portrait-mask"><circle></circle></clipPath>
-              <linearGradient id="poster-song-color" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#af9488"></stop>
-                <stop offset=".25" stop-color="#af9488"></stop>
-                <stop offset=".25" stop-color="#f2e8d5"></stop>
-                <stop offset="1" stop-color="#f2e8d5"></stop>
-              </linearGradient>
-              <linearGradient id="poster-chuan-color" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1a1919"></stop>
-                <stop offset=".70" stop-color="#1a1919"></stop>
-                <stop offset=".70" stop-color="#f2e8d5"></stop>
-                <stop offset="1" stop-color="#f2e8d5"></stop>
-              </linearGradient>
+              <filter id="poster-ink-silhouette">
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix>
+              </filter>
+              <mask id="poster-song-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="941">
+                <!-- Lower edge of the original black diagonal. -->
+                <path fill="white" d="M0 454L878 92H1672V941H0Z"></path>
+                <use href="#cover-gate" filter="url(#poster-ink-silhouette)"></use>
+              </mask>
+              <mask id="poster-chuan-cut" maskUnits="userSpaceOnUse" x="836" y="0" width="836" height="941" mask-type="alpha">
+                <use href="#cover-ghost"></use>
+              </mask>
             </defs>
             <g>
               <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
               <g class="poster-geometry"><use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use></g>
-              <g class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
-              <g class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
+              <g id="cover-gate" class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
+              <g id="cover-ghost" class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
             </g>
-            <g class="poster-lettering" aria-hidden="true" text-anchor="middle" dominant-baseline="central">
-              <g id="poster-name">
-                <text fill="url(#poster-song-color) #f2e8d5">松</text>
-                <text fill="url(#poster-chuan-color) #1a1919">川</text>
+            <g class="poster-lettering" aria-hidden="true">
+              <mask id="poster-letter-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" mask-type="alpha">
+                <g id="poster-name" text-anchor="middle" dominant-baseline="central">
+                  <text>松</text>
+                  <text>川</text>
+                </g>
+              </mask>
+              <g mask="url(#poster-letter-shape)">
+                <rect width="1672" height="941" fill="var(--paper)"></rect>
+                <rect width="1672" height="941" fill="var(--ink)" mask="url(#poster-song-cut)"></rect>
+                <rect width="1672" height="941" fill="var(--ink)" mask="url(#poster-chuan-cut)"></rect>
               </g>
             </g>
             <g class="poster-portrait" clip-path="url(#portrait-mask)">

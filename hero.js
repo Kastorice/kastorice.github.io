@@ -21,7 +21,9 @@
   const branch = svg.querySelector('.poster-branch');
   const lettering = svg.querySelector('.poster-lettering');
   const names = [...svg.querySelectorAll('#poster-name text')];
-  const nameColors = [svg.querySelector('#poster-song-color'), svg.querySelector('#poster-chuan-color')];
+  const songCut = svg.querySelector('#poster-song-cut');
+  const songDiagonal = songCut.querySelector('path');
+  const chuanCut = svg.querySelector('#poster-chuan-cut');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const parallaxLayers = [
     [gate, 10, 6, 4.2],
@@ -113,6 +115,10 @@
 
     if (!layered) return;
     svg.setAttribute('viewBox', [x, y, width, height].join(' '));
+    const titleDivider = (layout.titleX[0] + layout.titleX[1]) / 2;
+    songCut.setAttribute('width', titleDivider);
+    chuanCut.setAttribute('x', titleDivider);
+    chuanCut.setAttribute('width', artWidth - titleDivider);
     artwork.setAttribute('transform', place(faceOffsetX, faceOffsetY, subjectScale, faceX, faceY));
     for (const circle of [mask, matte, rim]) {
       circle.setAttribute('cx', cx);
@@ -121,17 +127,9 @@
     matte.setAttribute('r', finalRadius);
     rim.setAttribute('stroke-width', 2 * subjectScale);
     names.forEach((letter, i) => {
-      const x = layout.titleX[i];
-      const y = layout.titleY[i];
-      const size = layout.titleSize;
-      letter.setAttribute('x', x);
-      letter.setAttribute('y', y);
-      letter.setAttribute('font-size', size);
-      // Anchor the sharp color cut to the visible character, independent of font metrics.
-      nameColors[i].setAttribute('x1', x - size * .08);
-      nameColors[i].setAttribute('y1', y - size * .44);
-      nameColors[i].setAttribute('x2', x + size * .09);
-      nameColors[i].setAttribute('y2', y + size * .44);
+      letter.setAttribute('x', layout.titleX[i]);
+      letter.setAttribute('y', layout.titleY[i]);
+      letter.setAttribute('font-size', layout.titleSize);
     });
   }
 
@@ -168,7 +166,9 @@
     const ghostOut = phase(progress, .09, .69);
     const branchOut = phase(progress, .06, .74);
     const lettersOut = phase(progress, .13, .73);
-    geometry.setAttribute('transform', `translate(${-width * .13 * geometryOut} ${-height * .082 * geometryOut})`);
+    const geometryShift = `translate(${-width * .13 * geometryOut} ${-height * .082 * geometryOut})`;
+    geometry.setAttribute('transform', geometryShift);
+    songDiagonal.setAttribute('transform', geometryShift);
     geometry.setAttribute('opacity', 1 - geometryOut);
     gate.setAttribute('transform', `translate(${-width * .18 * gateOut} ${height * .13 * gateOut})`);
     gate.setAttribute('opacity', 1 - gateOut);
