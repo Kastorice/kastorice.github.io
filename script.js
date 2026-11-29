@@ -2,11 +2,6 @@
   const header = document.querySelector('.folio-mast');
   const menu = document.querySelector('#mobile-index');
   const toggle = document.querySelector('.index-toggle');
-  const dialog = document.querySelector('#proof-reader');
-  const openProof = document.querySelector('.proof-trigger');
-  const sheet = dialog.querySelector('.reader-sheet');
-  const slider = dialog.querySelector('#split');
-  const note = dialog.querySelector('.reader-note');
   const navLinks = [...header.querySelectorAll('.desktop-index a')];
   const chapters = navLinks.map(link => document.querySelector(link.hash));
   const mobile = matchMedia('(max-width:850px)');
@@ -60,35 +55,4 @@
   new ResizeObserver(schedule).observe(document.body);
   updateScroll();
 
-  const notes = {
-    original: '原稿保留了人物发丝、梅花与背景色块的完整层次。',
-    red: '朱红版提取帽花、衣饰和背景里的红色。拖动滑块，对照它们在原稿中的位置。',
-    ink: '墨黑版提取帽檐、发束与斜向轮廓。拖动滑块，看看暗部如何连成一整块。'
-  };
-  function splitAt(value) {
-    sheet.style.setProperty('--right', (100 - value) + '%');
-    dialog.querySelector('#split-amount').value = value + '%';
-  }
-  function selectPlate(plate) {
-    sheet.dataset.plate = plate;
-    slider.disabled = plate === 'original';
-    slider.value = '100';
-    splitAt(100);
-    note.textContent = notes[plate];
-  }
-  dialog.querySelectorAll('[name=plate]').forEach(radio => {
-    radio.onchange = () => selectPlate(radio.value);
-  });
-  slider.oninput = () => splitAt(Number(slider.value));
-  openProof.hidden = false;
-  openProof.onclick = () => {
-    closeMenu();dialog.showModal();document.body.classList.add('proof-open');
-  };
-  dialog.querySelector('.reader-close').onclick = () => dialog.close();
-  dialog.addEventListener('close', () => document.body.classList.remove('proof-open'));
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-  });
 })();

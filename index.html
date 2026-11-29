@@ -20,7 +20,7 @@
   <header class="folio-mast">
     <a class="identity mast-identity" href="#home" aria-label="松川 / Kastorice，回到封面">
       <svg class="mast-portrait portrait-badge" viewBox="550 108 380 380" aria-hidden="true"><use href="#hu-tao-portrait"></use></svg>
-      <span class="identity-name">松川</span><b lang="en">Kastorice</b>
+      <span class="identity-name">松川</span><b class="identity-latin" lang="en">Kastorice</b>
     </a>
     <nav class="desktop-index" aria-label="主导航">
         <a href="#about">关于我</a>
@@ -58,16 +58,30 @@
                 <use href="assets/hu-tao-layers.svg#poster-blossom" width="1672" height="940.5"></use>
               </g>
               <clipPath id="portrait-mask"><circle></circle></clipPath>
+              <filter id="poster-lights" color-interpolation-filters="sRGB">
+                <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                <feComponentTransfer>
+                  <feFuncR type="linear" slope="4" intercept="-1.5"></feFuncR>
+                  <feFuncG type="linear" slope="4" intercept="-1.5"></feFuncG>
+                  <feFuncB type="linear" slope="4" intercept="-1.5"></feFuncB>
+                </feComponentTransfer>
+              </filter>
+              <mask id="poster-letter-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                <use href="#poster-backdrop" filter="url(#poster-lights)"></use>
+              </mask>
             </defs>
-            <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
-            <g class="poster-ground">
-              <use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use>
-              <use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use>
+            <g id="poster-backdrop">
+              <use href="assets/hu-tao-layers.svg#poster-base" width="1672" height="940.5"></use>
+              <g class="poster-geometry"><use href="assets/hu-tao-layers.svg#poster-geometry" width="1672" height="940.5"></use></g>
+              <g class="poster-gate"><use href="assets/hu-tao-layers.svg#poster-gate" width="1672" height="940.5"></use></g>
+              <g class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
             </g>
-            <g class="poster-ghost"><use href="assets/hu-tao-layers.svg#poster-ghost" width="1672" height="940.5"></use></g>
-            <g id="poster-name" aria-hidden="true" text-anchor="middle" dominant-baseline="central">
-              <text>松</text>
-              <text>川</text>
+            <g class="poster-lettering" aria-hidden="true">
+              <g id="poster-name" text-anchor="middle" dominant-baseline="central">
+                <text>松</text>
+                <text>川</text>
+              </g>
+              <use href="#poster-name" class="poster-name-ink" mask="url(#poster-letter-mask)"></use>
             </g>
             <g class="poster-portrait" clip-path="url(#portrait-mask)">
               <circle class="portrait-matte" fill="#991d20" opacity="0"></circle>
@@ -77,13 +91,11 @@
             <g class="poster-branch"><use href="assets/hu-tao-layers.svg#poster-branch" width="1672" height="940.5"></use></g>
           </svg>
           <div class="cover-chrome">
-            <div class="cover-meta"><b>个人作品集</b><span>PORTFOLIO / 2026</span></div>
             <div class="cover-text">
               <span class="latin-name" lang="en">KASTORICE</span>
               <p>交互实验、开发手记与网页排版。</p>
               <a href="#projects" class="print-action"><span>翻看我的作品</span><b aria-hidden="true">↘</b></a>
             </div>
-            <button type="button" class="proof-trigger" hidden><i aria-hidden="true"></i> 分色看封面 <span aria-hidden="true">＋</span></button>
             <a class="cover-next" href="#about">向下翻阅 <b aria-hidden="true">↓</b></a>
           </div>
         </div>
@@ -95,7 +107,7 @@
     <div class="leaf-bio">
       <div class="leaf-sig" aria-hidden="true"><span>K.</span><b>松 川</b></div>
       <div class="leaf-bio-copy">
-        <h2 id="leaf-about-title">我叫松川。</h2>
+        <h2 id="leaf-about-title" tabindex="-1">我叫松川。</h2>
         <p class="leaf-lede">在网上，我用 Kastorice 这个名字，写开发笔记，也做一些可以亲手摆弄的网页。</p>
         <p>我对一件东西的兴趣，常常始于一个很小的问题。比如，行为包里改了一行配置，游戏里的牛为什么还掉原来的物品？再比如，同一张画从宽屏搬到手机上，第一眼看到的还是人物吗？要回答它们，我习惯先做一个能复现的例子。</p>
         <p>这个站就是我放例子的地方。这里有写到第八节的教程，也有只想研究一个转子的交互实验。这一版，我把胡桃海报放上封面，让文字和人物共用一个画面。翻过封面，往后都是我在这些问题上留下的手记。</p>
@@ -228,14 +240,4 @@
 </section>
   </main>
   <footer class="end-matter"><a class="identity" href="#home"><i aria-hidden="true"></i><b>KASTORICE</b></a><span>© 2026 松川</span><a href="#home">回到封面 ↑</a></footer>
-  <dialog id="proof-reader" aria-labelledby="proof-title">
-    <div class="reader-bar"><div><small>COLOR PROOF</small><h2 id="proof-title">胡桃 · 封面分色</h2></div><button class="reader-close" type="button" autofocus>关闭 ×</button></div>
-    <div class="reader-art"><div class="reader-sheet"><img src="assets/hu-tao-solid.svg" alt="胡桃海报原稿"><img class="comparison" src="assets/hu-tao-solid.svg" alt="" aria-hidden="true"></div></div>
-    <div class="reader-controls"><fieldset><legend>选择印版</legend><label><input type="radio" name="plate" value="original" checked><span>原稿</span></label><label><input type="radio" name="plate" value="red"><span>朱红版</span></label><label><input type="radio" name="plate" value="ink"><span>墨黑版</span></label></fieldset><label class="split-control"><span>分色对照 <output id="split-amount">100%</output></span><input type="range" id="split" min="0" max="100" value="100" disabled></label></div>
-    <p class="reader-note" aria-live="polite">原稿保留了人物发丝、梅花与背景色块的完整层次。</p>
-  </dialog>
-  <svg class="color-filters" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
-    <filter id="red-plate" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .75  0 0 0 0 .145  0 0 0 0 .145  3 -3 0 0 0"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer></filter>
-    <filter id="black-plate" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .10  0 0 0 0 .10  -2.8 .5 .2 0 1.45"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer></filter>
-  </defs></svg>
 </body></html>

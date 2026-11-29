@@ -3,7 +3,9 @@
   const poster = run.querySelector('.cover-poster');
   const svg = poster.querySelector('.cover-art');
   const chrome = poster.querySelector('.cover-chrome');
+  const next = poster.querySelector('.cover-next');
   const about = document.querySelector('#about');
+  const aboutHeading = about.querySelector('h2');
   const mast = document.querySelector('.folio-mast');
   const dock = mast.querySelector('.mast-portrait');
   const flyer = document.querySelector('.flying-portrait');
@@ -12,9 +14,11 @@
   const mask = svg.querySelector('#portrait-mask circle');
   const matte = portrait.querySelector('.portrait-matte');
   const rim = portrait.querySelector('.portrait-rim');
-  const ground = svg.querySelector('.poster-ground');
+  const geometry = svg.querySelector('.poster-geometry');
+  const gate = svg.querySelector('.poster-gate');
   const ghost = svg.querySelector('.poster-ghost');
   const branch = svg.querySelector('.poster-branch');
+  const lettering = svg.querySelector('.poster-lettering');
   const names = [...svg.querySelectorAll('#poster-name text')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -26,6 +30,8 @@
   const dockStart = .43;
   const dockEnd = .80;
   const mastOpen = .89;
+  const artworkMs = 820;
+  const chapterMs = 540;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
   const mix = (from, to, t) => from + (to - from) * t;
@@ -43,8 +49,11 @@
   let layout;
   let layoutDirty = true;
   let lastProgress = -1;
-  let lastCoverAmount = -1;
   let lastMast = -1;
+  let playback = null;
+  let lastWheel = -Infinity;
+  let wheelRelease = -Infinity;
+  let swipe = null;
 
   function measure() {
     const pixels = poster.getBoundingClientRect();
@@ -64,10 +73,12 @@
     const cornerX = Math.max(cx - x, x + width - cx);
     const cornerY = Math.max(cy - y, y + height - cy);
     const target = dock.getBoundingClientRect();
-    const travel = about.getBoundingClientRect().top - run.getBoundingClientRect().top - pixels.height;
+    const heroTop = run.getBoundingClientRect().top + window.scrollY;
+    const chapterTop = about.getBoundingClientRect().top + window.scrollY - mast.offsetHeight;
+    const travel = Math.max(1, chapterTop + mast.offsetHeight - heroTop - pixels.height);
 
     layout = {
-      width, height, narrow, finalRadius, screenHeight: pixels.height,
+      width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, travel,
       firstRadius: Math.hypot(cornerX, cornerY) + 2,
       faceLeft: pixels.left + (cx - x) * pxPerUnit,
       faceTop: (cy - y) * pxPerUnit,
@@ -75,7 +86,6 @@
       targetX: target.left + target.width / 2,
       targetY: target.top + target.height / 2,
       targetSize: target.width,
-      travel: Math.max(1, travel),
       ghostX: (x + width * .87 - 1325) * narrow,
       ghostY: height * .025 * narrow,
       branchX: (x + width * .84 - 1340) * narrow,
@@ -92,7 +102,6 @@
       circle.setAttribute('cy', cy);
     }
     matte.setAttribute('r', finalRadius);
-    rim.setAttribute('r', finalRadius - subjectScale);
     rim.setAttribute('stroke-width', 2 * subjectScale);
     names.forEach((letter, i) => {
       letter.setAttribute('x', layout.titleX[i]);
@@ -110,8 +119,10 @@
     flyer.toggleAttribute('hidden', !showFloating);
     mast.toggleAttribute('data-docked', handedOff);
     if (!lifted) {
-      mask.setAttribute('r', mix(layout.firstRadius, layout.finalRadius, maskAmount));
+      const radius = mix(layout.firstRadius, layout.finalRadius, maskAmount);
+      mask.setAttribute('r', radius);
       const outline = phase(progress, .32, dockStart);
+      rim.setAttribute('r', radius - layout.subjectScale);
       matte.setAttribute('opacity', outline);
       rim.setAttribute('opacity', outline);
     }
@@ -125,22 +136,32 @@
     }
   }
 
-  function drawPlates(progress, coverAmount) {
+  function drawPlates(progress) {
     const {width, height, narrow, ghostX, ghostY, branchX, titleX, titleY} = layout;
-    const leave = .20 * phase(progress, .78, 1) + .80 * phase(coverAmount, .11, .93);
-    ghost.setAttribute('transform', place(ghostX + width * .065 * leave, ghostY - height * .03 * leave, mix(1, .60, narrow), 1325, 260));
-    ghost.setAttribute('opacity', 1 - leave);
-    branch.setAttribute('transform', place(branchX + width * .085 * leave, height * .085 * leave, mix(1, .74, narrow), 1340, 796));
-    branch.setAttribute('opacity', 1 - leave);
+    const geometryOut = phase(progress, .12, .84);
+    const gateOut = phase(progress, .075, .60);
+    const ghostOut = phase(progress, .09, .69);
+    const branchOut = phase(progress, .06, .74);
+    const lettersOut = phase(progress, .13, .73);
+    geometry.setAttribute('transform', `translate(${-width * .13 * geometryOut} ${-height * .082 * geometryOut})`);
+    geometry.setAttribute('opacity', 1 - geometryOut);
+    gate.setAttribute('transform', `translate(${-width * .18 * gateOut} ${height * .13 * gateOut})`);
+    gate.setAttribute('opacity', 1 - gateOut);
+    ghost.setAttribute('transform', place(ghostX + width * .16 * ghostOut, ghostY - height * .12 * ghostOut, mix(1, .60, narrow), 1325, 260));
+    ghost.setAttribute('opacity', 1 - ghostOut);
+    branch.setAttribute('transform', place(branchX + width * .14 * branchOut, height * .16 * branchOut, mix(1, .74, narrow), 1340, 796));
+    branch.setAttribute('opacity', 1 - branchOut);
 
+    lettering.setAttribute('opacity', 1 - lettersOut);
     names.forEach((letter, i) => {
       const angle = i === 0 ? -10 : -8;
       const direction = i === 0 ? -1 : 1;
-      letter.setAttribute('transform', `translate(${direction * width * .055 * leave} 0) rotate(${angle} ${titleX[i]} ${titleY[i]})`);
-      letter.setAttribute('opacity', 1 - leave);
+      letter.setAttribute('transform', `translate(${direction * width * .115 * lettersOut} ${-height * .045 * lettersOut}) rotate(${angle} ${titleX[i]} ${titleY[i]})`);
     });
-    const opacity = 1 - phase(progress, .69, .98);
+    const chromeOut = phase(progress, .065, .48);
+    const opacity = 1 - chromeOut;
     chrome.style.setProperty('--cover-chrome-opacity', opacity);
+    chrome.style.setProperty('--cover-chrome-shift', (18 * chromeOut) + 'px');
     chrome.inert = opacity < .15;
   }
 
@@ -153,12 +174,57 @@
     mast.inert = amount < .99;
   }
 
-  function render() {
+  function canStart() {
+    return motion && layout && window.scrollY < layout.chapterTop - 3;
+  }
+
+  function startPlayback(fromLink = false) {
+    const start = window.scrollY;
+    const handoff = layout.heroTop + layout.travel;
+    const chapterStart = Math.max(handoff, start);
+    // Scroll the chapter into view after the artwork has left the pinned poster.
+    const artworkTime = artworkMs * clamp((handoff - start) / layout.travel);
+    const chapterTime = chapterMs * clamp((layout.chapterTop - chapterStart) / Math.max(1, layout.chapterTop - handoff));
+    playback = {start, chapterStart, handoff, artworkTime, chapterTime, fromLink, lastScroll: start, started: null};
+    schedule();
+  }
+
+  function finishPlayback() {
+    const {fromLink} = playback;
+    playback = null;
+    wheelRelease = performance.now() + 260;
+    if (fromLink) {
+      if (location.hash !== next.hash) history.pushState(null, '', next.hash);
+      aboutHeading.focus({preventScroll: true});
+    }
+  }
+
+  function advancePlayback(now) {
+    if (!playback) return;
+    if (Math.abs(window.scrollY - playback.lastScroll) > 3) {
+      playback = null;
+      return;
+    }
+    playback.started ??= now;
+    const time = now - playback.started;
+    const {start, handoff, chapterStart, artworkTime, chapterTime} = playback;
+    const top = time < artworkTime
+      ? mix(start, handoff, time / artworkTime)
+      : mix(chapterStart, layout.chapterTop, phase(time, artworkTime, artworkTime + Math.max(1, chapterTime)));
+    window.scrollTo({top, behavior: 'instant'});
+    playback.lastScroll = window.scrollY;
+    if (time >= artworkTime + chapterTime) finishPlayback();
+    else schedule();
+  }
+
+  function render(now = performance.now()) {
     frame = 0;
     const resized = layoutDirty;
     if (resized) {
+      const previousChapterTop = layout?.chapterTop;
       measure();
       layoutDirty = false;
+      if (playback && Math.abs(previousChapterTop - layout.chapterTop) > 1) startPlayback(playback.fromLink);
     }
 
     if (!motion) {
@@ -166,21 +232,19 @@
       drawMast(aboutTop < poster.offsetHeight * .36 ? 1 : 0);
       if (layered && (resized || lastProgress !== 0)) {
         drawPortrait(0);
-        drawPlates(0, 0);
+        drawPlates(0);
         lastProgress = 0;
       }
       return;
     }
 
-    const distance = -run.getBoundingClientRect().top;
-    const progress = clamp(distance / layout.travel);
-    const coverAmount = clamp((distance - layout.travel) / layout.screenHeight);
-    if (!resized && progress === lastProgress && coverAmount === lastCoverAmount) return;
-    if (resized || progress !== lastProgress) drawPortrait(progress);
-    drawPlates(progress, coverAmount);
+    advancePlayback(now);
+    const progress = clamp((window.scrollY - layout.heroTop) / layout.travel);
+    if (!resized && progress === lastProgress) return;
+    drawPortrait(progress);
+    drawPlates(progress);
     drawMast(phase(progress, .73, mastOpen));
     lastProgress = progress;
-    lastCoverAmount = coverAmount;
   }
 
   function schedule() {
@@ -193,13 +257,17 @@
   function setMotion() {
     motion = layered && !reduced.matches;
     document.body.classList.toggle('poster-motion', motion);
+    if (!motion && playback) {
+      about.scrollIntoView({behavior: 'instant'});
+      finishPlayback();
+    }
     resize();
   }
 
   // Leave the source poster visible until its external SVG symbols are available.
   let checks = 0;
   function enableLayers() {
-    if (!ground.getBBox().width || !artwork.getBBox().width) {
+    if (!geometry.getBBox().width || !artwork.getBBox().width) {
       if (++checks < 180) requestAnimationFrame(enableLayers);
       return;
     }
@@ -215,6 +283,48 @@
   }
 
   mast.inert = true;
+  next.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !canStart()) return;
+    event.preventDefault();
+    if (playback) playback.fromLink = true;
+    else startPlayback(true);
+  });
+  addEventListener('wheel', event => {
+    const {deltaY, deltaX} = event;
+    if (!motion || event.ctrlKey || event.shiftKey || !deltaY || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+    const now = performance.now();
+    const tail = deltaY > 0 && now < wheelRelease && now - lastWheel < 160;
+    if (!playback && !tail && (deltaY < 0 || !canStart())) return;
+    if (event.cancelable) event.preventDefault();
+    if (deltaY > 0) lastWheel = now;
+    if (!playback && !tail) startPlayback();
+  }, {passive: false});
+  poster.addEventListener('touchstart', event => {
+    const finger = event.touches[0];
+    swipe = canStart() && event.touches.length === 1
+      ? {x: finger.clientX, y: finger.clientY, top: window.scrollY, direction: 0} : null;
+  }, {passive: true});
+  poster.addEventListener('touchmove', event => {
+    if (!swipe || event.touches.length !== 1) return;
+    const finger = event.touches[0];
+    const delta = swipe.y - finger.clientY;
+    if (swipe.direction === 0) {
+      if (Math.abs(delta) < Math.max(12, Math.abs(finger.clientX - swipe.x))) return;
+      swipe.direction = Math.sign(delta);
+      if (swipe.direction > 0 && !playback && canStart()) startPlayback();
+    }
+    if (event.cancelable) event.preventDefault();
+    if (swipe.direction < 0 && !playback) {
+      window.scrollTo({top: Math.max(layout.heroTop, swipe.top + delta), behavior: 'instant'});
+    }
+  }, {passive: false});
+  addEventListener('keydown', event => {
+    if (!['ArrowDown', 'PageDown', ' '].includes(event.key) || event.defaultPrevented || event.shiftKey
+      || event.ctrlKey || event.altKey || event.metaKey || event.target.closest?.('a, button, input, textarea, select, [contenteditable]')) return;
+    if (!playback && !canStart()) return;
+    event.preventDefault();
+    if (!playback && !event.repeat) startPlayback();
+  });
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', resize, {passive: true});
   reduced.addEventListener('change', setMotion);

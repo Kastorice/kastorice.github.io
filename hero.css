@@ -43,6 +43,8 @@
   color: var(--paper);
 }
 
+.poster-motion .cover-poster { touch-action: pan-x pinch-zoom; }
+
 .cover-art, .cover-fallback {
   position: absolute;
   inset: 0;
@@ -69,22 +71,18 @@
   display: none;
 }
 
-#poster-name {
+.poster-lettering {
   fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 6px;
-  stroke-linejoin: bevel;
-  paint-order: stroke fill;
   font-family: Nameplate, "Microsoft YaHei", sans-serif;
   font-weight: 900;
 }
+
+.poster-name-ink { fill: var(--ink); }
 
 .cover-fallback-name span {
   position: absolute;
   color: var(--paper);
   font: 900 clamp(65px, min(21vw, 36svh), 360px)/1 Nameplate, "Microsoft YaHei", sans-serif;
-  -webkit-text-stroke: 0.018em var(--ink);
-  paint-order: stroke fill;
 }
 
 .cover-fallback-name span:first-child {
@@ -104,30 +102,8 @@
   z-index: 1;
   inset: 0;
   opacity: var(--cover-chrome-opacity, 1);
+  transform: translateY(var(--cover-chrome-shift, 0));
   pointer-events: none;
-}
-
-.cover-meta {
-  position: absolute;
-  top: max(var(--cover-inset), env(safe-area-inset-top));
-  left: var(--cover-inset);
-  display: grid;
-  justify-items: start;
-  font: 700 0.72rem/1.2 var(--mono);
-  letter-spacing: 0.08em;
-}
-
-.cover-meta b {
-  padding: 7px 9px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.cover-meta span {
-  padding: 5px 8px;
-  background: var(--ink);
-  color: var(--paper);
 }
 
 .cover-text {
@@ -162,8 +138,7 @@
   font-weight: 700;
 }
 
-.cover-chrome :is(.print-action, .proof-trigger, .cover-next),
-.reader-close {
+.cover-chrome :is(.print-action, .cover-next) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -184,8 +159,7 @@
   pointer-events: auto;
 }
 
-.cover-chrome :is(.print-action, .proof-trigger, .cover-next)::before,
-.reader-close::before {
+.cover-chrome :is(.print-action, .cover-next)::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -195,36 +169,18 @@
   transition: transform 100ms linear;
 }
 
-.cover-chrome :is(.print-action, .proof-trigger, .cover-next):is(:hover, :focus-visible)::before,
-.reader-close:is(:hover, :focus-visible)::before {
+.cover-chrome :is(.print-action, .cover-next):is(:hover, :focus-visible)::before {
   transform: none;
 }
 
-.cover-chrome :is(.print-action, .proof-trigger, .cover-next):active,
-.reader-close:active {
+.cover-chrome :is(.print-action, .cover-next):active {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
 
-.cover-chrome .proof-trigger,
 .cover-chrome .cover-next {
   position: absolute;
   right: var(--cover-inset);
-}
-
-.cover-chrome .proof-trigger {
-  top: max(var(--cover-inset), env(safe-area-inset-top));
-}
-
-.proof-trigger i {
-  flex: 0 0 10px;
-  height: 10px;
-  border: 1px solid var(--paper);
-  background: var(--red);
-  box-shadow: -3px -3px 0 var(--paper);
-}
-
-.cover-chrome .cover-next {
   bottom: max(var(--cover-inset), env(safe-area-inset-bottom));
 }
 
@@ -234,10 +190,9 @@
 
 @media (max-width: 640px) {
   .cover-run { --cover-inset: 15px; }
-  .cover-meta span { display: none; }
   .latin-name { font-size: clamp(2.15rem, 10.5vw, 3.9rem); }
 
-  .cover-chrome :is(.print-action, .proof-trigger, .cover-next) {
+  .cover-chrome :is(.print-action, .cover-next) {
     gap: 7px;
     min-height: 36px;
     font-size: 0.76rem;
@@ -254,10 +209,8 @@
 @media (max-height: 475px) and (orientation: landscape) {
   .cover-run { --cover-inset: 12px; }
   .cover-text { gap: 5px; }
-  .cover-meta span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cover-chrome :is(.print-action, .proof-trigger, .cover-next)::before,
-  .reader-close::before { transition: none; }
+  .cover-chrome :is(.print-action, .cover-next)::before { transition: none; }
 }

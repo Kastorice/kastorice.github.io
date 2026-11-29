@@ -26,7 +26,12 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .identity b{font:italic 900 1.6rem/.95 var(--wide);letter-spacing:-.025em}
 .mast-identity { flex-shrink: 0; gap: 8px; }
 .mast-identity .identity-name { font: 900 1.05rem/1 Nameplate, "Microsoft YaHei", sans-serif; }
-.mast-identity b { border-left: 1px solid currentColor; padding-left: 8px; }
+.mast-identity .identity-latin {
+  border-left: 1px solid currentColor;
+  padding-left: 8px;
+  font: 700 1.06rem/1.2 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .015em;
+}
 .portrait-badge {
   display: block;
   width: var(--portrait-size);
@@ -56,32 +61,6 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 .mobile-index a{padding:13px 0;border-bottom:1px solid;text-decoration:none;font-weight:bold}
 .end-matter{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:1rem;padding:25px var(--edge);font:700 .8rem var(--mono)}
 .end-matter>a:last-child{margin-left:auto}.end-matter>a:focus-visible{color:var(--paper)}
-.color-filters{position:absolute;pointer-events:none}
-#proof-reader{padding:0;background:var(--paper);color:var(--ink);width:min(1060px,95vw);max-height:92svh;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--red)}
-#proof-reader::backdrop{background:#1a1919df}
-body.proof-open{overflow:hidden}
-.reader-bar,.reader-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 20px}
-.reader-bar h2{font-size:clamp(1.2rem,2vw,1.85rem);line-height:1.2;margin:0}
-.reader-bar small{color:var(--red)}
-.reader-art{display:grid;place-items:center;background:var(--ink);border-block:2px solid var(--ink)}
-.reader-sheet{position:relative;width:min(100%,105svh);aspect-ratio:16/9;background:var(--paper)}
-.reader-sheet img{width:100%;height:100%;display:block}
-.comparison{position:absolute;inset:0;clip-path:inset(0 var(--right,0%) 0 0);visibility:hidden}
-.reader-sheet[data-plate=red] .comparison,.reader-sheet[data-plate=ink] .comparison{visibility:visible}
-.reader-sheet[data-plate=red] .comparison{filter:url(#red-plate)}
-.reader-sheet[data-plate=ink] .comparison{filter:url(#black-plate)}
-.reader-sheet::before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:inset(0 var(--right,0%) 0 0);visibility:hidden;z-index:1}
-.reader-sheet[data-plate=ink]::before,.reader-sheet[data-plate=red]::before{visibility:visible}
-.reader-sheet .comparison{z-index:2}
-.reader-controls fieldset{border:0;margin:0;padding:0;display:flex;gap:4px}
-.reader-controls legend,.split-control span{font-size:.78rem;font-weight:bold;margin-bottom:5px}
-.reader-controls fieldset input{position:absolute;width:1px;height:1px;opacity:0}
-.reader-controls fieldset span{display:block;border:2px solid;padding:5px 10px;cursor:pointer;font-weight:bold}
-.reader-controls :checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.reader-controls :focus-visible+span{outline:3px solid var(--red);outline-offset:1px}
-.split-control{display:grid;min-width:min(230px,40%)}
-.split-control span{display:flex;justify-content:space-between}.split-control input{accent-color:var(--red);margin:0}
-.reader-note{margin:0;padding:0 20px 14px;font-size:.92rem}
 @media(max-width:850px){
  :root{--bar:55px;--portrait-size:30px}.desktop-index{display:none}.mast-mail{margin-left:auto}.folio-mast{gap:10px}
  .index-toggle:not([hidden]){display:block}
@@ -89,14 +68,12 @@ body.proof-open{overflow:hidden}
 @media(min-width:851px){.index-toggle{display:none!important}.mobile-index{display:none!important}}
 @media(max-width:640px){
  .identity{gap:6px}.identity i{width:20px;height:21px}.identity b{font-size:1.36rem}
- .reader-controls{align-items:stretch;flex-direction:column}.split-control{width:100%}
- .reader-art{min-height:0}
  .end-matter{gap:8px;flex-wrap:wrap}
 }
 @media(max-width:360px){
  .folio-mast{gap:5px;padding-inline:12px}
  .mast-identity{gap:5px}
- .mast-identity b{font-size:1.18rem;padding-left:5px}
+ .mast-identity .identity-latin{font-size:.9rem;padding-left:5px}
  .mast-identity .identity-name{font-size:.95rem}
  .mast-mail,.index-toggle{white-space:nowrap;padding-inline:.45em}
 }
