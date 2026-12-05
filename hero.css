@@ -104,10 +104,27 @@
   transform: rotate(-11deg);
 }
 
-.cover-fallback-name span:last-child {
+.cover-fallback-name span:last-of-type {
   top: 26%;
   right: 5%;
   transform: rotate(-8deg);
+}
+
+.cover-fallback-subject { display: none; }
+
+@media (max-width: 640px) {
+  .cover-fallback-name span { display: none; }
+  .cover-fallback, .cover-fallback-subject {
+    position: absolute;
+    inset: 0 auto auto;
+    display: block;
+    width: max(100%, calc(var(--cover-height) * 16 / 9));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    left: 0;
+    transform: translateX(max(-28%, calc(100vw - 100%)));
+  }
 }
 
 .cover-chrome {

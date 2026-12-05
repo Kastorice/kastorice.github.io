@@ -9,6 +9,8 @@
   const mast = document.querySelector('.folio-mast');
   const dock = mast.querySelector('.mast-portrait');
   const flyer = document.querySelector('.flying-portrait');
+  const flyerImage = flyer.querySelector('image');
+  const flyerRim = flyer.querySelector('circle');
   const portrait = svg.querySelector('.poster-portrait');
   const artwork = portrait.querySelector('use');
   const mask = svg.querySelector('#portrait-mask circle');
@@ -25,6 +27,7 @@
   const songDiagonal = songCut.querySelector('path');
   const chuanCut = svg.querySelector('#poster-chuan-cut');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactTitle = matchMedia('(max-width: 640px)');
   const parallaxLayers = [
     [gate, 10, 6, 4.2, gateCut],
     [ghost, 19, 12, 5.4],
@@ -38,9 +41,12 @@
 
   const artWidth = 1672;
   const artHeight = 940.5;
-  const crop = flyer.viewBox.baseVal;
-  const faceX = crop.x + crop.width / 2;
-  const faceY = crop.y + crop.height / 2;
+  const {x: flightCropX, y: flightCropY, width: flightCropSize} = flyer.viewBox.baseVal;
+  const faceX = flightCropX + flightCropSize / 2;
+  const faceY = flightCropY + flightCropSize / 2;
+  const dockCropX = flyerImage.x.baseVal.value;
+  const dockCropY = flyerImage.y.baseVal.value;
+  const dockCropSize = flyerImage.width.baseVal.value;
   const maskStart = .065;
   const flightStart = .51;
   const dockEnd = .95;
@@ -73,6 +79,8 @@
   let pointerY = 0;
   let pointerRestTimer = 0;
   let lastParallaxFrame = 0;
+  let pointerMoved = false;
+  let pointerPosition;
 
   function measure() {
     const pixels = poster.getBoundingClientRect();
@@ -87,20 +95,34 @@
     const subjectScale = mix(1, .79, narrow);
     const cx = faceX + faceOffsetX;
     const cy = faceY + faceOffsetY;
-    const finalRadius = crop.width * subjectScale / 2;
+    const finalRadius = flightCropSize * subjectScale / 2;
     const pxPerUnit = pixels.width / width;
     const cornerX = Math.max(cx - x, x + width - cx);
     const cornerY = Math.max(cy - y, y + height - cy);
     const target = dock.getBoundingClientRect();
-    const heroTop = run.getBoundingClientRect().top + window.scrollY;
+    const scroll = window.scrollY;
+    const heroTop = run.getBoundingClientRect().top + scroll;
     const chapter = about.getBoundingClientRect();
-    const chapterTop = chapter.top + window.scrollY - mast.offsetHeight;
-    const chapterEnd = chapter.bottom + window.scrollY - mast.offsetHeight;
+    const mastHeight = mast.offsetHeight;
+    const chapterTop = chapter.top + scroll - mastHeight;
+    const chapterEnd = chapter.bottom + scroll - mastHeight;
     const artworkDistance = Math.max(1, (chapterTop - heroTop) * .82);
+    const leftTitle = compactTitle.matches;
+    let titleSize = Math.min(width * mix(.197, .285, narrow), height * .37);
+    let titleX = [x + width * mix(.194, .193, narrow), x + width * mix(.815, .840, narrow)];
+    let titleY = [y + height * mix(.354, .184, narrow), y + height * mix(.453, .191, narrow)];
+    if (leftTitle) {
+      const brimY = cy + (107 - faceY) * subjectScale;
+      const headroom = brimY - y;
+      titleSize = Math.min(width * .26, height * .145, Math.max(height * .095, headroom * .49));
+      titleX = [x + width * .312, x + width * .175];
+      titleY = [y + height * .119, y + height * .251];
+    }
 
     layout = {
       width, height, narrow, finalRadius, subjectScale, heroTop, chapterTop, chapterEnd, artworkDistance,
       posterWidth: pixels.width,
+      staticMastTop: chapter.top + scroll - pixels.height * .36,
       firstRadius: Math.hypot(cornerX, cornerY) + 2,
       faceLeft: pixels.left + (cx - x) * pxPerUnit,
       faceTop: (cy - y) * pxPerUnit,
@@ -111,14 +133,12 @@
       ghostX: (x + width * .87 - 1325) * narrow,
       ghostY: height * .025 * narrow,
       branchX: (x + width * .84 - 1340) * narrow,
-      titleX: [x + width * mix(.194, .193, narrow), x + width * mix(.815, .840, narrow)],
-      titleY: [y + height * mix(.354, .184, narrow), y + height * mix(.453, .191, narrow)],
-      titleSize: Math.min(width * mix(.197, .285, narrow), height * .37)
+      titleX, titleY, titleSize
     };
 
     if (!layered) return;
     svg.setAttribute('viewBox', [x, y, width, height].join(' '));
-    const titleDivider = (layout.titleX[0] + layout.titleX[1]) / 2;
+    const titleDivider = leftTitle ? cx : (titleX[0] + titleX[1]) / 2;
     songCut.setAttribute('width', titleDivider);
     chuanCut.setAttribute('x', titleDivider);
     chuanCut.setAttribute('width', artWidth - titleDivider);
@@ -138,10 +158,12 @@
 
   function drawPortrait(progress) {
     const maskAmount = phase(progress, maskStart, flightStart);
-    const lifted = progress > flightStart;
-    const handedOff = progress >= dockEnd;
+    const hasDock = layout.targetSize > 0;
+    const lifted = hasDock && progress > flightStart;
+    const handedOff = hasDock && progress >= dockEnd;
     const showFloating = lifted && !handedOff;
     portrait.setAttribute('visibility', lifted ? 'hidden' : 'visible');
+    portrait.setAttribute('opacity', hasDock ? 1 : 1 - phase(progress, .43, .73));
     flyer.toggleAttribute('hidden', !showFloating);
     mast.toggleAttribute('data-docked', handedOff);
     if (!lifted) {
@@ -158,6 +180,14 @@
       const x = mix(layout.faceLeft, layout.targetX, t) + arc * Math.min(58, layout.faceLeft * .16);
       const y = mix(layout.faceTop, layout.targetY, t) - arc * Math.min(64, layout.faceTop * .14);
       const diameter = mix(layout.diameter, layout.targetSize, t);
+      // Match the wider masthead crop as the portrait approaches its destination.
+      const framing = phase(t, .1, .9);
+      const cropX = mix(flightCropX, dockCropX, framing);
+      const cropY = mix(flightCropY, dockCropY, framing);
+      const cropSize = mix(flightCropSize, dockCropSize, framing);
+      flyer.setAttribute('viewBox', `${cropX} ${cropY} ${cropSize} ${cropSize}`);
+      flyerImage.setAttribute('opacity', framing);
+      flyerRim.setAttribute('opacity', 1 - framing);
       flyer.style.transform = `translate(${x - diameter / 2}px, ${y - diameter / 2}px) scale(${diameter / layout.targetSize})`;
     }
   }
@@ -229,9 +259,8 @@
     if (settling) schedule();
   }
 
-  function canPlay(direction) {
+  function canPlay(direction, top = window.scrollY) {
     if (!motion || !layout) return false;
-    const top = window.scrollY;
     return direction > 0
       ? top < layout.chapterTop - 3
       : top > layout.heroTop + 3 && top < layout.chapterEnd - 2;
@@ -286,10 +315,7 @@
     }
 
     if (!motion) {
-      poster.removeAttribute('data-breathing');
-      document.documentElement.removeAttribute('data-cover-return');
-      const aboutTop = about.getBoundingClientRect().top;
-      drawMast(aboutTop < poster.offsetHeight * .36 ? 1 : 0);
+      drawMast(window.scrollY > layout.staticMastTop ? 1 : 0);
       if (layered && (resized || lastProgress !== 0)) {
         drawPortrait(0);
         drawPlates(0);
@@ -299,13 +325,24 @@
     }
 
     advancePlayback(now);
-    document.documentElement.toggleAttribute('data-cover-return', canPlay(-1));
-    const onCover = !playback && window.scrollY <= layout.heroTop + 1;
+    const top = window.scrollY;
+    document.documentElement.toggleAttribute('data-cover-return', canPlay(-1, top));
+    const onCover = !playback && top <= layout.heroTop + 1;
     poster.toggleAttribute('data-breathing', onCover);
-    if (!onCover) pointerX = pointerY = 0;
-    drawParallax(now);
+    if (onCover && pointerPosition) {
+      const {left, top: posterTop, width, height} = poster.getBoundingClientRect();
+      pointerX = clamp((pointerPosition.x - left) / width * 2 - 1, -1, 1);
+      pointerY = clamp((pointerPosition.y - posterTop) / height * 2 - 1, -1, 1);
+      pointerPosition = undefined;
+    } else if (!onCover) {
+      restPointer();
+    }
+    if (pointerMoved || lastParallaxFrame || (resized && (pointerX || pointerY))) {
+      pointerMoved = false;
+      drawParallax(now);
+    }
     // The chapter starts rising with the mask and finishes over a clean red field.
-    const progress = clamp((window.scrollY - layout.heroTop) / layout.artworkDistance);
+    const progress = clamp((top - layout.heroTop) / layout.artworkDistance);
     if (!resized && progress === lastProgress) return;
     drawPortrait(progress);
     drawPlates(progress);
@@ -321,14 +358,19 @@
     schedule();
   }
   function restPointer() {
+    pointerPosition = undefined;
     if (pointerX === 0 && pointerY === 0) return;
     pointerX = pointerY = 0;
-    schedule();
+    pointerMoved = true;
   }
   function setMotion() {
     motion = layered && !reduced.matches;
     document.body.classList.toggle('poster-motion', motion);
     if (!motion) {
+      poster.removeAttribute('data-breathing');
+      document.documentElement.removeAttribute('data-cover-return');
+      pointerPosition = undefined;
+      pointerMoved = false;
       pointerX = pointerY = lastParallaxFrame = 0;
       for (const layer of parallaxLayers) {
         layer.x = layer.y = 0;
@@ -347,10 +389,9 @@
   }
 
   // Leave the source poster visible until its external SVG symbols are available.
-  let checks = 0;
-  function enableLayers() {
+  function enableLayers(deadline = performance.now() + 10000) {
     if (!geometry.getBBox().width || !artwork.getBBox().width) {
-      if (++checks < 180) requestAnimationFrame(enableLayers);
+      if (performance.now() < deadline) setTimeout(() => enableLayers(deadline), 80);
       return;
     }
 
@@ -360,6 +401,7 @@
     layered = true;
     setMotion();
     if (anchoredToChapter) anchor.scrollIntoView();
+    cancelAnimationFrame(frame);
     render();
     document.body.classList.add('poster-layered');
   }
@@ -367,16 +409,16 @@
   mast.inert = true;
   poster.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !poster.hasAttribute('data-breathing') || !layout) return;
-    const {left, top, width, height} = poster.getBoundingClientRect();
-    pointerX = clamp((event.clientX - left) / width * 2 - 1, -1, 1);
-    pointerY = clamp((event.clientY - top) / height * 2 - 1, -1, 1);
+    pointerPosition = {x: event.clientX, y: event.clientY};
+    pointerMoved = true;
     clearTimeout(pointerRestTimer);
-    pointerRestTimer = setTimeout(restPointer, 650);
+    pointerRestTimer = setTimeout(() => { restPointer(); schedule(); }, 650);
     schedule();
   }, {passive: true});
   poster.addEventListener('pointerleave', () => {
     clearTimeout(pointerRestTimer);
     restPointer();
+    schedule();
   });
   addEventListener('wheel', event => {
     const {deltaY, deltaX} = event;
@@ -420,10 +462,12 @@
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', resize, {passive: true});
   reduced.addEventListener('change', setMotion);
-  const geometryObserver = new ResizeObserver(resize);
-  geometryObserver.observe(poster);
-  geometryObserver.observe(dock);
-  geometryObserver.observe(about);
+  if (window.ResizeObserver) {
+    const geometryObserver = new ResizeObserver(resize);
+    geometryObserver.observe(poster);
+    geometryObserver.observe(dock);
+    geometryObserver.observe(about);
+  }
   schedule();
-  requestAnimationFrame(enableLayers);
+  requestAnimationFrame(() => enableLayers());
 })();

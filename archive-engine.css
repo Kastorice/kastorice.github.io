@@ -9,7 +9,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .edition-bar, .engine-title, .engine-deck { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem,5vw,5rem); }
 .edition-bar { padding-block: .55rem; border-bottom: 4px solid; }
 .edition-bar a { border: 0; padding: .35rem 0; text-underline-offset: .3em; }
-.edition-bar strong span, .view-caption, .command-bay { font-family: Consolas, "Microsoft YaHei", monospace; }
+.edition-bar strong span, .view-caption, .command-bay { font-family: var(--mono); }
 #pilot { background: var(--paper); }
 #pilot:fullscreen { overflow-y: auto; }
 .engine-title { padding-block: clamp(.8rem,2.2vh,1.5rem); border-bottom: 3px solid var(--ink); }

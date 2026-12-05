@@ -9,24 +9,15 @@
   const TAU = Math.PI * 2;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const mix = (a, b, t) => a + (b - a) * t;
-  const smooth = t => t * t * (3 - 2 * t);
   const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
   let motion = !motionPref.matches;
   let motionOverride = null;
   let width = 1, height = 1, dpr = 1, frame = 0, last = 0, time = 0;
-  let mouseX = 0, mouseY = 0, lookX = 0, lookY = 0, scene = 0, targetScene = 0;
+  let mouseX = 0, mouseY = 0, lookX = 0, lookY = 0;
   let mode = 0, modeBlend = 0, burst = 0, lastPulse = -Infinity;
-  let sections = [], bounds = [];
   let pilot = false, pilotMix = 0, drive = .4, smoothDrive = .4;
   let opening = 1;
-
-  // x, y, scale, yaw, separation, pitch, roll across the seven sections.
-  const shots = [
-    [.725,.46,1, .64,.07,-.34,-.17], [.78,.49,.94, .92,.63,-.26,-.26],
-    [.69,.48,.86, .24,.26,-.16,.08], [.76,.51,1.03, .79,.39,.24,.15],
-    [.72,.5,.81,1.10,1.05,-.40,-.32], [.80,.48,.88, .43,.42,-.26,.04],
-    [.70,.48,1.06, .25,.05,-.15,-.16]
-  ];
+  let onscreen = true;
 
   function polar(r, a) { return [r * Math.cos(a), r * Math.sin(a)]; }
   function ring(g, inner, outer, color, a = 0, b = TAU) {
@@ -162,18 +153,10 @@
     const rect=canvas.getBoundingClientRect();
     width=Math.max(1,rect.width||innerWidth);height=Math.max(1,rect.height||innerHeight);
     dpr=Math.min(window.devicePixelRatio||1,width<700?1.5:1.65);
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    sections=Array.from(document.querySelectorAll('section[data-scene]'));
-    bounds=sections.map(section=>section.getBoundingClientRect().top+window.scrollY);
-    onScroll();redraw();
-  }
-  function onScroll(){
-    const y=window.scrollY;
-    let idx=0;
-    while(idx<bounds.length-1 && y>=bounds[idx+1])idx++;
-    const span=bounds[idx+1]-bounds[idx];
-    targetScene=Math.min(shots.length-1,idx+(span>0?smooth(clamp((y-bounds[idx])/span,0,1)):0));
-    if (!motion) scene=targetScene;
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     redraw();
   }
 
@@ -181,25 +164,22 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,width,height);
     const mobile=width<760;
-    const currentScene=scene*(1-pilotMix);
-    const index=Math.floor(currentScene), next=Math.min(index+1,shots.length-1);
-    const shot=shots[index].map((a,i)=>mix(a,shots[next][i],currentScene-index));
-    const standardRadius=(mobile?Math.min(width*.39,height*.239):Math.min(width*.222,height*.356))*shot[2];
+    const standardRadius=mobile?Math.min(width*.39,height*.239):Math.min(width*.222,height*.356);
     const pilotRadius=Math.min(width*(mobile?.40:.35),height*.35)*1.15;
     const radius=mix(standardRadius,pilotRadius,pilotMix);
-    const cx=width*mix(mobile?.525:shot[0],.5,pilotMix);
-    const cy=height*mix(mobile?.301:shot[1],.47,pilotMix);
+    const cx=width*mix(mobile?.525:.725,.5,pilotMix);
+    const cy=height*mix(mobile?.301:.46,.47,pilotMix);
     const px=motion?lookX:0, py=motion?lookY:0;
-    const entrance=opening*(1-pilotMix)*(1-Math.min(1,currentScene));
-    const angle=shot[3]+.092*Math.sin(time*.19)+px*.14+modeBlend*.09+entrance*.66;
-    const pitch=shot[5]+py*.095+.057*Math.sin(time*.24);
-    const roll=shot[6]+.045*Math.sin(time*.19)+px*.022;
+    const entrance=opening*(1-pilotMix);
+    const angle=.64+.092*Math.sin(time*.19)+px*.14+modeBlend*.09+entrance*.66;
+    const pitch=-.34+py*.095+.057*Math.sin(time*.24);
+    const roll=-.17+.045*Math.sin(time*.19)+px*.022;
     const ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch);
     const cr=Math.cos(roll),sr=Math.sin(roll);
     // Rotate a three-dimensional optical axis; its faces remain true ellipses.
     const ux=ca*cr-sa*sp*sr, uy=ca*sr+sa*sp*cr;
     const vx=-cp*sr, vy=cp*cr, zx=-sa*cr-ca*sp*sr, zy=-sa*sr+ca*sp*cr;
-    const spread=shot[4]+modeBlend*.23+burst*.52+pilotMix*(smoothDrive-.4)*.7+entrance*2.8;
+    const spread=.07+modeBlend*.23+burst*.52+pilotMix*(smoothDrive-.4)*.7+entrance*2.8;
     function point(x,y,z){
       return [cx+radius*(x*ux+y*vx+z*zx),cy+radius*(x*uy+y*vy+z*zy)];
     }
@@ -329,13 +309,13 @@
   }
   function animate(now){
     frame=0;
-    if(document.hidden)return;
+    if(!onscreen||document.hidden)return;
     const elapsed=now-last;
     if(!last || elapsed>=1000/(width<760?28:35) || !motion){
-      const dt=Math.min(.09,(elapsed||32)/1000);last=now;
+      const dt=Math.min(.09,(last?elapsed:32)/1000);last=now;
       const ease=motion?1-Math.exp(-dt*9):1;
       opening=motion?Math.max(0,opening-dt*.72):0;
-      scene=mix(scene,targetScene,ease);lookX=mix(lookX,mouseX,ease);lookY=mix(lookY,mouseY,ease);
+      lookX=mix(lookX,mouseX,ease);lookY=mix(lookY,mouseY,ease);
       modeBlend=mix(modeBlend,mode,ease);
       pilotMix=mix(pilotMix,pilot?1:0,ease);smoothDrive=mix(smoothDrive,drive,ease);
       if(motion){time+=dt*(.2+smoothDrive*2);burst=Math.max(0,burst-dt*.69);}
@@ -343,7 +323,7 @@
     }
     if(motion) redraw();
   }
-  function redraw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(animate);}
+  function redraw(){if(!frame&&onscreen&&!document.hidden)frame=requestAnimationFrame(animate);}
   function pulse(){
     const now=performance.now();if(now-lastPulse<250)return;lastPulse=now;
     if(motion) burst=1;
@@ -363,10 +343,15 @@
   addEventListener('stage-mode',e=>{if(Number.isFinite(e.detail)){mode=clamp(e.detail,0,2);redraw();}});
   addEventListener('stage-motion',e=>{if(typeof e.detail==='boolean'){motionOverride=e.detail;setMotion(e.detail);}});
   motionPref.addEventListener('change',()=>setMotion(motionOverride??!motionPref.matches));
-  addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',measure,{passive:true});
   document.addEventListener('visibilitychange',()=>{last=0;redraw();});
-  if(window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
-  document.fonts?.ready.then(measure);
+  if(window.ResizeObserver) new ResizeObserver(measure).observe(canvas);
+  if(window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      last = 0;
+      redraw();
+    }).observe(canvas);
+  }
   measure();
 })();

@@ -4,38 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f2e8d5">
-  <meta name="description" content="松川 Kastorice 的个人作品与手记，关于交互实验、Minecraft 基岩版开发与网页排版。">
-  <title>松川 · Kastorice</title>
+  <meta name="description" content="松川 Kastorice 的个人作品与手记。翻阅平面设计、Android 音乐标签编辑器音签，以及 Minecraft 和网页排版教程。">
+  <title>首页 - Kastorice's Blog</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/hu-tao-title.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hu-tao-solid.svg" type="image/svg+xml">
-  <link rel="preload" as="font" href="assets/nameplate.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/monospace.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="chapters.css">
   <link rel="stylesheet" href="projects.css">
   <link rel="stylesheet" href="assets/folio-articles.css">
-  <link rel="stylesheet" href="assets/home-article-list.css">
+  <script src="assets/site-nav.js" defer></script>
   <script src="script.js" defer></script>
   <script src="hero.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#about">跳到关于我</a>
   <header class="folio-mast">
-    <a class="identity mast-identity" href="#home" aria-label="松川 / Kastorice，回到封面">
-      <svg class="mast-portrait portrait-badge" viewBox="550 108 380 380" aria-hidden="true"><use href="#hu-tao-portrait"></use></svg>
-      <span class="identity-name">松川</span><b class="identity-latin" lang="en">Kastorice</b>
+    <a class="identity mast-identity" href="#home" aria-label="Kastorice's Blog，回到首页">
+      <img class="mast-portrait portrait-badge" src="assets/hu-tao-avatar.jpg" width="420" height="421" alt="">
+      <span class="identity-name" lang="en">Kastorice's Blog</span>
     </a>
     <nav class="desktop-index" aria-label="主导航">
-        <a href="#about">关于我</a>
+        <a href="#about">关于</a>
         <a href="#skills">技能</a>
         <a href="#projects">项目</a>
         <a href="#experience">经历</a>
         <a href="#articles">文章</a>
         <a href="#contact">联系</a>
     </nav>
-    <a class="mast-mail" href="mailto:kastorice@foxmail.com" aria-label="给松川发邮件">联系我 <b aria-hidden="true">↗</b></a>
-    <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>目录 <span aria-hidden="true">☰</span></button>
+    <a class="mast-articles" href="posts/index.html" aria-label="查看所有文章"><span class="mast-articles-full">查看所有文章</span><span class="mast-articles-short" aria-hidden="true">文章</span></a>
+    <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>菜单<span class="index-icon" aria-hidden="true"></span></button>
   </header>
-  <nav hidden class="mobile-index" id="mobile-index" aria-label="章节目录"><a href="#about">关于我</a>
+  <nav hidden class="mobile-index" id="mobile-index" aria-label="站点菜单"><a href="#about">关于</a>
         <a href="#skills">技能</a>
         <a href="#projects">项目</a>
         <a href="#experience">经历</a>
@@ -43,6 +45,7 @@
         <a href="#contact">联系</a></nav>
   <svg class="flying-portrait portrait-badge" viewBox="550 108 380 380" aria-hidden="true" hidden>
     <use href="#hu-tao-portrait"></use>
+    <image href="assets/hu-tao-avatar.jpg" x="417" y="-13" width="734" height="734" preserveAspectRatio="xMidYMid slice" opacity="0"></image>
     <circle cx="740" cy="298" r="189" fill="none" stroke="#f2e8d5" stroke-width="2"></circle>
   </svg>
   <main>
@@ -51,8 +54,16 @@
         <div class="cover-poster">
           <h1 id="cover-name" class="sr-only">欢迎光临松川の小窝~ / Kastorice's Blog</h1>
           <img class="cover-fallback" src="assets/hu-tao-solid.svg" width="1920" height="1080" alt="胡桃构成主义海报">
-          <div class="cover-fallback-name" aria-hidden="true"><span>胡</span><span>桃</span></div>
-          <svg class="cover-art" viewBox="0 0 1672 940.5" preserveAspectRatio="xMidYMid slice" role="img" aria-label="胡桃构成主义海报，「胡」与「桃」在人物两侧">
+          <div class="cover-fallback-name" aria-hidden="true"><span>胡</span><span>桃</span>
+            <svg class="cover-fallback-subject" viewBox="0 0 1672 940.5">
+              <g class="poster-lettering" fill="var(--paper)" font-size="58" text-anchor="middle" dominant-baseline="central">
+                <text x="569" y="38" transform="rotate(-10 569 38)">胡</text>
+                <text x="533" y="98" transform="rotate(-8 533 98)">桃</text>
+              </g>
+              <use href="#hu-tao-portrait"></use>
+            </svg>
+          </div>
+          <svg class="cover-art" viewBox="0 0 1672 940.5" preserveAspectRatio="xMidYMid slice" role="img" aria-label="胡桃构成主义海报，「胡桃」题字叠在人物身后">
             <defs>
               <g id="hu-tao-portrait">
                 <use href="assets/hu-tao-layers.svg#poster-subject" width="1672" height="940.5"></use>
@@ -98,7 +109,7 @@
             <div class="cover-text">
               <span class="latin-name" lang="en"><span>KASTORICE'S</span> <span>BLOG</span></span>
               <p>欢迎光临松川の小窝~</p>
-              <a href="#articles" class="print-action"><span>我的文章</span><b aria-hidden="true">↘</b></a>
+              <a href="posts/index.html" class="print-action"><span>我的文章</span><b aria-hidden="true">↘</b></a>
             </div>
             <a class="cover-github" href="https://github.com/Kastorice">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
@@ -110,161 +121,166 @@
         </div>
       </div>
     </section>
-    <section id="about" class="leaf leaf-about" data-scene="1" aria-labelledby="leaf-about-title">
-  <div class="leaf-inner">
-    <header class="leaf-mast"><span>01<span aria-hidden="true"> / </span>关于我</span><span lang="en">PERSONAL RECORD</span></header>
-    <div class="leaf-bio">
-      <div class="leaf-sig" aria-hidden="true"><span>K.</span><b>松 川</b></div>
-      <div class="leaf-bio-copy">
-        <h2 id="leaf-about-title" tabindex="-1">我叫松川。</h2>
-        <p class="leaf-lede">在网上，我用 Kastorice 这个名字，写开发笔记，也做一些可以亲手摆弄的网页。</p>
-        <p>我对一件东西的兴趣，常常始于一个很小的问题。比如，行为包里改了一行配置，游戏里的牛为什么还掉原来的物品？再比如，同一张画从宽屏搬到手机上，第一眼看到的还是人物吗？要回答它们，我习惯先做一个能复现的例子。</p>
-        <p>这个站就是我放例子的地方。这里有写到第八节的教程，也有只想研究一个转子的交互实验。这一版，我把胡桃海报放上封面，让文字和人物共用一个画面。翻过封面，往后都是我在这些问题上留下的手记。</p>
-        <p class="leaf-byline"><span>松川</span><b lang="en">/ KASTORICE</b></p>
+    <section id="about" class="edition-section leaf-about" aria-labelledby="about-title" tabindex="-1">
+      <div class="edition-inner about-spread">
+        <header class="spread-heading">
+          <h2 id="about-title">关于</h2>
+          <nav class="profile-tabs split-switch" aria-labelledby="about-title">
+            <a id="tab-person" href="#about-person">关于我</a>
+            <a id="tab-site" href="#about-site">关于本站</a>
+          </nav>
+        </header>
+        <div class="profile-copy">
+          <div id="about-person" class="profile-panel">
+            <p>你好，我是松川。我做平面设计、写程序，也写教程。</p>
+            <p>我喜欢琢磨手边的小事，比如给歌补一张封面，或把海报上的两个字挪到刚好的位置。</p>
+          </div>
+          <div id="about-site" class="profile-panel">
+            <p>这里收着我做的小工具和写过的手记。</p>
+            <p>想看项目，可以翻翻<a href="#projects">音签</a>。Minecraft 和网页排版教程都在<a href="posts/index.html">文章归档</a>。</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <dl class="leaf-bio-index">
-      <div><dt>我写什么</dt><dd>基岩版行为包、网页里的表格与图像</dd></div>
-      <div><dt>我做什么</dt><dd>可操作的网页装置、随画幅改变的交互海报</dd></div>
-      <div><dt>从哪读起</dt><dd><a href="posts/index.html">翻阅文章归档</a></dd></div>
-    </dl>
-  </div>
-</section>
-<section id="skills" class="leaf leaf-skills" data-scene="2" aria-labelledby="leaf-skills-title">
-  <div class="leaf-inner">
-    <header class="leaf-mast"><span>02 / 技能</span><span lang="en">WORKING METHODS</span></header>
-    <div class="leaf-skill-layout">
-      <div><h2 id="leaf-skills-title">我的<br>工作台。</h2><p class="leaf-lede">同一个想法，我会用四种方式把它做实。</p><p>选一项看具体的做法。每个工具背后，都有一个我在站里实际遇到过的问题。</p></div>
-      <fieldset class="leaf-switchboard">
-        <legend>选择一种工作方法</legend>
-        <input class="leaf-radio" type="radio" name="leaf-tool" id="leaf-tool-type" checked><label for="leaf-tool-type">版式</label>
-        <input class="leaf-radio" type="radio" name="leaf-tool" id="leaf-tool-motion"><label for="leaf-tool-motion">动效</label>
-        <input class="leaf-radio" type="radio" name="leaf-tool" id="leaf-tool-dev"><label for="leaf-tool-dev">开发</label>
-        <input class="leaf-radio" type="radio" name="leaf-tool" id="leaf-tool-write"><label for="leaf-tool-write">写作</label>
-        <div class="leaf-specimen leaf-type">
-          <div class="leaf-sample sample-type" aria-hidden="true"><span>Aa</span><b>Aa</b></div>
-          <p class="leaf-meta">文字排印 / HTML &amp; CSS</p><h3>把一行字，放到它该在的位置。</h3><p>排封面时，我先给胡桃的脸和帽檐留出位置，再决定「松川」两个字的字面能有多大。切到手机宽度，重新检查标题断行、图像裁切和入口是否还在视线里。</p>
-          <p class="leaf-output"><b>落在页面上</b>　这张封面、响应式长文和表格。</p>
-        </div>
-        <div class="leaf-specimen leaf-motion">
-          <div class="leaf-sample sample-motion" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <p class="leaf-meta">程序化动效 / CANVAS</p><h3>让一次操作，产生看得见的回声。</h3><p>做上一版光学引擎时，我把指针位置、转速和镜组间距当成独立变量。先在停住的时候看清每一层，再让转子加速、光圈张开，最后才给脉冲配上声音。</p>
-          <p class="leaf-output"><b>落在页面上</b>　Signal Engine 的旋转、分光、回声三种模式。</p>
-        </div>
-        <div class="leaf-specimen leaf-dev">
-          <div class="leaf-sample sample-dev" aria-hidden="true"><code>{ }</code></div>
-          <p class="leaf-meta">行为包开发 / JSON</p><h3>沿着一条游戏行为，找到对应的文件。</h3><p>以掉落物为例，我会先确定哪种生物引用了哪张表，再改清单、检查路径，最后进游戏核对结果。把改动缩到只剩一处，日志里的一条警告就更容易读懂。</p>
-          <p class="leaf-output"><b>实作例子</b>　<a href="posts/20260629.html#section-4">让牛改为掉落钻石</a>。</p>
-        </div>
-        <div class="leaf-specimen leaf-write">
-          <div class="leaf-sample sample-write" aria-hidden="true"><b>¶</b><i></i></div>
-          <p class="leaf-meta">技术写作 / FIELD NOTES</p><h3>把做过一次的事，写成别人能重做的步骤。</h3><p>教程里，我先说明环境，再把目录、文件名和代码按操作顺序摆出来。遇到容易写错的地方，就把症状和检查办法放在一起，让读者能从实际卡住的那一步继续走。</p>
-          <p class="leaf-output"><b>翻一页看</b>　<a href="posts/20260629.html#section-7">导入、日志分析与命名排查</a>。</p>
-        </div>
-      </fieldset>
-    </div>
-  </div>
-</section>
-<section id="projects" class="works-archive" data-scene="3" aria-labelledby="works-title">
-  <div class="works-inner">
-    <header class="works-intro">
-      <div><p class="works-eyebrow">PROJECTS / 作品档案</p><h2 id="works-title">项目选集</h2></div>
-      <p>同一个浏览器，可以是一张海报、一台仪器，也可以是一本摊开的开发笔记。这三件作品，分别记录了我对画面、交互和写作的尝试。</p>
-    </header>
-    <fieldset class="works-switcher">
-      <legend>选择作品，翻阅设计与实现记录</legend>
-      <input type="radio" id="work-print" name="selected-work" checked>
-      <label for="work-print"><b>01</b>个人站</label>
-      <input type="radio" id="work-engine" name="selected-work">
-      <label for="work-engine"><b>02</b>光学引擎</label>
-      <input type="radio" id="work-notebook" name="selected-work">
-      <label for="work-notebook"><b>03</b>开发手记</label>
+    </section>
 
-      <article class="works-case case-print" aria-labelledby="case-print-title">
-        <div class="works-plate plate-print" aria-hidden="true"><span class="plate-mast">KASTORICE / EDITIONS</span><b class="plate-word">印<br>刷</b><span class="plate-strip">PERSONAL ARCHIVE</span></div>
-        <div class="works-text">
-          <p class="works-eyebrow">WEB DESIGN / 个人站设计</p><h3 id="case-print-title">把个人站排成一本刊物</h3>
-          <p>这一版从封面开始排。我希望读者先记住「松川」这个名字，再沿着画面的对角线往下，读到名字背后的作品、想法和具体做过的事。</p>
-          <dl><div><dt>版式</dt><dd>把人物图像、中文姓名和英文署名放进同一个构图。在窄屏上重新分配字和图的空间，让人物与标题都能看清。</dd></div><div><dt>交互</dt><dd>黑色色块扫过按钮，切换作品时更换整张印版。目录、标题和作品入口都能用键盘抵达。</dd></div></dl>
-          <a class="works-open" href="https://github.com/Kastorice/kastorice.github.io"><span>翻看站点源码</span></a>
+    <section id="skills" class="edition-section workshop" aria-labelledby="skills-title">
+      <div class="edition-inner">
+        <header class="spread-heading"><h2 id="skills-title">技能</h2></header>
+        <div class="practice-layout">
+          <div class="practice-plate" data-proof="design" aria-hidden="true">
+            <div class="proof-board">
+              <div class="proof-design"><i class="layout-disc"></i><i class="layout-band"></i><i class="layout-rules"></i><i class="layout-grid"></i></div>
+              <div class="proof-code"><span>AudioTags<span class="code-punct"> (</span></span><span>　title = <b>"回声"</b>,</span><span>　track = <b>1</b></span><span class="code-punct">)</span></div>
+              <div class="proof-writing"><strong>起稿<span>。</span></strong><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="proof-legend"><span lang="en">LAYOUT STUDY</span><i></i></div>
+          </div>
+          <div class="practice-list">
+            <details name="practice" data-proof="design" open>
+              <summary><span>平面设计</span><i aria-hidden="true"></i></summary>
+              <div><p>我通常先排一张黑白小样，把字距、留白和视线落点定下来，再决定把红色印在哪里。</p><a href="#home">看封面海报</a></div>
+            </details>
+            <details name="practice" data-proof="code">
+              <summary><span>代码开发</span><i aria-hidden="true"></i></summary>
+              <div><p>用 Kotlin 做 Android 小工具，也用 HTML、CSS 和 JavaScript 搭自己的站。音签起手的那件小事，就是把一首歌的资料写整齐。</p><a href="#projects">翻看音签项目</a></div>
+            </details>
+            <details name="practice" data-proof="writing">
+              <summary><span>写作</span><i aria-hidden="true"></i></summary>
+              <div><p>喜欢把教程写成能跟着做的小实验。从改哪一行，到怎样确认改对了，尽量让每一步都有结果可以对照。</p><a href="#articles">翻阅文章</a></div>
+            </details>
+          </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="works-case case-engine" aria-labelledby="case-engine-title">
-        <div class="works-plate plate-engine" aria-hidden="true"><span class="plate-mast">KASTORICE / OPTICS</span><b class="plate-word">SIG<br>NAL</b><span class="plate-strip">MANUAL CONTROL</span></div>
-        <div class="works-text">
-          <p class="works-eyebrow">CREATIVE CODING / 交互作品</p><h3 id="case-engine-title">Signal Engine</h3>
-          <p>这是个人站上一版的主角，一台由多层光圈和转子组成的虚拟装置。最初的问题很简单：如果首页的主视觉能够被接管，读者会先碰哪个开关？</p>
-          <dl><div><dt>制作</dt><dd>把叶轮、护环和镜片分层绘制在 Canvas 上。指针控制观察方向，滚动改变镜组间距，拖动速度控制可以观察转子的响应。</dd></div><div><dt>试玩</dt><dd>打开控制室，切到分光模式，再发射一次脉冲。也可以展开终端，输入 <code>mode echo</code> 与 <code>drive 80</code> 比较轨迹的变化。</dd></div></dl>
-          <a class="works-open" href="archive-engine.html"><span>启动光学引擎</span></a>
-        </div>
-      </article>
+    <section id="projects" class="edition-section mt-feature" aria-labelledby="works-title">
+      <div class="edition-inner">
+        <header class="spread-heading">
+          <h2 id="works-title">项目选集</h2>
+        </header>
+        <article class="mt-spread">
+          <fieldset class="mt-demo">
+            <legend class="mt-sr">选择音签界面预览</legend>
+            <div class="mt-art">
+              <div class="mt-disc" aria-hidden="true"><i></i></div>
+              <div class="mt-side-letter" aria-hidden="true"><small>SIDE</small><b class="mt-side-a">A</b><b class="mt-side-b">B</b></div>
+              <div class="mt-proof">
+                <img class="mt-library-view" src="assets/music-tagger-library.webp"
+                  srcset="assets/music-tagger-library-480.webp 480w, assets/music-tagger-library.webp 1200w"
+                  sizes="(max-width: 46rem) min(44vw, 16rem), 25vw" width="1200" height="2608" loading="lazy" decoding="async" alt="音签曲库的四首歌曲，带有专辑封面、文件格式和时长">
+                <img class="mt-editor-view" src="assets/music-tagger-editor.webp"
+                  srcset="assets/music-tagger-editor-480.webp 480w, assets/music-tagger-editor.webp 1200w"
+                  sizes="(max-width: 46rem) min(44vw, 16rem), 25vw" width="1200" height="2608" loading="lazy" decoding="async" alt="音签编辑标签页的歌词选项卡，显示专辑封面和带时间戳的歌词">
+              </div>
+            </div>
+            <div class="mt-switch split-switch">
+              <label for="mt-library"><input id="mt-library" name="mt-side" type="radio" checked><span lang="en" aria-hidden="true">A</span> 曲库</label>
+              <label for="mt-editor"><input id="mt-editor" name="mt-side" type="radio"><span lang="en" aria-hidden="true">B</span> 编辑标签</label>
+            </div>
+          </fieldset>
+          <div class="mt-notes">
+            <p class="mt-platform">Android 本地音乐标签编辑器</p>
+            <h3>音签 <span lang="en">MusicTagger</span></h3>
+            <p class="mt-desc">有些歌听了很多年，曲库里还写着「未知歌手」。我做了音签，让你在手机上补好歌名、歌手和专辑，也能查找歌词和封面，一起写回音乐文件。</p>
+            <dl class="mt-specs">
+              <div><dt>开发</dt><dd lang="en">Kotlin · Jetpack Compose · MiuiX</dd></div>
+              <div><dt>格式</dt><dd lang="en">MP3 / FLAC / OGG / Opus / M4A / AAC</dd></div>
+            </dl>
+            <a class="mt-link" href="https://github.com/Kastorice/MusicTagger">在 GitHub 查看音签</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="works-case case-notebook" aria-labelledby="case-notebook-title">
-        <div class="works-plate plate-notebook" aria-hidden="true"><span class="plate-mast">KASTORICE / NOTES</span><b class="plate-word">编<br>录</b><span class="plate-strip">FIELD NOTES</span></div>
-        <div class="works-text">
-          <p class="works-eyebrow">TECHNICAL WRITING / 技术写作</p><h3 id="case-notebook-title">从实验到开发手记</h3>
-          <p>我把一次实验整理成文章时，会多问一句：第一次打开这个工程的人，能不能只靠这篇记录走完一遍？我在行为包和网页排版的手记里分别回答了这个问题。</p>
-          <dl><div><dt>结构</dt><dd>行为包教程沿着环境、文件、配置、测试逐步展开；网页手记选择表格和图片两个对象，逐项解释尺寸与布局。</dd></div><div><dt>阅读</dt><dd>保留可复制的代码、示例图和分章目录。读者可以边读边操作，也可以直接回到遇到问题的那一节。</dd></div></dl>
-          <div class="works-links"><a class="works-open" href="posts/20260629.html"><span>行为包教程</span></a><a class="works-open" href="posts/20260630.html"><span>网页布局手记</span></a></div>
+    <section id="experience" class="edition-section chronicle" aria-labelledby="experience-title">
+      <div class="edition-inner">
+        <header class="spread-heading"><h2 id="experience-title">经历</h2></header>
+        <div class="track-header"><p>创作年表</p>
+          <div class="timeline-controls" hidden>
+            <button type="button" aria-label="上一段经历" aria-controls="experience-track"><i aria-hidden="true"></i></button>
+            <button type="button" aria-label="下一段经历" aria-controls="experience-track"><i aria-hidden="true"></i></button>
+          </div>
         </div>
-      </article>
-    </fieldset>
-  </div>
-</section>
-<section class="leaf leaf-history" id="experience" data-scene="4" aria-labelledby="leaf-history-title">
-  <div class="leaf-inner">
-    <header class="leaf-mast"><span>04 / 经历</span><span lang="en">WORK IN PROGRESS</span></header>
-    <div class="leaf-history-layout">
-      <div><h2 id="leaf-history-title">一路<br>改过来。</h2><p class="leaf-lede">我把几次改变做法的时刻，留成这份制作记录。</p></div>
-      <div class="leaf-events">
-        <details open><summary><time datetime="2026-06-29">2026.06.29</time><strong>整理第一份行为包长教程</strong></summary><div><p>从开发环境、目录与清单开始，写到修改掉落物、自定义物品和合成表。我把调试单列成一节，因为文件已经写完、游戏却没有变化，往往才是最需要说明的时刻。</p><a href="posts/20260629.html">打开开发手册</a></div></details>
-        <details><summary><time datetime="2026-06-30">2026.06.30</time><strong>把网页视觉拆成两个例子</strong></summary><div><p>隔天，我把视线从游戏移到网页。用一张属性表看直角边框如何组织数据，再把横图和竖图分别放进窄屏，记录两种比例各自需要怎样的尺寸约束。</p><a href="posts/20260630.html">打开设计手记</a></div></details>
-        <details><summary><span>上一版站点</span><strong>让首页从封面变成可操作的装置</strong></summary><div><p>Signal Engine 把镜组装配、章节滚动和手动操控串在一起。我尤其喜欢按下脉冲的一刻：一个很小的输入，能沿着几层机械结构传到整个画面。</p><a href="#projects">翻看项目档案</a></div></details>
-        <details><summary><span>这一版站点</span><strong>从一张胡桃海报重新起稿</strong></summary><div><p>这次我把色彩收进红、黑和纸色，把人物、姓名、文章与联系入口放进同一套版式。最花心思的是手机封面：画幅窄了，还得看清胡桃，也得一眼知道这是松川的个人主页。</p><a href="#about">回看我的自述</a></div></details>
+        <ol id="experience-track" class="experience-track" tabindex="0" aria-label="创作年表，可左右滑动">
+          <li><div class="milestone-date"><time datetime="2026-06-29">06.29</time><span>2026</span></div>
+            <h3>写下第一份行为包教程</h3><p>让牛掉出钻石，再试着添加合成配方。我把搭建、导入和调试行为包的步骤写成了八节课。</p></li>
+          <li><div class="milestone-date"><time datetime="2026-06-30">06.30</time><span>2026</span></div>
+            <h3>让方块表格适应小屏</h3><p>沿着 Minecraft 的像素风格，写下第二篇手记，记录表格和配图在手机上该怎样排。</p></li>
+          <li><div class="milestone-date"><time datetime="2026-11-29">11.29</time><span>2026</span></div>
+            <h3>把胡桃带上封面</h3><p>把人物、梅枝和题字分层。向下翻页时，胡桃从海报里走出来，落到页眉的小头像上。</p></li>
+          <li class="provisional"><div class="milestone-date"><span>音签</span><small>暂编条目</small></div>
+            <h3>给音乐整理标签</h3><p>曲名、专辑、封面和歌词藏在同一份文件里。这一格留给音签的开发手记，等整理完再补上日期。</p></li>
+          <li class="provisional"><div class="milestone-date"><span>排印</span><small>暂编条目</small></div>
+            <h3>收好散落的海报小样</h3><p>这一格预留给版式练习。等黑白稿和套色稿放到一起，再记下最后用了哪一版。</p></li>
+        </ol>
+        <div class="track-meter" aria-hidden="true"><i></i></div>
       </div>
-    </div>
-  </div>
-</section>
-<section class="leaf leaf-writing" id="articles" data-scene="5" aria-labelledby="leaf-writing-title">
-    <div class="leaf-inner">
-      <header class="leaf-mast"><span>05 / 文章</span><span lang="en">PUBLISHED NOTES</span></header>
-      <div class="leaf-journal-title">
-        <h2 id="leaf-writing-title">手记选读</h2>
-        <a class="archive-link" href="posts/index.html">查看所有文章</a>
+    </section>
+
+    <section id="articles" class="edition-section" aria-labelledby="reading-title">
+      <div class="edition-inner">
+        <header class="spread-heading">
+          <h2 id="reading-title">文章</h2>
+          <a class="archive-link" href="posts/index.html">查看所有文章</a>
+        </header>
+        <div class="reading-shelf">
+          <!-- posts:home:start -->
+          <article class="reading-card">
+            <h3>这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h3>
+            <p>沿着一次访问拆解本站的胡桃封面、项目展示和长文阅读页，再把一份 Markdown 交给发布脚本，看看它怎样变成正文、首页入口和归档条目。</p>
+            <a class="reading-link" href="posts/how-this-site-was-built.html" aria-label="阅读全文《这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown》">阅读全文</a>
+          </article>
+          <article class="reading-card">
+            <h3>像素化表格与响应式图片实战</h3>
+            <p>从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。</p>
+            <a class="reading-link" href="posts/20260630.html" aria-label="阅读全文《像素化表格与响应式图片实战》">阅读全文</a>
+          </article>
+          <article class="reading-card">
+            <h3>Minecraft 基岩版行为包制作全流程教程</h3>
+            <p>从 manifest.json 搭起第一个行为包。跟着示例修改牛的掉落物，添加自定义物品和合成配方，再把行为包装进游戏调试。</p>
+            <a class="reading-link" href="posts/20260629.html" aria-label="阅读全文《Minecraft 基岩版行为包制作全流程教程》">阅读全文</a>
+          </article>
+          <!-- posts:home:end -->
+        </div>
       </div>
-      <div class="reading-shelf">
-        <!-- posts:home:start -->
-        <article class="reading-card">
-          <h3>这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h3>
-          <p>沿着一次访问拆解本站的胡桃封面、项目展示和长文阅读页，再把一份 Markdown 交给发布脚本，看看它怎样变成正文、首页入口和归档条目。</p>
-          <a class="reading-link" href="posts/how-this-site-was-built.html" aria-label="阅读全文《这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown》">阅读全文</a>
-        </article>
-        <article class="reading-card">
-          <h3>像素化表格与响应式图片实战</h3>
-          <p>从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。</p>
-          <a class="reading-link" href="posts/20260630.html" aria-label="阅读全文《像素化表格与响应式图片实战》">阅读全文</a>
-        </article>
-        <article class="reading-card">
-          <h3>Minecraft 基岩版行为包制作全流程教程</h3>
-          <p>从 manifest.json 搭起第一个行为包。跟着示例修改牛的掉落物，添加自定义物品和合成配方，再把行为包装进游戏调试。</p>
-          <a class="reading-link" href="posts/20260629.html" aria-label="阅读全文《Minecraft 基岩版行为包制作全流程教程》">阅读全文</a>
-        </article>
-        <!-- posts:home:end -->
+    </section>
+
+    <section id="contact" class="edition-section dispatch" aria-labelledby="contact-title">
+      <div class="edition-inner dispatch-layout">
+        <div class="dispatch-copy">
+          <h2 id="contact-title">联系</h2>
+          <p>有想分享的唱片、海报，或是音签里遇到的小问题？欢迎写给我。</p>
+        </div>
+        <dl class="address-book">
+          <div><dt>QQ</dt><dd><a href="https://qm.qq.com/q/afZ5QW2eGc">2046962270</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:kastorice@foxmail.com">kastorice@<wbr>foxmail.com</a></dd></div>
+          <div><dt>Discord</dt><dd><a id="discord-name" href="https://discord.gg/ezY6FZWp">kastoricee</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/Kastorice/">Kastorice</a></dd></div>
+          <div><dt>bilibili</dt><dd><a href="https://space.bilibili.com/649606744">松原叶川</a></dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
-<section class="leaf leaf-contact" id="contact" data-scene="6" aria-labelledby="leaf-contact-title">
-  <div class="leaf-inner">
-    <header class="leaf-mast"><span>06 / 联系</span><span lang="en">CORRESPONDENCE</span></header>
-    <div class="leaf-postbox">
-      <div><p class="leaf-meta">收件人 / 松川 KASTORICE</p><h2 id="leaf-contact-title">来信<span>。</span></h2><p class="leaf-lede">如果一篇教程让你动手做了什么，我很想看看结果。</p></div>
-      <div class="leaf-contact-copy"><p>欢迎聊基岩版开发、个人网站、排版或交互实验。碰到文章里讲得不清楚的步骤，可以把对应的小节和你看到的现象一起发来。</p><p>关于这个站的实现，源码也在 GitHub 上。你可以一边翻文件，一边对照页面上的效果。</p>
-        <div class="leaf-contact-lines"><div><span>电子邮件</span><a href="mailto:kastorice@foxmail.com">kastorice@foxmail.com</a></div><div><span>GitHub</span><a href="https://github.com/Kastorice">@Kastorice</a></div><div><span>源文件</span><a href="https://github.com/Kastorice/kastorice.github.io">个人站仓库</a></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
   </main>
-  <footer class="end-matter"><a class="identity" href="#home"><i aria-hidden="true"></i><b>KASTORICE</b></a><span>© 2026 松川</span><a href="#home">回到封面 ↑</a></footer>
-</body></html>
+  <footer class="edition-footer"><span>© 2026 松川 <b lang="en">Kastorice</b></span><a href="#home">回到封面</a></footer>
+</body>
+</html>
