@@ -204,9 +204,6 @@
 .address-book dd { font-size: clamp(1rem, .92rem + .6vw, 1.4rem); font-weight: 650; overflow-wrap: anywhere; line-height: 1.4; }
 .address-book a { text-decoration-thickness: 1px; }
 .address-book a:hover { text-decoration-thickness: 3px; }
-.edition-footer { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.2rem; color: var(--sheet); background: var(--carbon); font-size: 1rem; }
-.edition-footer b { margin-left: .35rem; }
-.edition-footer a { color: inherit; padding-block: .5rem; }
 @media (min-width: 851px) {
   .spread-heading h2, .dispatch-copy h2 { font-size: clamp(2.6rem, 4.6vw, 4.3rem); }
   .profile-tabs a { font-size: 1rem; }

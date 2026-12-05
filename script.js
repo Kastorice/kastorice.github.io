@@ -34,7 +34,8 @@
       navLinks[current]?.removeAttribute('aria-current');
       mobileLinks[current]?.removeAttribute('aria-current');
       navLinks[active]?.setAttribute('aria-current', 'location');
-      mobileLinks[active]?.setAttribute('aria-current', 'location');
+      const mobileLink = mobileLinks[active];
+      if (mobileLink && mobileLink.hash === navLinks[active].hash) mobileLink.setAttribute('aria-current', 'location');
       current = active;
     }
   }

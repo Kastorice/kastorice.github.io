@@ -336,8 +336,8 @@
   justify-content: space-between;
   align-items: center;
   gap: .75rem;
-  min-height: 3.15rem;
-  padding: .2rem .95rem;
+  min-height: 2.65rem;
+  padding: 0 .95rem;
   border-bottom: 1px solid var(--reader-rule);
   background: var(--reader-heading);
   color: var(--muted);
@@ -375,7 +375,7 @@
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  min-height: 2.75rem;
+  min-height: 2.4rem;
   min-inline-size: 7em;
   padding: .15rem .25rem .15rem .4rem;
   border: 0;
@@ -400,6 +400,7 @@
   .copy-btn {
     position: relative;
     justify-content: center;
+    min-height: 44px;
     min-inline-size: 2.75rem;
     padding: 0;
   }
@@ -438,13 +439,11 @@
 .copy-field { position: fixed; left: -100vw; top: 0; }
 .article-divider { margin: 2rem 0; border: 0; border-top: 1px solid var(--reader-rule); }
 
-.continue, .article-footer {
+.continue {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .75rem 1.5rem;
-}
-.continue {
   min-height: 4.5rem;
   margin-top: clamp(2rem, 3.5vw, 3.5rem);
   padding: 1rem;
@@ -468,15 +467,13 @@
   gap: .55em;
   min-block-size: 44px;
   padding: .45em 1em;
-  border: 1px solid transparent;
-  background: var(--reader-red);
-  color: var(--reader-paper);
+  color: var(--reader-red);
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.35;
   text-decoration: none;
 }
-.article-end .back-top:hover { background: #842313; }
+.article-end .back-top:hover { color: #842313; }
 .back-top-arrow {
   position: relative;
   flex: none;
@@ -501,15 +498,6 @@
   border-inline-start: .12em solid;
   transform: translateX(-50%) rotate(45deg);
 }
-.article-footer {
-  padding: .25rem max(var(--gutter), calc((100% - var(--frame)) / 2));
-  color: var(--reader-paper);
-  background: var(--reader-ink);
-}
-.article-footer small { font-size: .8125rem; }
-.article-footer a { display: grid; min-width: 44px; min-height: 44px; place-items: center; }
-.article-footer a:hover { color: white; }
-
 @media (min-width: 851px) {
   .article-reader { font-size: 1.125rem; }
   .article-heading h1 { font-size: clamp(2.125rem, 2.2vw + 1.15rem, 3.85rem); }

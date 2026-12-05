@@ -16,7 +16,24 @@
 
 .archive-link:hover { background: var(--vermilion); border-color: var(--vermilion); color: #fffaf1; }
 
-.archive-page { max-width: 88rem; margin-inline: auto; }
+.article-archive { display: flex; flex-direction: column; min-height: 100dvh; }
+.archive-page { flex: 1; width: 100%; max-width: 88rem; margin-inline: auto; }
+
+.article-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding: .25rem max(clamp(1rem, 2.65vw, 3rem), calc((100% - 98rem) / 2));
+  background: #25231f;
+  color: #f6f2e8;
+  font: .8125rem/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.article-footer small { font-size: inherit; }
+.footer-links { display: flex; flex: none; align-items: center; gap: .55rem; }
+.article-footer a { display: grid; min-width: 44px; min-height: 44px; place-items: center; }
+.article-footer a:hover { color: white; }
+
 .archive-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 25rem) auto;

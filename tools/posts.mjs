@@ -104,13 +104,16 @@ function planBuild(sources) {
   const articles = [...sources.values()]
     .sort((a, b) => b.time - a.time || a.slug.localeCompare(b.slug, 'en'))
     .map(prepareArticle);
-  const template = read(join(root, 'tools/post.html'));
+  const footer = read(join(root, 'tools/footer.html')).trimEnd();
+  const homeFooter = footer.replace('{{backToCover}}', '<a href="#home">回到封面</a>');
+  const articleFooter = footer.replace('    {{backToCover}}\n', '');
+  const template = read(join(root, 'tools/post.html')).replace('{{footer}}', articleFooter);
   const home = join(root, 'index.html');
   const archive = join(postsDir, 'index.html');
   const archiveWithFilters = fillSection(read(archive), 'filters', archiveFilters(articles));
   const outputs = new Map([
-    [home, fillSection(read(home), 'home', homeCards(articles))],
-    [archive, fillSection(archiveWithFilters, 'archive', archiveRows(articles))]
+    [home, fillSection(fillSection(read(home), 'home', homeCards(articles)), 'footer', homeFooter)],
+    [archive, fillSection(fillSection(archiveWithFilters, 'archive', archiveRows(articles)), 'footer', articleFooter)]
   ]);
   const postFiles = new Map(readdirSync(postsDir, {withFileTypes: true}).map(item => [item.name.toLowerCase(), item]));
   const owned = new Set();

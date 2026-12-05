@@ -180,7 +180,7 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
 }
 
 /* Interior ink and paper are scoped away from the cover and its masthead. */
-.edition-section, .edition-footer {
+.edition-section {
   --sheet: #f4efe4;
   --carbon: #211f1d;
   --vermilion: #b93224;
@@ -196,7 +196,7 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
   position: relative;
   isolation: isolate;
 }
-.edition-inner, .edition-footer {
+.edition-inner {
   padding-block: clamp(2.25rem, 5.2vw, 5rem);
   padding-inline: var(--edge);
 }
