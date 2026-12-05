@@ -518,11 +518,19 @@
   }
   .reader-rail { display: none; }
 }
-@media (max-width: 36rem) {
+@media screen and (max-width: 850px) {
   .reading-layout {
-    --mobile-edge: clamp(1.125rem, 5vw, 1.5rem);
-    width: calc(100% - 2 * var(--mobile-edge));
+    width: calc(100% - var(--gutter) * 2);
+    max-width: none;
   }
+  .table-scroll {
+    max-inline-size: none;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .article-reader .reading-layout .table-scroll:focus-visible { outline-offset: -2px; }
+}
+@media (max-width: 36rem) {
+  .reading-layout { --gutter: clamp(1.125rem, 5vw, 1.5rem); }
   .article-heading { padding-block: .9rem 1.3rem; }
   .article-kicker { flex-direction: column; align-items: flex-start; gap: .55rem; }
   .article-tags { gap: .35rem .4rem; }

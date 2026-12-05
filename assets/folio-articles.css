@@ -180,7 +180,7 @@
 .archive-list {
   margin: 0;
   padding: 0;
-  border-block: 2px solid var(--carbon);
+  border-block-start: 2px solid var(--carbon);
   list-style: none;
 }
 .archive-list > li:not([hidden]) ~ li:not([hidden]) { border-block-start: 1px solid #c5beb1; }
