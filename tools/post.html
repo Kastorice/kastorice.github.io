@@ -1,0 +1,89 @@
+<!doctype html>
+{{generated}}
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="{{summary}}">
+  <meta name="author" content="{{authorMeta}}">
+  <title>{{title}} - Kastorice's Blog</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <script src="../assets/article-transition.js"></script>
+  <link rel="stylesheet" href="../assets/monospace.css">
+  <link rel="stylesheet" href="../assets/folio-shell.css">
+  <link rel="stylesheet" href="../assets/folio-articles.css">
+  <link rel="stylesheet" href="../posts_style.css">
+  <script src="../assets/site-nav.js" defer></script>
+  <script src="../assets/prism.js" data-manual defer></script>
+  <script src="../assets/article-code.js" defer></script>
+  <script src="../posts_script.js" defer></script>
+</head>
+<body class="folio-subpage article-reader" id="top">
+  <div class="article-transition-cover" aria-hidden="true"></div>
+  <a class="skip" href="#reading">跳到正文</a>
+  <header class="folio-mast folio-mast--pinned">
+    <div class="reader-nav-identity">
+      <a class="identity mast-identity" href="../index.html#home" aria-label="Kastorice's Blog，返回首页">
+        <img class="mast-portrait portrait-badge" src="../assets/hu-tao-avatar.jpg" width="420" height="421" alt="">
+        <span class="identity-name" lang="en">Kastorice's Blog</span>
+      </a>
+      <a class="article-return mast-archive-return" href="index.html" inert><span class="article-return-icon" aria-hidden="true"></span>返回文章归档</a>
+    </div>
+    <nav class="desktop-index" aria-label="主导航">
+        <a href="../index.html#about">关于</a>
+        <a href="../index.html#skills">技能</a>
+        <a href="../index.html#projects">项目</a>
+        <a href="../index.html#experience">经历</a>
+        <a href="../index.html#articles">文章</a>
+        <a href="../index.html#contact">联系</a>
+    </nav>
+    <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>菜单<span class="index-icon" aria-hidden="true"></span></button>
+    <progress class="reading-progress" aria-label="文章阅读进度" max="100" value="0" hidden></progress>
+  </header>
+  <nav hidden class="mobile-index" id="mobile-index" aria-label="站点菜单"><a href="../index.html#about">关于</a>
+        <a href="../index.html#skills">技能</a>
+        <a href="../index.html#projects">项目</a>
+        <a href="../index.html#experience">经历</a>
+        <a href="../index.html#articles">文章</a>
+        <a href="../index.html#contact">联系</a></nav>
+  <main class="reading-layout">
+    <header class="article-heading">
+      <div class="article-kicker">
+        <a class="article-return" href="index.html"><span class="article-return-icon" aria-hidden="true"></span>返回文章归档</a>
+        <ul class="article-tags post-tags" aria-label="文章标签" role="list">
+{{tags}}
+        </ul>
+      </div>
+      <h1>{{title}}</h1>
+      <div class="byline">{{author}}<time datetime="{{date}}">{{displayDate}}</time><span class="word-count" hidden></span></div>
+      <p class="article-summary">{{summary}}</p>
+    </header>
+    <nav class="reader-rail reader-archive" aria-label="所有文章">
+      <div class="rail-heading"><h2><a href="index.html">所有文章</a></h2><span class="archive-count" aria-hidden="true">{{archiveCount}}</span></div>
+      <div class="rail-scroll reader-archive-list">
+{{archive}}
+      </div>
+    </nav>
+    <div class="reader-main">
+      <article class="article-body" id="reading" tabindex="-1" aria-label="{{title}}">
+{{body}}
+      </article>
+      <nav class="continue" aria-label="延伸阅读">
+        {{next}}
+        <a class="back-top" href="#top">回到页首</a>
+      </nav>
+    </div>
+    <aside class="reader-rail contents" id="contents" aria-labelledby="contents-title"{{contentsHidden}}>
+      <div class="rail-heading"><h2 id="contents-title">本章目录</h2><span class="progress-label" aria-hidden="true" hidden></span></div>
+      <nav class="rail-scroll" aria-label="本章目录">
+{{contents}}
+      </nav>
+    </aside>
+  </main>
+  <footer class="article-footer">
+    <small>© 2026 松川 / Kastorice</small>
+    <a href="https://github.com/Kastorice" aria-label="Kastorice on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"></path></svg></a>
+  </footer>
+</body>
+</html>

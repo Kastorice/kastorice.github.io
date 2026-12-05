@@ -1,0 +1,23 @@
+/* The local subsets cover the published text. System fonts cover new glyphs. */
+@font-face {
+  font-family: "Noto Sans Mono";
+  src: url("noto-sans-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC Code";
+  src: url("noto-sans-sc-code.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0080-10FFFF;
+}
+
+:root {
+  --mono: "Noto Sans Mono", "Noto Sans SC Code", "Microsoft YaHei", monospace;
+}
+
+:where(code, kbd, pre, samp) { font-family: var(--mono); }

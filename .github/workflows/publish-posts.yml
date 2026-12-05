@@ -1,0 +1,96 @@
+name: Publish blog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: blog-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Render posts and commit site files
+        id: render
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          for _attempt in 1 2 3; do
+            base=$(git rev-parse HEAD)
+            npm ci --ignore-scripts
+            npm run posts -- build
+            npm run posts -- check
+            git add -A -- index.html posts/
+            changed=false
+            if ! git diff --cached --quiet; then
+              git commit -m 'Regenerate blog posts'
+              changed=true
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              echo "changed=$changed" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            git fetch --no-tags --depth=1 origin refs/heads/main
+            if [[ "$(git rev-parse FETCH_HEAD)" == "$base" ]]; then
+              exit 1
+            fi
+            git switch --detach FETCH_HEAD
+          done
+
+          echo 'main changed during each build. Run the workflow again.' >&2
+          exit 1
+
+      - name: Request and verify GitHub Pages build
+        if: steps.render.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          target=$(git rev-parse HEAD)
+          pages_api="repos/$GITHUB_REPOSITORY/pages"
+          build_query="[.[] | select(.commit == \"$target\")][0]"
+          previous_url=$(gh api "$pages_api/builds?per_page=20" --jq "$build_query | .url // empty")
+          gh api --method POST "$pages_api/builds"
+
+          for _attempt in {1..60}; do
+            build=$(gh api "$pages_api/builds?per_page=20" \
+              --jq "$build_query | [.url, .status] | @tsv")
+            IFS=$'\t' read -r build_url status <<< "$build"
+            if [[ -n "$build_url" && "$build_url" != "$previous_url" ]]; then
+              case "$status" in
+                built) exit 0 ;;
+                errored)
+                  echo "GitHub Pages build for $target failed. Check the Pages workflow logs." >&2
+                  exit 1
+                  ;;
+              esac
+            fi
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+            if [[ "$head" != "$target" ]]; then
+              echo 'main received another commit. Its workflow will check the newer version.'
+              exit 0
+            fi
+            sleep 10
+          done
+
+          echo "GitHub Pages did not confirm publication of $target within ten minutes." >&2
+          exit 1

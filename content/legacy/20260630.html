@@ -1,0 +1,127 @@
+---
+title: "像素化表格与响应式图片实战"
+tags: ["网页排版", "CSS", "响应式设计"]
+author: "松川"
+date: "2026-06-30"
+summary: "从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。"
+---
+                <p>在 Minecraft 风格的网页中，表格和图片同样需要遵循像素化、块状的设计语言。本文将展示如何使用纯 CSS 让表格和图片融入方块世界，同时保持良好的可读性与响应式表现。</p>
+
+                <h2 id="section-1" tabindex="-1"><span class="section-heading-text">像素风格表格设计</span></h2>
+                <p>表格必须保留直角、双线边框和立体阴影，与卡片风格一致。表头使用深色背景与大写字母，数据行交替时不做额外装饰，保持硬朗感。</p>
+
+                <h3 id="section-1-1" tabindex="-1"><span class="section-heading-text">基础表格结构</span></h3>
+                <p>使用 <code class="inline-code">&lt;table&gt;</code> 标签，搭配 <code class="inline-code">border-collapse: separate</code> 以保留双线边框。示例表格展示了不同方块的材料属性：</p>
+
+                <div class="table-scroll" role="region" aria-label="方块材料属性" tabindex="0">
+                    <table class="pixel-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">方块</th>
+                                <th scope="col">硬度</th>
+                                <th scope="col">爆炸抗性</th>
+                                <th scope="col">可再生</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">草方块</th>
+                                <td>0.6</td>
+                                <td>0.6</td>
+                                <td>是</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">石头</th>
+                                <td>1.5</td>
+                                <td>6.0</td>
+                                <td>否</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">黑曜石</th>
+                                <td>50.0</td>
+                                <td>1200.0</td>
+                                <td>否</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">木板</th>
+                                <td>2.0</td>
+                                <td>3.0</td>
+                                <td>是</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="section-1-2" tabindex="-1"><span class="section-heading-text">表格的 CSS 实现</span></h3>
+                <p>核心样式如下，通过 <code class="inline-code">box-shadow</code> 和 <code class="inline-code">inset</code> 模拟立体边框，无圆角，字体使用 Mojangles。</p>
+
+                <pre class="code-block" data-lang="CSS"><code>.mc-table {
+  width: 100%;
+  border: 3px solid #2d2d2d;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #1a1a1a;
+  box-shadow:
+    inset 2px 2px 0 rgba(0,0,0,0.4),
+    3px 3px 0 rgba(0,0,0,0.5);
+}
+.mc-table th {
+  background: #2A2A2A;
+  font-family: 'Mojangles', sans-serif;
+  text-transform: uppercase;
+}
+.mc-table td {
+  border: 2px solid #2d2d2d;
+  background: #1E1E1E;
+}</code></pre>
+
+                <blockquote class="mc-quote">
+                    <p>注意：表格边框使用 separate 模式是为了保留单元格之间的间隙，这样才能实现双线效果。若使用 collapse，边框会合并成一条，失去像素感。</p>
+                </blockquote>
+
+                <h2 id="section-2" tabindex="-1"><span class="section-heading-text">响应式图片适配</span></h2>
+                <p>图片在 Minecraft 风格中需要像素化边框，并且根据横竖方向自适应。横版图片占满内容宽度，竖版图片限制最大高度并居中。</p>
+
+                <h3 id="section-2-1" tabindex="-1"><span class="section-heading-text">横版图片示例</span></h3>
+                <p>下方是一张宽幅截图，自动撑满容器宽度。</p>
+                <img class="pixel-example" src="../images/demo1.png" width="1069" height="376" alt="横版示例图片" loading="lazy" decoding="async">
+
+                <h3 id="section-2-2" tabindex="-1"><span class="section-heading-text">竖版图片示例</span></h3>
+                <p>竖版图片会按比例缩小，最大高度不超过视口高度的 70%，保持居中。</p>
+                <img class="pixel-example" src="../images/demo2.png" width="843" height="1125" alt="竖版示例图片" loading="lazy" decoding="async">
+
+                <h4><span class="section-heading-text">图片 CSS 关键规则</span></h4>
+                <p>通过 <code class="inline-code">max-width: 100%</code> 和 <code class="inline-code">max-height: 70vh</code> 实现自适应，同时赋予像素化边框。</p>
+
+                <pre class="code-block" data-lang="CSS"><code>img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 1.5em auto;
+  border: 3px solid #2d2d2d;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+  image-rendering: pixelated;
+}</code></pre>
+
+                <hr class="article-divider">
+
+                <p>以上就是表格和图片在像素风博客中的实现方法。将这套样式应用到实际项目中，你的页面就能轻松融入 Minecraft 的美学体系。</p>
+<!-- post:contents -->
+                <ol class="chapter-list rail-index" role="list">
+                    <li>
+                        <a href="#section-1"><span class="rail-number" aria-hidden="true">01</span><span>像素风格表格设计</span></a>
+                        <ul role="list">
+                            <li><a href="#section-1-1">基础表格结构</a></li>
+                            <li><a href="#section-1-2">表格的 CSS 实现</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#section-2"><span class="rail-number" aria-hidden="true">02</span><span>响应式图片适配</span></a>
+                        <ul role="list">
+                            <li><a href="#section-2-1">横版图片示例</a></li>
+                            <li><a href="#section-2-2">竖版图片示例</a></li>
+                        </ul>
+                    </li>
+                </ol>

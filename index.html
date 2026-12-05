@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="chapters.css">
   <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="assets/folio-articles.css">
+  <link rel="stylesheet" href="assets/home-article-list.css">
   <script src="script.js" defer></script>
   <script src="hero.js" defer></script>
 </head>
@@ -124,7 +126,7 @@
     <dl class="leaf-bio-index">
       <div><dt>我写什么</dt><dd>基岩版行为包、网页里的表格与图像</dd></div>
       <div><dt>我做什么</dt><dd>可操作的网页装置、随画幅改变的交互海报</dd></div>
-      <div><dt>从哪读起</dt><dd><a href="#articles">翻阅已发表的两篇文章</a></dd></div>
+      <div><dt>从哪读起</dt><dd><a href="posts/index.html">翻阅文章归档</a></dd></div>
     </dl>
   </div>
 </section>
@@ -202,7 +204,7 @@
         <div class="works-plate plate-notebook" aria-hidden="true"><span class="plate-mast">KASTORICE / NOTES</span><b class="plate-word">编<br>录</b><span class="plate-strip">FIELD NOTES</span></div>
         <div class="works-text">
           <p class="works-eyebrow">TECHNICAL WRITING / 技术写作</p><h3 id="case-notebook-title">从实验到开发手记</h3>
-          <p>我把一次实验整理成文章时，会多问一句：第一次打开这个工程的人，能不能只靠这篇记录走完一遍？目前的两篇手记分别从行为包和网页排版回答这个问题。</p>
+          <p>我把一次实验整理成文章时，会多问一句：第一次打开这个工程的人，能不能只靠这篇记录走完一遍？我在行为包和网页排版的手记里分别回答了这个问题。</p>
           <dl><div><dt>结构</dt><dd>行为包教程沿着环境、文件、配置、测试逐步展开；网页手记选择表格和图片两个对象，逐项解释尺寸与布局。</dd></div><div><dt>阅读</dt><dd>保留可复制的代码、示例图和分章目录。读者可以边读边操作，也可以直接回到遇到问题的那一节。</dd></div></dl>
           <div class="works-links"><a class="works-open" href="posts/20260629.html"><span>行为包教程</span></a><a class="works-open" href="posts/20260630.html"><span>网页布局手记</span></a></div>
         </div>
@@ -225,15 +227,33 @@
   </div>
 </section>
 <section class="leaf leaf-writing" id="articles" data-scene="5" aria-labelledby="leaf-writing-title">
-  <div class="leaf-inner">
-    <header class="leaf-mast"><span>05 / 文章</span><span lang="en">PUBLISHED NOTES</span></header>
-    <div class="leaf-journal-title"><h2 id="leaf-writing-title">手记选读</h2><p>这里是我已经写完的两篇。<br>可以从头读，也可以直接跳到例子。</p></div>
-    <div class="leaf-stories">
-      <article class="leaf-story"><div class="leaf-story-art art-table" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="leaf-story-body"><p class="leaf-meta"><time datetime="2026-06-30">2026.06.30</time> / 设计手记</p><h3><a href="posts/20260630.html">像素化表格与响应式图片实战</a></h3><p>我从一张方块属性表入手，把像素感落在边框、间距和表头上。后半篇换成两张比例相反的图片，看它们在手机里面怎样缩放。</p><div class="leaf-story-contents"><span>从例子开始</span><a href="posts/20260630.html#section-1">表格的 CSS</a><a href="posts/20260630.html#section-2">横图与竖图</a></div></div></article>
-      <article class="leaf-story"><div class="leaf-story-art art-code" aria-hidden="true"><b>{ }</b><i></i></div><div class="leaf-story-body"><p class="leaf-meta"><time datetime="2026-06-29">2026.06.29</time> / 开发手册</p><h3><a href="posts/20260629.html">Minecraft 基岩版行为包制作全流程教程</a></h3><p>从一个空的行为包目录走到可以测试的游戏改动。八节内容串起清单配置、掉落物、合成表、脚本入口，以及导入后最容易漏掉的几项检查。</p><div class="leaf-story-contents"><span>从例子开始</span><a href="posts/20260629.html#section-3">清单文件</a><a href="posts/20260629.html#section-5">自定义物品</a><a href="posts/20260629.html#section-7">调试记录</a></div></div></article>
+    <div class="leaf-inner">
+      <header class="leaf-mast"><span>05 / 文章</span><span lang="en">PUBLISHED NOTES</span></header>
+      <div class="leaf-journal-title">
+        <h2 id="leaf-writing-title">手记选读</h2>
+        <a class="archive-link" href="posts/index.html">查看所有文章</a>
+      </div>
+      <div class="reading-shelf">
+        <!-- posts:home:start -->
+        <article class="reading-card">
+          <h3>这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h3>
+          <p>沿着一次访问拆解本站的胡桃封面、项目展示和长文阅读页，再把一份 Markdown 交给发布脚本，看看它怎样变成正文、首页入口和归档条目。</p>
+          <a class="reading-link" href="posts/how-this-site-was-built.html" aria-label="阅读全文《这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown》">阅读全文</a>
+        </article>
+        <article class="reading-card">
+          <h3>像素化表格与响应式图片实战</h3>
+          <p>从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。</p>
+          <a class="reading-link" href="posts/20260630.html" aria-label="阅读全文《像素化表格与响应式图片实战》">阅读全文</a>
+        </article>
+        <article class="reading-card">
+          <h3>Minecraft 基岩版行为包制作全流程教程</h3>
+          <p>从 manifest.json 搭起第一个行为包。跟着示例修改牛的掉落物，添加自定义物品和合成配方，再把行为包装进游戏调试。</p>
+          <a class="reading-link" href="posts/20260629.html" aria-label="阅读全文《Minecraft 基岩版行为包制作全流程教程》">阅读全文</a>
+        </article>
+        <!-- posts:home:end -->
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 <section class="leaf leaf-contact" id="contact" data-scene="6" aria-labelledby="leaf-contact-title">
   <div class="leaf-inner">
     <header class="leaf-mast"><span>06 / 联系</span><span lang="en">CORRESPONDENCE</span></header>

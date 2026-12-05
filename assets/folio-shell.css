@@ -1,0 +1,216 @@
+:root{--paper:#f2e8d5;--ink:#1a1919;--red:#bf2525;--edge:clamp(1.375rem,4.5vw,5.5rem);--bar:66px;--portrait-size:36px;color-scheme:light;scroll-padding-top:var(--bar)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px dashed currentColor;outline-offset:4px}::selection{background:var(--red);color:var(--paper)}[hidden]{display:none!important}
+.skip{position:fixed;top:-100px;left:12px;background:var(--ink);color:var(--paper);padding:12px;z-index:100}.skip:focus{top:12px}
+.folio-mast {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: var(--bar);
+  padding: 0 var(--mast-edge, var(--edge));
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  opacity: var(--mast-opacity, 0);
+  clip-path: inset(0 0 var(--mast-inset, 100%) 0);
+  visibility: hidden;
+}
+.folio-mast[data-visible] { visibility: visible; }
+.folio-subpage { padding-top: var(--bar); }
+.folio-mast--pinned { visibility: visible; opacity: 1; clip-path: none; }
+.identity{display:inline-flex;gap:10px;align-items:center;text-decoration:none;white-space:nowrap}
+.mast-identity { flex-shrink: 0; gap: 8px; }
+.mast-identity .identity-name { font: 750 1rem/1.2 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.portrait-badge {
+  display: block;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  flex: 0 0 var(--portrait-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #991d20;
+}
+.mast-portrait { object-fit: cover; }
+.poster-motion .folio-mast:not([data-docked]) .mast-portrait { visibility: hidden; }
+.flying-portrait {
+  position: fixed;
+  z-index: 22;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.desktop-index{display:flex;gap:clamp(14px,1.8vw,30px);margin-left:auto}
+.desktop-index a,.mast-articles,.index-toggle{font-size:.875rem;font-weight:700;text-decoration:none}
+.desktop-index a{padding:8px 0;border-bottom:2px solid transparent}
+.desktop-index a:hover,.desktop-index a[aria-current]{color:var(--red);border-color:var(--red)}
+.mast-articles{display:inline-flex;align-items:center;border:2px solid var(--ink);padding:.4em .7em;background:var(--ink);color:var(--paper);white-space:nowrap}
+.mast-articles-short{display:none}
+.mast-articles,.index-toggle{min-height:44px}
+.mast-articles:hover{background:var(--red)}
+.mobile-index{
+  position:fixed;
+  inset:var(--bar) 0 auto;
+  z-index:19;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  max-block-size:calc(100dvh - var(--bar));
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  padding:.6rem var(--mast-edge,var(--edge)) .9rem;
+  border-block-end:1px solid #b6a996;
+  background:var(--paper);
+  clip-path:inset(0);
+}
+.mobile-index a{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  min-block-size:3rem;
+  padding:.65rem .8rem;
+  font:650 1rem/1.35 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  text-decoration:none;
+}
+.mobile-index a:nth-child(even){border-inline-start:1px solid #cec1ac}
+.mobile-index a:nth-child(n+3){border-block-start:1px solid #cec1ac}
+.mobile-index a::after{
+  inline-size:.42rem;
+  block-size:.42rem;
+  flex:none;
+  margin-inline-end:.15rem;
+  border-block-start:1.5px solid;
+  border-inline-end:1.5px solid;
+  color:#766b5a;
+  transform:rotate(45deg);
+  content:"";
+}
+.mobile-index a:is([aria-current],:active){color:#a82c21;background:#e8dbc4}
+.mobile-index a[aria-current]::before{
+  position:absolute;
+  inset:.6rem auto .6rem 0;
+  inline-size:2px;
+  background:currentColor;
+  content:"";
+}
+.mobile-index a:is([aria-current],:active)::after{color:currentColor}
+.mobile-index a:focus-visible{outline:2px solid #a82c21;outline-offset:-4px}
+@media(hover:hover){
+  .mobile-index a:hover{color:#a82c21;background:#e8dbc4}
+  .mobile-index a:hover::after{color:currentColor}
+}
+@media(max-width:850px){
+ :root{--bar:55px}
+ .desktop-index,.mast-articles-full,.mast-portrait{display:none}
+ .folio-mast{gap:.35rem}
+ .mast-articles,.index-toggle{
+   min-width:44px;
+   padding:0 .4rem;
+   border:0;
+   background:transparent;
+   color:var(--ink);
+   white-space:nowrap;
+ }
+ .mast-articles{margin-inline-start:auto;justify-content:center;color:#a82c21}
+ .mast-articles-short{display:inline}
+ .mast-articles:hover{background:transparent;text-decoration:underline;text-underline-offset:.23em}
+ .folio-mast--pinned .index-toggle{margin-inline-start:auto}
+ .index-toggle:not([hidden]){position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+ .index-toggle[aria-expanded=true],.index-toggle:hover{color:#a82c21}
+ .folio-mast:has(.index-toggle[aria-expanded=true]){border-block-end-color:#cec1ac}
+ .mast-articles + .index-toggle::before{
+   position:absolute;
+   inset-block:calc(50% - .5rem);
+   inset-inline-start:-.2rem;
+   border-inline-start:1px solid #b6a996;
+   content:"";
+ }
+ .index-icon{
+   position:relative;
+   width:.9rem;
+   height:.625rem;
+   flex:none;
+   background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat;
+ }
+ .index-icon::before,.index-icon::after{
+   position:absolute;
+   inset-inline:0;
+   top:calc(50% - .75px);
+   height:1.5px;
+   background:currentColor;
+   content:"";
+ }
+ .index-icon::before{transform:translateY(-.26rem)}
+ .index-icon::after{transform:translateY(.26rem)}
+ .index-toggle[aria-expanded=true] .index-icon::before{transform:rotate(45deg)}
+ .index-toggle[aria-expanded=true] .index-icon::after{transform:rotate(-45deg)}
+ .index-toggle[aria-expanded=true] .index-icon{background-size:0 1.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .desktop-index a,.mast-articles,.index-toggle{transition:color .18s ease,border-color .18s ease,background-color .18s ease}
+ .folio-mast{transition:border-block-end-color .18s ease}
+ .mobile-index a{transition:color .18s ease,background-color .18s ease}
+ .mobile-index a::after{transition:color .18s ease}
+ .index-icon::before,.index-icon::after{transition:transform .24s cubic-bezier(.22,.75,.25,1)}
+ .index-icon{transition:background-size .18s ease}
+}
+@media(min-width:851px){
+ .index-toggle,.mobile-index{display:none!important}
+ .desktop-index a,.mast-articles{font-size:1rem}
+ .mast-identity{gap:clamp(.8125rem,1.35vw,1.125rem)}
+ .mast-identity .identity-name{font-size:clamp(1.1875rem,1rem + .32vw,1.375rem)}
+}
+@media(max-width:640px){
+ .identity{gap:6px}
+}
+@media(max-width:420px){
+ :root{--mast-edge:1rem}
+}
+@media(scripting:none){
+ .folio-mast:not(.folio-mast--pinned){position:sticky;visibility:visible;opacity:1;clip-path:none}
+}
+
+/* Interior ink and paper are scoped away from the cover and its masthead. */
+.edition-section, .edition-footer {
+  --sheet: #f4efe4;
+  --carbon: #211f1d;
+  --vermilion: #b93224;
+  --soft-ink: #514c46;
+  --rule: #a69d8f;
+  --press-display: "Barlow Condensed Upright", Impact, sans-serif;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(1rem, .96rem + .18vw, 1.0625rem);
+  color: var(--carbon);
+  background: var(--sheet);
+}
+.edition-section {
+  position: relative;
+  isolation: isolate;
+}
+.edition-inner, .edition-footer {
+  padding-block: clamp(2.25rem, 5.2vw, 5rem);
+  padding-inline: var(--edge);
+}
+.edition-section :where(h2, h3, p, figure, ol, dl, dd) { margin: 0; }
+.edition-section :where(p, li) { line-height: 1.7; }
+.edition-section a { text-underline-offset: .22em; }
+.edition-section :is(button, summary, a):focus-visible, .experience-track:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 4px;
+}
+.edition-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 851px) {
+  .edition-section { font-size: clamp(1.125rem, 1.06rem + .34vw, 1.25rem); }
+}
