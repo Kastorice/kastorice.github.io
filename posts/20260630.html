@@ -12,12 +12,12 @@
   <script src="../assets/article-transition.js"></script>
   <link rel="stylesheet" href="../assets/monospace.css">
   <link rel="stylesheet" href="../style.css?v=c5a05aef18cd">
-  <link rel="stylesheet" href="../assets/folio-articles.css">
-  <link rel="stylesheet" href="../posts_style.css">
+  <link rel="stylesheet" href="../assets/folio-articles.css?v=ae5dc9df0c36">
+  <link rel="stylesheet" href="../posts_style.css?v=bee05f439e2d">
   <script src="../assets/site-nav.js" defer></script>
   <script src="../assets/prism.js" data-manual defer></script>
   <script src="../assets/article-code.js" defer></script>
-  <script src="../posts_script.js" defer></script>
+  <script src="../posts_script.js?v=22e60b460fea" defer></script>
 </head>
 <body class="folio-subpage article-reader" id="top">
   <div class="article-transition-cover" aria-hidden="true"></div>
@@ -52,13 +52,13 @@
       <div class="article-kicker">
         <a class="article-return" href="index.html"><span class="article-return-icon" aria-hidden="true"></span>返回文章归档</a>
         <ul class="article-tags post-tags" aria-label="文章标签" role="list">
-<li><span aria-hidden="true">#</span> 网页排版</li>
-<li><span aria-hidden="true">#</span> CSS</li>
-<li><span aria-hidden="true">#</span> 响应式设计</li>
+<li data-tag="网页排版"><span aria-hidden="true">#</span> 网页排版</li>
+<li data-tag="CSS"><span aria-hidden="true">#</span> CSS</li>
+<li data-tag="响应式设计"><span aria-hidden="true">#</span> 响应式设计</li>
         </ul>
       </div>
       <h1>像素化表格与响应式图片实战</h1>
-      <div class="byline"><a href="../index.html#about">松川</a><time datetime="2026-06-30">2026-06-30</time><span class="word-count" hidden></span></div>
+      <div class="byline"><a href="../index.html#about">松川</a><time datetime="2026-06-30">2026-06-30</time><span class="word-count" title="正文按汉字、英文单词和数字串计数，略去代码块、空白和标点。">484 字</span></div>
       <p class="article-summary">从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。</p>
     </header>
     <nav class="reader-rail reader-archive" aria-label="所有文章">
@@ -178,10 +178,9 @@
 
                 <p>以上就是表格和图片在像素风博客中的实现方法。将这套样式应用到实际项目中，你的页面就能轻松融入 Minecraft 的美学体系。</p>
       </article>
-      <nav class="continue" aria-label="延伸阅读">
-        <a class="next-article" href="20260629.html"><span>继续阅读</span><strong>Minecraft 基岩版行为包制作全流程教程</strong></a>
-        <a class="back-top" href="#top">回到页首</a>
-      </nav>
+      <div class="article-end">
+        <a class="back-top" href="#top"><span class="back-top-arrow" aria-hidden="true"></span>回到页首</a>
+      </div>
     </div>
     <aside class="reader-rail contents" id="contents" aria-labelledby="contents-title">
       <div class="rail-heading"><h2 id="contents-title">本章目录</h2><span class="progress-label" aria-hidden="true" hidden></span></div>

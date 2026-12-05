@@ -12,12 +12,12 @@
   <script src="../assets/article-transition.js"></script>
   <link rel="stylesheet" href="../assets/monospace.css">
   <link rel="stylesheet" href="../style.css?v=c5a05aef18cd">
-  <link rel="stylesheet" href="../assets/folio-articles.css">
-  <link rel="stylesheet" href="../posts_style.css">
+  <link rel="stylesheet" href="../assets/folio-articles.css?v=ae5dc9df0c36">
+  <link rel="stylesheet" href="../posts_style.css?v=bee05f439e2d">
   <script src="../assets/site-nav.js" defer></script>
   <script src="../assets/prism.js" data-manual defer></script>
   <script src="../assets/article-code.js" defer></script>
-  <script src="../posts_script.js" defer></script>
+  <script src="../posts_script.js?v=22e60b460fea" defer></script>
 </head>
 <body class="folio-subpage article-reader" id="top">
   <div class="article-transition-cover" aria-hidden="true"></div>
@@ -56,7 +56,7 @@
         </ul>
       </div>
       <h1>{{title}}</h1>
-      <div class="byline">{{author}}<time datetime="{{date}}">{{displayDate}}</time><span class="word-count" hidden></span></div>
+      <div class="byline">{{author}}<time datetime="{{date}}">{{displayDate}}</time><span class="word-count" title="正文按汉字、英文单词和数字串计数，略去代码块、空白和标点。">{{wordCount}}</span></div>
       <p class="article-summary">{{summary}}</p>
     </header>
     <nav class="reader-rail reader-archive" aria-label="所有文章">
@@ -69,10 +69,9 @@
       <article class="article-body" id="reading" tabindex="-1" aria-label="{{title}}">
 {{body}}
       </article>
-      <nav class="continue" aria-label="延伸阅读">
-        {{next}}
-        <a class="back-top" href="#top">回到页首</a>
-      </nav>
+      <div class="article-end">
+        <a class="back-top" href="#top"><span class="back-top-arrow" aria-hidden="true"></span>回到页首</a>
+      </div>
     </div>
     <aside class="reader-rail contents" id="contents" aria-labelledby="contents-title"{{contentsHidden}}>
       <div class="rail-heading"><h2 id="contents-title">本章目录</h2><span class="progress-label" aria-hidden="true" hidden></span></div>

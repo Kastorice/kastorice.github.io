@@ -31,7 +31,7 @@
         touchedHeading?.setAttribute('data-touched', '');
     });
 
-    const counter = document.querySelector('.word-count');
+    const counter = document.querySelector('.word-count[hidden]');
     if (counter) {
         const text = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, node =>
             node.parentElement.closest('pre') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
@@ -75,7 +75,8 @@
                 }
                 const row = document.createElement('li');
                 const link = document.createElement('a');
-                link.href = new URL(entry.querySelector('.reading-link').getAttribute('href'), response.url).href;
+                const entryLink = entry.querySelector('.archive-entry-link, .reading-link');
+                link.href = new URL(entryLink.getAttribute('href'), response.url).href;
                 const date = document.createElement('time');
                 date.className = 'rail-date';
                 const monthLabel = archiveMonths[Number(month) - 1];

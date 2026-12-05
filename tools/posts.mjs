@@ -3,7 +3,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync
 import {basename, dirname, extname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseDocument} from 'yaml';
-import {archiveRows, generated, homeCards, renderPost} from './post-render.mjs';
+import {archiveFilters, archiveRows, generated, homeCards, prepareArticle, renderPost} from './post-render.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const markdownDir = join(root, 'content/posts');
@@ -101,13 +101,16 @@ function fillSection(page, section, content) {
 }
 
 function planBuild(sources) {
-  const articles = [...sources.values()].sort((a, b) => b.time - a.time || a.slug.localeCompare(b.slug, 'en'));
+  const articles = [...sources.values()]
+    .sort((a, b) => b.time - a.time || a.slug.localeCompare(b.slug, 'en'))
+    .map(prepareArticle);
   const template = read(join(root, 'tools/post.html'));
   const home = join(root, 'index.html');
   const archive = join(postsDir, 'index.html');
+  const archiveWithFilters = fillSection(read(archive), 'filters', archiveFilters(articles));
   const outputs = new Map([
     [home, fillSection(read(home), 'home', homeCards(articles))],
-    [archive, fillSection(read(archive), 'archive', archiveRows(articles))]
+    [archive, fillSection(archiveWithFilters, 'archive', archiveRows(articles))]
   ]);
   const postFiles = new Map(readdirSync(postsDir, {withFileTypes: true}).map(item => [item.name.toLowerCase(), item]));
   const owned = new Set();
@@ -117,7 +120,7 @@ function planBuild(sources) {
     if (read(path).startsWith(`<!doctype html>\n${generated}\n`)) owned.add(path);
   }
 
-  for (const [index, post] of articles.entries()) {
+  for (const post of articles) {
     const filename = `${post.slug}.html`;
     const path = join(postsDir, filename);
     if (postFiles.has(filename) && !owned.has(path) && !post.legacy) {
@@ -126,7 +129,7 @@ function planBuild(sources) {
     if (postFiles.has(filename) && (!postFiles.get(filename).isFile() || postFiles.get(filename).name !== filename)) {
       throw new Error(`${label(path)} 与现有文件路径冲突。`);
     }
-    outputs.set(path, renderPost(template, post, articles, articles[index + 1] ?? articles[index - 1]));
+    outputs.set(path, renderPost(template, post, articles));
   }
 
   const changes = [...outputs].filter(([path, contents]) => {

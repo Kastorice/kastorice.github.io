@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="hero.css?v=55deb49da28f">
   <link rel="stylesheet" href="chapters.css?v=f8d323fa9257">
   <link rel="stylesheet" href="projects.css?v=d6aed7ba2cdb">
-  <link rel="stylesheet" href="assets/folio-articles.css">
+  <link rel="stylesheet" href="assets/folio-articles.css?v=ae5dc9df0c36">
   <script src="assets/site-nav.js" defer></script>
   <script src="script.js?v=7da3a322332e" defer></script>
   <script src="hero.js?v=e57715a5dce1" defer></script>
@@ -243,25 +243,65 @@
           <h2 id="reading-title">文章</h2>
           <a class="archive-link" href="posts/index.html">查看所有文章</a>
         </header>
-        <div class="reading-shelf">
+        <ol class="archive-list" role="list">
           <!-- posts:home:start -->
-          <article class="reading-card">
-            <h3>这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h3>
-            <p>沿着一次访问拆解本站的胡桃封面、项目展示和长文阅读页，再把一份 Markdown 交给发布脚本，看看它怎样变成正文、首页入口和归档条目。</p>
-            <a class="reading-link" href="posts/how-this-site-was-built.html" aria-label="阅读全文《这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown》">阅读全文</a>
-          </article>
-          <article class="reading-card">
-            <h3>像素化表格与响应式图片实战</h3>
-            <p>从一张方块属性表和两幅横竖配图入手，用 CSS 画出像素边框，让图片在手机上也能保留原本的比例。</p>
-            <a class="reading-link" href="posts/20260630.html" aria-label="阅读全文《像素化表格与响应式图片实战》">阅读全文</a>
-          </article>
-          <article class="reading-card">
-            <h3>Minecraft 基岩版行为包制作全流程教程</h3>
-            <p>从 manifest.json 搭起第一个行为包。跟着示例修改牛的掉落物，添加自定义物品和合成配方，再把行为包装进游戏调试。</p>
-            <a class="reading-link" href="posts/20260629.html" aria-label="阅读全文《Minecraft 基岩版行为包制作全流程教程》">阅读全文</a>
-          </article>
+          <li>
+            <article class="archive-entry">
+              <a class="archive-entry-link" href="posts/how-this-site-was-built.html" aria-labelledby="archive-title-how-this-site-was-built">
+                <div class="archive-entry-body">
+                  <h3 id="archive-title-how-this-site-was-built">这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h3>
+                  <div class="archive-entry-meta">
+                    <time datetime="2026-12-05">2026-12-05</time>
+                    <span class="archive-word-count">3,179 字</span>
+                  </div>
+                  <ul class="post-tags" aria-label="文章标签" role="list">
+                    <li data-tag="建站手记"><span aria-hidden="true">#</span> 建站手记</li>
+          <li data-tag="Markdown"><span aria-hidden="true">#</span> Markdown</li>
+          <li data-tag="SVG"><span aria-hidden="true">#</span> SVG</li>
+          <li data-tag="GitHub Pages"><span aria-hidden="true">#</span> GitHub Pages</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article class="archive-entry">
+              <a class="archive-entry-link" href="posts/20260630.html" aria-labelledby="archive-title-20260630">
+                <div class="archive-entry-body">
+                  <h3 id="archive-title-20260630">像素化表格与响应式图片实战</h3>
+                  <div class="archive-entry-meta">
+                    <time datetime="2026-06-30">2026-06-30</time>
+                    <span class="archive-word-count">484 字</span>
+                  </div>
+                  <ul class="post-tags" aria-label="文章标签" role="list">
+                    <li data-tag="网页排版"><span aria-hidden="true">#</span> 网页排版</li>
+          <li data-tag="CSS"><span aria-hidden="true">#</span> CSS</li>
+          <li data-tag="响应式设计"><span aria-hidden="true">#</span> 响应式设计</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article class="archive-entry">
+              <a class="archive-entry-link" href="posts/20260629.html" aria-labelledby="archive-title-20260629">
+                <div class="archive-entry-body">
+                  <h3 id="archive-title-20260629">Minecraft 基岩版行为包制作全流程教程</h3>
+                  <div class="archive-entry-meta">
+                    <time datetime="2026-06-29">2026-06-29</time>
+                    <span class="archive-word-count">2,520 字</span>
+                  </div>
+                  <ul class="post-tags" aria-label="文章标签" role="list">
+                    <li data-tag="Minecraft"><span aria-hidden="true">#</span> Minecraft</li>
+          <li data-tag="行为包"><span aria-hidden="true">#</span> 行为包</li>
+          <li data-tag="开发教程"><span aria-hidden="true">#</span> 开发教程</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
+          </li>
           <!-- posts:home:end -->
-        </div>
+        </ol>
       </div>
     </section>
 

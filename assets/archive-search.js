@@ -4,17 +4,26 @@
   const clear = form.querySelector('.archive-search-clear');
   const status = document.querySelector('.archive-search-status');
   const list = document.getElementById('archive-results');
-  if (!list.querySelector('.archive-entry')) return;
+  const filters = document.getElementById('archive-tags');
+  if (!filters) return;
+  const filterButtons = [...filters.querySelectorAll('button[data-tag]')];
+  const availableTags = new Set(filterButtons.map(button => button.dataset.tag));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-  const entries = [...list.children].map(row => ({
-    row,
-    visible: !row.hidden,
-    url: row.querySelector('.reading-link').href,
-    metadata: normalize([...row.querySelectorAll('h2, .archive-entry-body > p, .post-tags li, time')]
-      .map(field => field.textContent).join(' '))
-  }));
+  const entries = [...list.children].flatMap(row => {
+    const link = row.querySelector('.archive-entry-link');
+    if (!link) return [];
+    return [{
+      row,
+      visible: !row.hidden,
+      url: link.href,
+      title: normalize(link.querySelector('h2').textContent),
+      tags: new Set([...link.querySelectorAll('.post-tags li[data-tag]')].map(tag => tag.dataset.tag))
+    }];
+  });
+  if (!entries.length) return;
   const bodies = new Map();
+  let selectedTag = '';
   let timer;
   let revision = 0;
   let renderedResults = false;
@@ -84,38 +93,53 @@
     status.textContent = message;
   }
 
-  async function search() {
+  function selectTag(tag) {
+    selectedTag = availableTags.has(tag) ? tag : '';
+    for (const button of filterButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.tag === selectedTag));
+    }
+  }
+
+  async function search(pushHistory = false) {
     clearTimeout(timer);
     const request = ++revision;
     const query = input.value.trim();
     const url = new URL(location.href);
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    if (selectedTag) url.searchParams.set('tag', selectedTag);
+    else url.searchParams.delete('tag');
+    if (url.href !== location.href) {
+      history[pushHistory ? 'pushState' : 'replaceState'](history.state, '', url);
+    }
     clear.hidden = !input.value;
 
     const terms = normalize(query).split(' ').filter(Boolean);
-    const missing = entries.map(({metadata}) => terms.filter(term => !metadata.includes(term)));
-    const matches = missing.map(needed => !needed.length);
-    if (!terms.length) {
-      showResults(matches, '');
-      return;
-    }
+    const pending = [];
+    const matches = entries.map(({url, title, tags}, index) => {
+      if (selectedTag && !tags.has(selectedTag)) return false;
+      const missing = terms.filter(term => !title.includes(term));
+      if (missing.length) pending.push({index, url, missing});
+      return !missing.length;
+    });
 
     let incomplete = false;
-    if (!matches.every(Boolean)) {
+    if (pending.length) {
       list.setAttribute('aria-busy', 'true');
       status.textContent = '正在搜索正文…';
-      const results = await Promise.allSettled(entries.map(({url}, index) => matches[index] ? '' : articleText(url)));
+      const results = await Promise.allSettled(pending.map(({url}) => articleText(url)));
       if (request !== revision) return;
-      results.forEach((result, index) => {
+      results.forEach((result, offset) => {
+        const {index, missing} = pending[offset];
         if (result.status === 'rejected') incomplete = true;
-        else matches[index] = missing[index].every(term => result.value.includes(term));
+        else matches[index] = missing.every(term => result.value.includes(term));
       });
     }
 
     const count = matches.filter(Boolean).length;
-    const message = count ? `找到 ${count} 篇文章` : '没有找到匹配的文章。试试更短的关键词。';
+    const message = query || selectedTag
+      ? (count ? `找到 ${count} 篇文章` : '没有找到匹配的文章。试试更短的关键词。')
+      : '';
     showResults(matches, incomplete ? message + ' 部分正文暂时无法搜索。' : message);
   }
 
@@ -127,7 +151,9 @@
   }
 
   function readQuery() {
-    input.value = new URL(location.href).searchParams.get('q') || '';
+    const {searchParams} = new URL(location.href);
+    input.value = searchParams.get('q') || '';
+    selectTag(searchParams.get('tag'));
     search();
   }
 
@@ -142,10 +168,18 @@
     input.focus();
     search();
   });
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.tag === selectedTag) return;
+      selectTag(button.dataset.tag);
+      search(true);
+    });
+  }
   window.addEventListener('popstate', readQuery);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) entries.forEach(entry => entry.animation?.finish());
   });
   form.hidden = false;
+  filters.hidden = false;
   readQuery();
 })();

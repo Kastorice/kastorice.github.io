@@ -293,7 +293,7 @@
 .article-body blockquote { padding: .85em 1.12em; border-left: .22rem solid var(--reader-red); background: var(--tint); }
 .article-body blockquote > :last-child { margin-bottom: 0; }
 .article-body blockquote cite { font-size: .94em; font-style: normal; color: var(--muted); }
-.table-scroll { overflow-x: auto; }
+.table-scroll { max-inline-size: 100%; overflow-x: auto; }
 .article-body table {
   width: 100%;
   border-block-end: 1px solid var(--reader-rule);
@@ -313,12 +313,14 @@
 .pixel-table td:is(:nth-child(2), :nth-child(3)) {
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 30rem) {
-  .file-reference-table { table-layout: fixed; }
-  .file-reference-table thead th:first-child { width: 19%; }
-  .file-reference-table thead th:nth-child(2) { width: 48%; }
-  .file-reference-table td code { font-size: .84em; }
-  .file-reference-table .file-separator { display: none; }
+@media (max-width: 850px) {
+  .table-scroll { overscroll-behavior-inline: contain; }
+  .article-body .table-scroll table { inline-size: max-content; min-inline-size: 100%; }
+  .article-body .table-scroll :is(th, td) {
+    max-inline-size: min(21em, 64vw);
+    overflow-wrap: anywhere;
+  }
+  .article-body .table-scroll :is(th, td) code { white-space: normal; }
 }
 .article-body .pixel-example { border: 3px solid #302d29; box-shadow: 3px 3px 0 #302d29; }
 
@@ -328,7 +330,6 @@
   border: 1px solid var(--reader-rule);
   background: var(--code-surface);
   color: var(--reader-ink);
-  box-shadow: .38rem .38rem 0 #d8aa9c;
 }
 .code-toolbar {
   display: flex;
@@ -357,7 +358,6 @@
   margin: 0;
   padding-inline-start: 0;
   border: 0;
-  box-shadow: none;
 }
 .code-line-numbers {
   position: sticky;
@@ -455,7 +455,52 @@
 .next-article span { display: block; color: var(--muted); font-size: 1rem; }
 .next-article strong { font-size: 1.15rem; }
 .next-article:hover strong { text-decoration: underline; }
-.back-top { flex-shrink: 0; }
+.continue .back-top { flex-shrink: 0; }
+.article-end {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(2rem, 3.5vw, 3.5rem);
+}
+.article-end .back-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-block-size: 44px;
+  padding: .45em 1em;
+  border: 1px solid transparent;
+  background: var(--reader-red);
+  color: var(--reader-paper);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.article-end .back-top:hover { background: #842313; }
+.back-top-arrow {
+  position: relative;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+}
+.back-top-arrow::before, .back-top-arrow::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  content: "";
+}
+.back-top-arrow::before {
+  inset-block: .16em .11em;
+  border-inline-start: .12em solid;
+  transform: translateX(-50%);
+}
+.back-top-arrow::after {
+  inset-block-start: .18em;
+  inline-size: .52em;
+  block-size: .52em;
+  border-block-start: .12em solid;
+  border-inline-start: .12em solid;
+  transform: translateX(-50%) rotate(45deg);
+}
 .article-footer {
   padding: .25rem max(var(--gutter), calc((100% - var(--frame)) / 2));
   color: var(--reader-paper);
@@ -518,13 +563,13 @@
 @media print {
   :root { --reader-paper: white; --reader-ink: black; }
   .article-reader { padding-top: 0; }
-  .folio-mast, .mobile-index, .reader-rail, .continue, .article-reader footer, .copy-btn, .article-return, .skip, .code-line-numbers, .article-transition-cover { display: none; }
+  .folio-mast, .mobile-index, .reader-rail, .continue, .article-end, .article-reader footer, .copy-btn, .article-return, .skip, .code-line-numbers, .article-transition-cover { display: none; }
   .article-heading, .reading-layout { width: 100%; padding: 1em 0; }
   .article-heading::before { display: none; }
   .reading-layout { display: block; }
   .article-body { font: 11pt/1.65 var(--sans); }
   .article-body :is(h2,h3,h4) { break-after: avoid; }
-  .code-panel, .code-block { border: 1px solid; box-shadow: none; background: transparent; color: var(--reader-ink); }
+  .code-panel, .code-block { border: 1px solid; background: transparent; color: var(--reader-ink); }
   .code-toolbar { background: transparent; color: inherit; }
   .code-block .token { color: inherit; }
   .code-panel .code-block { display: block; border: 0; padding-inline-start: 1rem; }

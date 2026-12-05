@@ -12,12 +12,12 @@
   <script src="../assets/article-transition.js"></script>
   <link rel="stylesheet" href="../assets/monospace.css">
   <link rel="stylesheet" href="../style.css?v=c5a05aef18cd">
-  <link rel="stylesheet" href="../assets/folio-articles.css">
-  <link rel="stylesheet" href="../posts_style.css">
+  <link rel="stylesheet" href="../assets/folio-articles.css?v=ae5dc9df0c36">
+  <link rel="stylesheet" href="../posts_style.css?v=bee05f439e2d">
   <script src="../assets/site-nav.js" defer></script>
   <script src="../assets/prism.js" data-manual defer></script>
   <script src="../assets/article-code.js" defer></script>
-  <script src="../posts_script.js" defer></script>
+  <script src="../posts_script.js?v=22e60b460fea" defer></script>
 </head>
 <body class="folio-subpage article-reader" id="top">
   <div class="article-transition-cover" aria-hidden="true"></div>
@@ -52,14 +52,14 @@
       <div class="article-kicker">
         <a class="article-return" href="index.html"><span class="article-return-icon" aria-hidden="true"></span>返回文章归档</a>
         <ul class="article-tags post-tags" aria-label="文章标签" role="list">
-<li><span aria-hidden="true">#</span> 建站手记</li>
-<li><span aria-hidden="true">#</span> Markdown</li>
-<li><span aria-hidden="true">#</span> SVG</li>
-<li><span aria-hidden="true">#</span> GitHub Pages</li>
+<li data-tag="建站手记"><span aria-hidden="true">#</span> 建站手记</li>
+<li data-tag="Markdown"><span aria-hidden="true">#</span> Markdown</li>
+<li data-tag="SVG"><span aria-hidden="true">#</span> SVG</li>
+<li data-tag="GitHub Pages"><span aria-hidden="true">#</span> GitHub Pages</li>
         </ul>
       </div>
       <h1>这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h1>
-      <div class="byline"><a href="../index.html#about">松川</a><time datetime="2026-12-05">2026-12-05</time><span class="word-count" hidden></span></div>
+      <div class="byline"><a href="../index.html#about">松川</a><time datetime="2026-12-05">2026-12-05</time><span class="word-count" title="正文按汉字、英文单词和数字串计数，略去代码块、空白和标点。">3,179 字</span></div>
       <p class="article-summary">沿着一次访问拆解本站的胡桃封面、项目展示和长文阅读页，再把一份 Markdown 交给发布脚本，看看它怎样变成正文、首页入口和归档条目。</p>
     </header>
     <nav class="reader-rail reader-archive" aria-label="所有文章">
@@ -226,10 +226,9 @@ npm run posts -- check
 </ol>
 </section>
       </article>
-      <nav class="continue" aria-label="延伸阅读">
-        <a class="next-article" href="20260630.html"><span>继续阅读</span><strong>像素化表格与响应式图片实战</strong></a>
-        <a class="back-top" href="#top">回到页首</a>
-      </nav>
+      <div class="article-end">
+        <a class="back-top" href="#top"><span class="back-top-arrow" aria-hidden="true"></span>回到页首</a>
+      </div>
     </div>
     <aside class="reader-rail contents" id="contents" aria-labelledby="contents-title">
       <div class="rail-heading"><h2 id="contents-title">本章目录</h2><span class="progress-label" aria-hidden="true" hidden></span></div>

@@ -11,7 +11,7 @@ Click [here](https://kastorice.github.io) to visit it.
 | 修改 | 打开对应的 `.md`，点编辑按钮并提交修改。 |
 | 删除 | 打开对应的 `.md`，从菜单选择 **Delete file**，再提交删除。 |
 
-提交到 `main` 后，**Actions → Publish blog** 会把文章生成到 `posts/`，更新首页、归档、详情页的「所有文章」和相邻文章链接，再发布到 GitHub Pages。可以在同一页查看进度，或用 **Run workflow** 手动重跑。如果内容校验失败，先查看运行日志中的文件名和错误信息，再修改对应源文件。
+提交到 `main` 后，**Actions → Publish blog** 会把文章生成到 `posts/`，同步首页最新三篇、归档条目及标签计数、字数和详情页的「所有文章」，再发布到 GitHub Pages。可以在同一页查看进度，或用 **Run workflow** 手动重跑。如果内容校验失败，先查看运行日志中的文件名和错误信息，再修改对应源文件。
 
 仓库的 GitHub Pages 使用 **Deploy from a branch → main → /(root)**。发布流程写入生成的文件后，会请求 GitHub Pages 构建该提交。
 
