@@ -39,11 +39,27 @@
   outline-offset: -5px;
 }
 .profile-tabs {
-  width: clamp(11rem, 24vw, 17rem);
-  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 2vw, 1.55rem);
   margin-inline-start: auto;
 }
-.profile-tabs a { font-weight: 400; white-space: nowrap; }
+.profile-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  border-block-end: 2px solid transparent;
+  color: var(--carbon);
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.profile-tabs a:is(:hover, [aria-selected="true"]) {
+  border-block-end-color: currentColor;
+  color: var(--vermilion);
+}
 .profile-copy { position: relative; max-width: 46rem; min-width: 0; }
 .profile-panel { scroll-margin-top: 2rem; }
 .profile-panel.is-leaving { position: absolute; inset: 0 0 auto; }
@@ -55,7 +71,6 @@
 
 @media (max-width: 42rem) {
   .about-spread .spread-heading { column-gap: .5rem; }
-  .profile-tabs a { padding-inline: .45rem; }
 }
 
 .workshop { background: var(--carbon); color: var(--sheet); }
@@ -194,6 +209,7 @@
 .edition-footer a { color: inherit; padding-block: .5rem; }
 @media (min-width: 851px) {
   .spread-heading h2, .dispatch-copy h2 { font-size: clamp(2.6rem, 4.6vw, 4.3rem); }
+  .profile-tabs a { font-size: 1rem; }
   .split-switch > :is(a, label), .practice-list details a, .address-book dt { font-size: 1.0625rem; }
   .practice-list summary { font-size: clamp(1.5rem, 2.7vw, 2.65rem); }
   .track-header > p { font-size: 1.125rem; }
@@ -220,6 +236,7 @@
   .dispatch-layout { gap: 2.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .profile-tabs a { transition: color .18s ease, border-color .18s ease; }
   .split-switch > :is(a, label), .timeline-controls button { transition: color .18s ease, background-color .18s ease; }
   .proof-board > div { transition: opacity .25s ease, visibility 0s .25s; }
   .practice-plate[data-proof=design] .proof-design,
@@ -229,6 +246,7 @@
   .practice-list summary i::after { transition: transform .24s cubic-bezier(.22, .75, .25, 1); }
 }
 @media (forced-colors: active) {
+  .profile-tabs a[aria-selected="true"] { text-decoration: underline; }
   .split-switch > :is([aria-selected=true], label:has(input:checked)) { text-decoration: underline; }
   .proof-board { border: 1px solid; }
   .timeline-controls button:disabled { color: GrayText; }

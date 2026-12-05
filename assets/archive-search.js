@@ -190,12 +190,15 @@
   form.hidden = false;
   if (filterToggle) {
     const label = filterToggle.querySelector('.archive-filter-toggle-label');
+    const animatedPanel = filters.classList.contains('archive-filter-panel');
     filterToggle.addEventListener('click', () => {
-      const open = filters.hidden;
-      filters.hidden = !open;
+      const open = filterToggle.getAttribute('aria-expanded') === 'false';
+      if (animatedPanel) filters.inert = !open;
+      else filters.hidden = !open;
       filterToggle.setAttribute('aria-expanded', String(open));
       label.textContent = open ? '收起' : '筛选';
     });
+    if (animatedPanel) filters.hidden = false;
     filterToggle.hidden = false;
   } else {
     filters.hidden = false;

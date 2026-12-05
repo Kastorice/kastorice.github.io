@@ -9,9 +9,9 @@
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../assets/monospace.css">
   <link rel="stylesheet" href="../style.css?v=c5a05aef18cd">
-  <link rel="stylesheet" href="../assets/folio-articles.css?v=09e9ed85b580">
+  <link rel="stylesheet" href="../assets/folio-articles.css?v=a5991451db6a">
   <script src="../assets/site-nav.js" defer></script>
-  <script src="../assets/archive-search.js?v=461b29f6022b" defer></script>
+  <script src="../assets/archive-search.js?v=4d76cc8a0201" defer></script>
 </head>
 <body class="edition-section article-archive folio-subpage">
   <a class="skip" href="#published">跳到文章列表</a>
@@ -50,20 +50,22 @@
         <span class="archive-filter-toggle-label">筛选</span>
       </button>
     </header>
-    <div class="archive-filters" id="archive-tags" role="group" aria-label="按标签筛选" hidden>
-      <!-- posts:filters:start -->
-      <button type="button" data-tag="" aria-pressed="true"><span class="archive-filter-name">全部</span> <span class="archive-filter-count">3</span></button>
-      <button type="button" data-tag="建站手记" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">建站手记</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="Markdown" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">Markdown</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="SVG" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">SVG</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="GitHub Pages" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">GitHub Pages</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="网页排版" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">网页排版</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="CSS" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">CSS</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="响应式设计" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">响应式设计</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="Minecraft" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">Minecraft</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="行为包" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">行为包</span> <span class="archive-filter-count">1</span></button>
-      <button type="button" data-tag="开发教程" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">开发教程</span> <span class="archive-filter-count">1</span></button>
-      <!-- posts:filters:end -->
+    <div class="archive-filter-panel" id="archive-tags" hidden inert>
+      <div class="archive-filters" role="group" aria-label="按标签筛选">
+        <!-- posts:filters:start -->
+        <button type="button" data-tag="" aria-pressed="true"><span class="archive-filter-name">全部</span> <span class="archive-filter-count">3</span></button>
+        <button type="button" data-tag="建站手记" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">建站手记</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="Markdown" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">Markdown</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="SVG" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">SVG</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="GitHub Pages" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">GitHub Pages</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="网页排版" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">网页排版</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="CSS" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">CSS</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="响应式设计" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">响应式设计</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="Minecraft" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">Minecraft</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="行为包" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">行为包</span> <span class="archive-filter-count">1</span></button>
+        <button type="button" data-tag="开发教程" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">开发教程</span> <span class="archive-filter-count">1</span></button>
+        <!-- posts:filters:end -->
+      </div>
     </div>
     <p class="archive-search-status" role="status"></p>
     <ol id="archive-results" class="archive-list" role="list">
