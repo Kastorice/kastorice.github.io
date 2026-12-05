@@ -159,7 +159,7 @@ a,button{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-v
  .index-icon{transition:background-size .18s ease}
 }
 @media(min-width:851px){
- .blog-home {
+ :root {
    font-size: 80%;
    --bar: 4.125rem;
    --portrait-size: 2.25rem;

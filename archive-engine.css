@@ -17,7 +17,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .engine-title p { color: var(--red); font-size: .84rem; font-weight: 900; letter-spacing: .12em; }
 .engine-title h1 { font: 900 italic clamp(2.1rem,5.4vw,5.3rem)/.98 Impact,"Arial Black",sans-serif; text-transform: uppercase; letter-spacing: -.04em; }
 .view-controls { display: flex; gap: .4rem; }
-.engine-view { position: relative; height: clamp(310px,57svh,770px); overflow: hidden; background: #141613; color: var(--paper); }
+.engine-view { position: relative; height: clamp(19.375rem,57svh,48.125rem); overflow: hidden; background: #141613; color: var(--paper); }
 #stage { display: block; width: 100%; height: 100%; }
 .view-caption, .engine-view noscript { position: absolute; margin: 0; left: clamp(1rem,5vw,5rem); bottom: .8rem; padding: .25rem .6rem; background: #171916; font-size: .8rem; }
 .engine-view noscript { top: 15%; bottom: auto; }
@@ -28,18 +28,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .mode-select span { display: block; background: var(--paper); font-weight: 900; border: 2px solid; padding: .4rem .7rem; cursor: pointer; }
 .mode-select input:checked + span { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .mode-select input:focus-visible + span { outline: 3px dashed var(--red); outline-offset: 2px; }
-.throttle { min-width: min(190px,100%); display: grid; }
+.throttle { min-width: min(11.875rem,100%); display: grid; }
 .throttle > span { display: flex; justify-content: space-between; }
 .throttle output { color: var(--red); }
 .throttle input { width: 100%; accent-color: var(--red); }
 #fire { background: var(--red); color: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
 #fire:is(:hover,:active) { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
-.command-bay { margin: 0 auto; max-width: 800px; padding: .8rem 1rem; }
+.command-bay { margin: 0 auto; max-width: 50rem; padding: .8rem 1rem; }
 .command-bay summary { font-weight: 900; }
 .command-bay form { display: flex; align-items: center; gap: .65rem; margin: .8rem 0; }
 .command-bay label { color: var(--red); font-weight: 900; }
 .command-bay input { flex: 1; width: 0; border: 2px solid; background: transparent; color: inherit; padding: .45rem; }
 .command-bay output { overflow-wrap: anywhere; }
+@media (min-width: 851px) {
+  :root { font-size: 80%; }
+}
 @media(max-width:640px) {
   .edition-bar strong span { display: none; }
   .engine-title { align-items: end; }
