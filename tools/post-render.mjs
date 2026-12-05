@@ -143,9 +143,9 @@ export function archiveFilters(posts) {
       totals.set(tag, (totals.get(tag) ?? 0) + 1);
     }
   }
-  const all = `<button type="button" data-tag="" aria-pressed="true">全部 <span class="archive-filter-count">${posts.length}</span></button>`;
+  const all = `<button type="button" data-tag="" aria-pressed="true"><span class="archive-filter-name">全部</span> <span class="archive-filter-count">${posts.length}</span></button>`;
   const tags = [...totals].map(([tag, count]) =>
-    `<button type="button" data-tag="${tagAttribute(tag)}" aria-pressed="false">${escape(tag)} <span class="archive-filter-count">${count}</span></button>`
+    `<button type="button" data-tag="${tagAttribute(tag)}" aria-pressed="false"><span class="archive-filter-mark" aria-hidden="true">#</span> <span class="archive-filter-name">${escape(tag)}</span> <span class="archive-filter-count">${count}</span></button>`
   );
   return [all, ...tags].join('\n');
 }

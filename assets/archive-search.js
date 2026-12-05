@@ -5,9 +5,11 @@
   const status = document.querySelector('.archive-search-status');
   const list = document.getElementById('archive-results');
   const filters = document.getElementById('archive-tags');
+  const filterToggle = document.querySelector('.archive-filter-toggle');
   if (!filters) return;
   const filterButtons = [...filters.querySelectorAll('button[data-tag]')];
-  const availableTags = new Set(filterButtons.map(button => button.dataset.tag));
+  const availableTags = new Set(filterButtons.map(button => button.dataset.tag).filter(Boolean));
+  const selectedTags = new Set();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   const entries = [...list.children].flatMap(row => {
@@ -23,7 +25,6 @@
   });
   if (!entries.length) return;
   const bodies = new Map();
-  let selectedTag = '';
   let timer;
   let revision = 0;
   let renderedResults = false;
@@ -93,10 +94,10 @@
     status.textContent = message;
   }
 
-  function selectTag(tag) {
-    selectedTag = availableTags.has(tag) ? tag : '';
+  function updateFilterButtons() {
     for (const button of filterButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.tag === selectedTag));
+      const {tag} = button.dataset;
+      button.setAttribute('aria-pressed', String(tag ? selectedTags.has(tag) : selectedTags.size === 0));
     }
   }
 
@@ -107,17 +108,18 @@
     const url = new URL(location.href);
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
-    if (selectedTag) url.searchParams.set('tag', selectedTag);
-    else url.searchParams.delete('tag');
+    url.searchParams.delete('tag');
+    for (const tag of selectedTags) url.searchParams.append('tag', tag);
     if (url.href !== location.href) {
       history[pushHistory ? 'pushState' : 'replaceState'](history.state, '', url);
     }
     clear.hidden = !input.value;
 
     const terms = normalize(query).split(' ').filter(Boolean);
+    const activeTags = [...selectedTags];
     const pending = [];
     const matches = entries.map(({url, title, tags}, index) => {
-      if (selectedTag && !tags.has(selectedTag)) return false;
+      if (activeTags.length && !activeTags.some(tag => tags.has(tag))) return false;
       const missing = terms.filter(term => !title.includes(term));
       if (missing.length) pending.push({index, url, missing});
       return !missing.length;
@@ -137,7 +139,7 @@
     }
 
     const count = matches.filter(Boolean).length;
-    const message = query || selectedTag
+    const message = query || activeTags.length
       ? (count ? `找到 ${count} 篇文章` : '没有找到匹配的文章。试试更短的关键词。')
       : '';
     showResults(matches, incomplete ? message + ' 部分正文暂时无法搜索。' : message);
@@ -153,7 +155,11 @@
   function readQuery() {
     const {searchParams} = new URL(location.href);
     input.value = searchParams.get('q') || '';
-    selectTag(searchParams.get('tag'));
+    selectedTags.clear();
+    for (const tag of searchParams.getAll('tag')) {
+      if (availableTags.has(tag)) selectedTags.add(tag);
+    }
+    updateFilterButtons();
     search();
   }
 
@@ -170,8 +176,10 @@
   });
   for (const button of filterButtons) {
     button.addEventListener('click', () => {
-      if (button.dataset.tag === selectedTag) return;
-      selectTag(button.dataset.tag);
+      const {tag} = button.dataset;
+      if (!tag) selectedTags.clear();
+      else if (!selectedTags.delete(tag)) selectedTags.add(tag);
+      updateFilterButtons();
       search(true);
     });
   }
@@ -180,6 +188,17 @@
     if (reducedMotion.matches) entries.forEach(entry => entry.animation?.finish());
   });
   form.hidden = false;
-  filters.hidden = false;
+  if (filterToggle) {
+    const label = filterToggle.querySelector('.archive-filter-toggle-label');
+    filterToggle.addEventListener('click', () => {
+      const open = filters.hidden;
+      filters.hidden = !open;
+      filterToggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? '收起' : '筛选';
+    });
+    filterToggle.hidden = false;
+  } else {
+    filters.hidden = false;
+  }
   readQuery();
 })();
