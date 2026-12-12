@@ -15,8 +15,9 @@
   let width = 1, height = 1, dpr = 1, frame = 0, last = 0, time = 0;
   let mouseX = 0, mouseY = 0, lookX = 0, lookY = 0;
   let mode = 0, modeBlend = 0, burst = 0, lastPulse = -Infinity;
-  let pilot = false, pilotMix = 0, drive = .4, smoothDrive = .4;
-  let opening = 1;
+  const preview = canvas.hasAttribute('data-preview');
+  let pilot = preview, pilotMix = Number(preview), drive = .4, smoothDrive = .4;
+  let opening = preview ? 0 : 1;
   let onscreen = true;
 
   function polar(r, a) { return [r * Math.cos(a), r * Math.sin(a)]; }
@@ -320,6 +321,7 @@
       pilotMix=mix(pilotMix,pilot?1:0,ease);smoothDrive=mix(smoothDrive,drive,ease);
       if(motion){time+=dt*(.2+smoothDrive*2);burst=Math.max(0,burst-dt*.69);}
       draw();
+      if (preview && !canvas.parentElement.classList.contains('ready')) canvas.parentElement.classList.add('ready');
     }
     if(motion) redraw();
   }
@@ -329,11 +331,16 @@
     if(motion) burst=1;
     redraw();
   }
-  function pointer(e){mouseX=clamp(e.clientX/width*2-1,-1,1);mouseY=clamp(e.clientY/height*2-1,-1,1);}
+  // The homepage preview occupies only one column. Keep its input local to the canvas.
+  const input = preview ? canvas : window;
+  function pointer(e) {
+    mouseX=clamp((preview ? e.offsetX : e.clientX)/width*2-1,-1,1);
+    mouseY=clamp((preview ? e.offsetY : e.clientY)/height*2-1,-1,1);
+  }
   function setMotion(value){motion=value;last=0;burst=0;redraw();}
-  addEventListener('pointermove',pointer,{passive:true});
-  addEventListener('pointerout',e=>{if(!e.relatedTarget)mouseX=mouseY=0;},{passive:true});
-  addEventListener('click',e=>{
+  input.addEventListener('pointermove',pointer,{passive:true});
+  input.addEventListener('pointerout',e=>{if(preview || !e.relatedTarget)mouseX=mouseY=0;},{passive:true});
+  input.addEventListener('click',e=>{
     if(e.defaultPrevented || e.target.closest?.('button,a,input,select,textarea,details,dialog'))return;
     if (window.getSelection()?.isCollapsed!==false)pulse();
   });
@@ -349,6 +356,7 @@
   if(window.IntersectionObserver) {
     new IntersectionObserver(([entry]) => {
       onscreen = entry.isIntersecting;
+      if (preview && !onscreen) canvas.parentElement.classList.remove('ready');
       last = 0;
       redraw();
     }).observe(canvas);

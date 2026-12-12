@@ -109,6 +109,8 @@
     const index = panels.findIndex(panel => target && panel.contains(target));
     if (index >= 0) {
       activateTab(index);
+      // Keep the heading and switch visible when the browser aligns the initial URL fragment.
+      panels[index].style.scrollMarginTop = profileCopy.offsetTop + 'px';
       about.scrollIntoView();
     } else if (target === about) {
       activateTab(0);
@@ -149,63 +151,12 @@
   activateTab(0);
   followProfileLink();
   window.addEventListener('hashchange', followProfileLink);
-
-  const studies = document.querySelector('.practice-list');
-  const proof = document.querySelector('.practice-plate');
-  const details = [...studies.querySelectorAll('details')];
-  const legend = proof.querySelector('.proof-legend span');
-  const proofLabels = {design: 'LAYOUT STUDY', code: 'TAG STRUCTURE', writing: 'FIRST DRAFT'};
-  const studyAnimations = new Map();
-  let activeStudy = details.find(detail => detail.open);
-  let legendFade;
-
-  function showStudy(detail, open, animate = !reducedMotion.matches) {
-    const [summary, content] = detail.children;
-    const start = animate ? detail.getBoundingClientRect().height : 0;
-    studyAnimations.get(detail)?.cancel();
-    studyAnimations.delete(detail);
-    summary.setAttribute('aria-expanded', String(open));
-    content.inert = !open;
-
-    // Measure the target in its natural layout, then keep the content visible while closing.
-    detail.open = open;
-    if (!animate) return;
-    const end = detail.getBoundingClientRect().height;
-    if (Math.abs(end - start) < 1) return;
-    detail.open = true;
-    const animation = detail.animate([
-      {height: `${start}px`, overflow: 'clip'}, {height: `${end}px`, overflow: 'clip'}
-    ], {duration: 290, easing: disclosureEasing, fill: 'both'});
-    studyAnimations.set(detail, animation);
-    animation.onfinish = () => {
-      if (studyAnimations.get(detail) !== animation) return;
-      detail.open = open;
-      studyAnimations.delete(detail);
-      animation.cancel();
-    };
-  }
-
-  details.forEach(detail => {
-    // Native grouping is retained when scripts are unavailable.
-    detail.removeAttribute('name');
-    showStudy(detail, detail === activeStudy, false);
-    detail.firstElementChild.addEventListener('click', event => {
-      event.preventDefault();
-      const previous = activeStudy;
-      activeStudy = previous === detail ? undefined : detail;
-      if (previous) showStudy(previous, false);
-      if (!activeStudy) return;
-      showStudy(activeStudy, true);
-      const kind = activeStudy.dataset.proof;
-      if (kind === proof.dataset.proof) return;
-      proof.dataset.proof = kind;
-      legend.textContent = proofLabels[kind];
-      legendFade?.cancel();
-      if (!reducedMotion.matches) {
-        legendFade = legend.animate([{opacity: .25}, {opacity: 1}], {duration: 230, easing: 'ease-out'});
-      }
+  if (panels.some(panel => '#' + panel.id === location.hash)) {
+    document.fonts.ready.then(() => {
+      // A font swap can move the panel by a few pixels after the initial jump.
+      if (Math.abs(about.getBoundingClientRect().top - header.offsetHeight) < 12) followProfileLink();
     });
-  });
+  }
 
   reducedMotion.addEventListener('change', () => {
     profileResize?.cancel();
@@ -215,81 +166,61 @@
       panel.hidden = panel.inert;
       panel.classList.remove('is-leaving');
     }
-    legendFade?.cancel();
-    for (const detail of [...studyAnimations.keys()]) showStudy(detail, detail === activeStudy, false);
   });
 
-  const track = document.getElementById('experience-track');
-  const controls = document.querySelector('.timeline-controls');
-  const [previous, next] = controls.querySelectorAll('button');
-  const meter = document.querySelector('.track-meter');
-  let trackWidth;
-  let maxScroll;
-
-  function measureTimeline() {
-    trackWidth = track.clientWidth;
-    maxScroll = track.scrollWidth - trackWidth;
-    controls.hidden = maxScroll <= 1;
-    track.classList.toggle('has-meter', !controls.hidden);
-    if (!controls.hidden) meter.style.setProperty('--thumb-width', (100 * trackWidth / (maxScroll + trackWidth)) + '%');
-    updateControls();
-  }
-
-  function updateControls() {
-    const left = track.scrollLeft;
-    previous.toggleAttribute('disabled', left <= 1);
-    next.toggleAttribute('disabled', left >= maxScroll - 1);
-    if (!controls.hidden && trackWidth) meter.style.setProperty('--thumb-offset', (100 * left / trackWidth) + '%');
-  }
-
-  function scrollTimeline(direction) {
-    track.scrollBy({
-      left: direction * track.firstElementChild.getBoundingClientRect().width,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+  const viewer = document.querySelector('.mt-viewer');
+  if (typeof viewer.showModal === 'function') {
+    for (const link of document.querySelectorAll('.mt-zoom')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const shot = new Image(1200, 2608);
+        shot.alt = link.getAttribute('aria-label').replace('放大查看', '');
+        shot.src = link.href;
+        viewer.querySelector('.viewer-frame').replaceChildren(shot);
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
     });
   }
-  previous.addEventListener('click', () => scrollTimeline(-1));
-  next.addEventListener('click', () => scrollTimeline(1));
-  track.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    if (event.key === 'Home' || event.key === 'End') {
-      track.scrollTo({left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: 'instant'});
-    } else {
-      scrollTimeline(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  track.addEventListener('scroll', updateControls, {passive: true});
-  let drag;
-  track.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || controls.hidden) return;
-    drag = {id: event.pointerId, x: event.clientX, left: track.scrollLeft};
-    track.setPointerCapture(event.pointerId);
-  });
-  track.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    const distance = drag.x - event.clientX;
-    if (!track.classList.contains('is-dragging') && Math.abs(distance) < 6) return;
-    track.classList.add('is-dragging');
-    track.scrollLeft = drag.left + distance;
-  });
-  track.addEventListener('selectstart', event => { if (drag) event.preventDefault(); });
-  track.addEventListener('lostpointercapture', event => {
-    if (drag?.id !== event.pointerId) return;
-    drag = null;
-    if (!track.classList.contains('is-dragging')) return;
-    const width = track.firstElementChild.getBoundingClientRect().width;
-    const target = Math.round(track.scrollLeft / width) * width;
-    track.classList.remove('is-dragging');
-    track.scrollTo({left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  });
-  if (window.ResizeObserver) {
-    const trackLayout = new ResizeObserver(measureTimeline);
-    trackLayout.observe(track);
-    trackLayout.observe(track.firstElementChild);
-  } else {
-    window.addEventListener('resize', measureTimeline);
+
+  // Share the full experiment's renderer. Build its canvas layers only near the project.
+  const stage = document.getElementById('stage');
+  const modes = document.querySelector('.lens-modes');
+  const toggle = document.querySelector('.lens-toggle');
+  function loadPreview() {
+    const renderer = document.createElement('script');
+    renderer.src = 'stage.js?v=80cdb1c97d3c';
+    renderer.onload = () => {
+      if (!stage.getContext('2d')) return;
+      const signal = (name, detail) => window.dispatchEvent(new CustomEvent('stage-' + name, {detail}));
+      const selectMode = () => signal('mode', Number(modes.querySelector(':checked').value));
+      let playing;
+      function setPlayback(next) {
+        playing = next;
+        signal('motion', playing);
+        toggle.classList.toggle('paused', !playing);
+        toggle.setAttribute('aria-label', playing ? '暂停预览' : '播放预览');
+      }
+      selectMode();
+      modes.addEventListener('change', selectMode);
+      setPlayback(!reducedMotion.matches);
+      reducedMotion.addEventListener('change', () => setPlayback(!reducedMotion.matches));
+      toggle.addEventListener('click', () => setPlayback(!playing));
+      toggle.hidden = modes.hidden = false;
+    };
+    document.head.append(renderer);
   }
-  measureTimeline();
+  if ('IntersectionObserver' in window) {
+    const lazyPreview = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      lazyPreview.disconnect();
+      loadPreview();
+    }, {rootMargin: '400px 0px'});
+    lazyPreview.observe(stage);
+  } else {
+    loadPreview();
+  }
 })();
