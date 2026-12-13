@@ -48,6 +48,9 @@
   document.addEventListener('pointerdown', event => {
     if (open && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
   });
+  document.addEventListener('focusin', event => {
+    if (open && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && open) {
       setOpen(false);

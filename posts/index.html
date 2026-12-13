@@ -8,42 +8,55 @@
   <title>所有文章 - Kastorice's Blog</title>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../assets/monospace.css">
-  <link rel="stylesheet" href="../style.css?v=a52662975429">
-  <link rel="stylesheet" href="../assets/folio-articles.css?v=58b8d2a9dd35">
-  <script src="../assets/site-nav.js" defer></script>
-  <script src="../assets/archive-search.js?v=4d76cc8a0201" defer></script>
+  <link rel="stylesheet" href="../style.css?v=10b5c53b5df9">
+  <link rel="stylesheet" href="../assets/folio-articles.css?v=c908727c9128">
+  <script src="../assets/site-nav.js?v=0d6c94459b53" defer></script>
+  <script src="../assets/archive-search.js?v=bce50cef644f" defer></script>
 </head>
-<body class="edition-section article-archive folio-subpage">
+<body id="top" class="edition-section article-archive folio-subpage">
   <a class="skip" href="#published">跳到文章列表</a>
+  <!-- posts:mast:start -->
   <header class="folio-mast folio-mast--pinned">
-    <a class="identity mast-identity" href="../index.html#home" aria-label="Kastorice's Blog，返回首页">
-      <img class="mast-portrait portrait-badge" src="../assets/hu-tao-avatar.jpg" width="420" height="421" alt="">
-      <span class="identity-name" lang="en">Kastorice's Blog</span>
-    </a>
+    <a class="identity mast-identity" href="../index.html#home" aria-label="Kastorice's Blog，回到首页">
+        <img class="mast-portrait portrait-badge" src="../assets/hu-tao-avatar.jpg" width="420" height="421" alt="">
+        <span class="identity-name" lang="en">Kastorice's <span>Blog</span></span>
+      </a>
     <nav class="desktop-index" aria-label="主导航">
-        <a href="../index.html#about">关于</a>
-        <a href="../index.html#skills">技能</a>
-        <a href="../index.html#projects">项目</a>
-        <a href="../index.html#experience">经历</a>
-        <a href="../index.html#articles">文章</a>
-        <a href="../index.html#contact">联系</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#skills">技能</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#experience">经历</a>
+      <a href="../index.html#articles">文章</a>
+      <a href="../index.html#contact">联系</a>
     </nav>
+    <a class="mast-articles" href="index.html" aria-current="page" aria-label="文章归档">
+      <span class="mast-articles-full">文章归档</span><span class="mast-articles-short">归档</span>
+    </a>
     <button type="button" class="index-toggle" aria-controls="mobile-index" aria-expanded="false" hidden>菜单<span class="index-icon" aria-hidden="true"></span></button>
   </header>
-  <nav hidden class="mobile-index" id="mobile-index" aria-label="站点菜单"><a href="../index.html#about">关于</a>
-        <a href="../index.html#skills">技能</a>
-        <a href="../index.html#projects">项目</a>
-        <a href="../index.html#experience">经历</a>
-        <a href="index.html" aria-current="page">文章</a>
-        <a href="../index.html#contact">联系</a></nav>
+  <nav hidden class="mobile-index" id="mobile-index" aria-label="站点菜单">
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#skills">技能</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#experience">经历</a>
+      <a href="index.html" aria-current="page">文章</a>
+      <a href="../index.html#contact">联系</a>
+  </nav>
+  <!-- posts:mast:end -->
   <main class="edition-inner archive-page" id="published">
     <header class="archive-heading">
-      <h1>所有文章</h1>
+      <h1>所有文章<span lang="en">ARCHIVE</span></h1>
+      <div class="archive-totals">
+        <!-- posts:totals:start -->
+        <span><b>3</b> 篇文章</span><span><b>10</b> 个标签</span><span><b>6,183</b> 字</span>
+        <!-- posts:totals:end -->
+      </div>
+      <img class="library-print" src="../assets/library.svg" width="510" height="234" alt="">
       <form class="archive-search" role="search" aria-label="文章搜索" hidden>
         <label class="edition-sr" for="archive-query">搜索文章</label>
         <input id="archive-query" type="search" name="q" placeholder="搜索标题或正文" enterkeyhint="search" aria-controls="archive-results">
         <button type="button" class="archive-search-clear" hidden>清除</button>
-        <button type="submit">搜索</button>
+        <button type="submit" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
       </form>
       <button class="archive-filter-toggle" type="button" aria-controls="archive-tags" aria-expanded="false" hidden>
         <span class="archive-filter-icon" aria-hidden="true"></span>
@@ -67,12 +80,16 @@
         <!-- posts:filters:end -->
       </div>
     </div>
-    <p class="archive-search-status" role="status"></p>
+    <div class="archive-response">
+      <p class="archive-search-status" role="status"></p>
+      <button type="button" class="archive-reset" hidden>重置筛选与搜索</button>
+    </div>
     <ol id="archive-results" class="archive-list" role="list">
       <!-- posts:archive:start -->
       <li>
         <article class="archive-entry">
           <a class="archive-entry-link" href="how-this-site-was-built.html" aria-labelledby="archive-title-how-this-site-was-built">
+            <img class="entry-print" src="../assets/hu-tao-solid.svg" width="320" height="200" alt="" loading="lazy">
             <div class="archive-entry-body">
               <h2 id="archive-title-how-this-site-was-built">这个网站是怎么做出来的？从一张胡桃海报到一篇 Markdown</h2>
               <div class="archive-entry-meta">
@@ -93,6 +110,7 @@
       <li>
         <article class="archive-entry">
           <a class="archive-entry-link" href="20260630.html" aria-labelledby="archive-title-20260630">
+            <img class="entry-print" src="../assets/print-grid.svg" width="320" height="200" alt="" loading="lazy">
             <div class="archive-entry-body">
               <h2 id="archive-title-20260630">像素化表格与响应式图片实战</h2>
               <div class="archive-entry-meta">
@@ -112,6 +130,7 @@
       <li>
         <article class="archive-entry">
           <a class="archive-entry-link" href="20260629.html" aria-labelledby="archive-title-20260629">
+            <img class="entry-print" src="../assets/print-blocks.svg" width="320" height="200" alt="" loading="lazy">
             <div class="archive-entry-body">
               <h2 id="archive-title-20260629">Minecraft 基岩版行为包制作全流程教程</h2>
               <div class="archive-entry-meta">
@@ -135,7 +154,8 @@
   <footer class="article-footer">
     <small>© 2026 松川 / Kastorice</small>
     <div class="footer-links">
-      <a href="https://github.com/Kastorice" aria-label="Kastorice on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"></path></svg></a>
+      <a href="https://github.com/Kastorice" aria-label="Kastorice on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"></path></svg><span>GitHub</span></a>
+      <a class="footer-up" href="#top">回到页首</a>
     </div>
   </footer>
   <!-- posts:footer:end -->

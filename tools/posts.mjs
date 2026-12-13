@@ -3,6 +3,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync
 import {basename, dirname, extname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseDocument} from 'yaml';
+import {mast} from './mast.mjs';
 import {archiveFilters, archiveRows, generated, homeCards, prepareArticle, renderPost} from './post-render.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -105,15 +106,30 @@ function planBuild(sources) {
     .sort((a, b) => b.time - a.time || a.slug.localeCompare(b.slug, 'en'))
     .map(prepareArticle);
   const footer = read(join(root, 'tools/footer.html')).trimEnd();
-  const homeFooter = footer.replace('{{backToCover}}', '<a href="#home">回到封面</a>');
-  const articleFooter = footer.replace('    {{backToCover}}\n', '');
-  const template = read(join(root, 'tools/post.html')).replace('{{footer}}', articleFooter);
+  const homeFooter = footer.replace('{{return}}', '<a class="footer-up" href="#home">回到封面</a>');
+  const archiveFooter = footer.replace('{{return}}', '<a class="footer-up" href="#top">回到页首</a>');
+  const articleFooter = footer.replace('{{return}}', '<a class="footer-archive" href="index.html">文章归档</a>');
+  const template = read(join(root, 'tools/post.html')).replace('{{mast}}', mast('reader')).replace('{{footer}}', articleFooter);
   const home = join(root, 'index.html');
   const archive = join(postsDir, 'index.html');
-  const archiveWithFilters = fillSection(read(archive), 'filters', archiveFilters(articles));
+  function page(path, sections) {
+    let html = read(path);
+    for (const [name, content] of Object.entries(sections)) html = fillSection(html, name, content);
+    return [path, html];
+  }
+  const coverDir = join(root, 'assets/covers');
+  const covers = existsSync(coverDir)
+    ? new Set(readdirSync(coverDir, {withFileTypes: true}).filter(entry => entry.isFile()).map(entry => entry.name))
+    : new Set();
+  const tags = new Set(articles.flatMap(post => post.tags));
+  const words = articles.reduce((sum, post) => sum + post.words, 0).toLocaleString('zh-CN');
   const outputs = new Map([
-    [home, fillSection(fillSection(read(home), 'home', homeCards(articles)), 'footer', homeFooter)],
-    [archive, fillSection(fillSection(archiveWithFilters, 'archive', archiveRows(articles)), 'footer', articleFooter)]
+    page(home, {mast: mast('home'), home: homeCards(articles), footer: homeFooter}),
+    page(archive, {
+      mast: mast('archive'),
+      totals: `<span><b>${articles.length}</b> 篇文章</span><span><b>${tags.size}</b> 个标签</span><span><b>${words}</b> 字</span>`,
+      filters: archiveFilters(articles), archive: archiveRows(articles, covers), footer: archiveFooter
+    })
   ]);
   const postFiles = new Map(readdirSync(postsDir, {withFileTypes: true}).map(item => [item.name.toLowerCase(), item]));
   const owned = new Set();

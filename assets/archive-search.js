@@ -2,6 +2,7 @@
   const form = document.querySelector('.archive-search');
   const input = form.elements.q;
   const clear = form.querySelector('.archive-search-clear');
+  const reset = document.querySelector('.archive-reset');
   const status = document.querySelector('.archive-search-status');
   const list = document.getElementById('archive-results');
   const filters = document.getElementById('archive-tags');
@@ -94,7 +95,18 @@
     status.textContent = message;
   }
 
+  function updateToggle() {
+    if (!filterToggle) return;
+    const open = filterToggle.getAttribute('aria-expanded') === 'true';
+    const count = selectedTags.size;
+    filterToggle.querySelector('.archive-filter-toggle-label').textContent = open ? '收起' : '筛选';
+    filterToggle.dataset.count = count || '';
+    const action = open ? '收起标签筛选' : '筛选标签';
+    filterToggle.setAttribute('aria-label', count ? `${action}，已选 ${count} 项` : action);
+  }
+
   function updateFilterButtons() {
+    updateToggle();
     for (const button of filterButtons) {
       const {tag} = button.dataset;
       button.setAttribute('aria-pressed', String(tag ? selectedTags.has(tag) : selectedTags.size === 0));
@@ -114,6 +126,7 @@
       history[pushHistory ? 'pushState' : 'replaceState'](history.state, '', url);
     }
     clear.hidden = !input.value;
+    if (reset) reset.hidden = !query && !selectedTags.size;
 
     const terms = normalize(query).split(' ').filter(Boolean);
     const activeTags = [...selectedTags];
@@ -174,6 +187,13 @@
     input.focus();
     search();
   });
+  reset?.addEventListener('click', () => {
+    selectedTags.clear();
+    input.value = '';
+    updateFilterButtons();
+    input.focus({preventScroll: true});
+    search(true);
+  });
   for (const button of filterButtons) {
     button.addEventListener('click', () => {
       const {tag} = button.dataset;
@@ -189,14 +209,13 @@
   });
   form.hidden = false;
   if (filterToggle) {
-    const label = filterToggle.querySelector('.archive-filter-toggle-label');
     const animatedPanel = filters.classList.contains('archive-filter-panel');
     filterToggle.addEventListener('click', () => {
       const open = filterToggle.getAttribute('aria-expanded') === 'false';
       if (animatedPanel) filters.inert = !open;
       else filters.hidden = !open;
       filterToggle.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? '收起' : '筛选';
+      updateToggle();
     });
     if (animatedPanel) filters.hidden = false;
     filterToggle.hidden = false;

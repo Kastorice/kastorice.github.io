@@ -91,7 +91,7 @@ export function prepareArticle(post) {
   const {body, contents} = post.legacy ? post : renderMarkdown(post.body);
   const prose = proseOf(parseFragment(body));
   const words = prose.match(/\p{Script=Han}|[a-zA-Z0-9]+(?:['’][a-zA-Z0-9]+)*/gu) || [];
-  return {...post, body, contents, wordCount: `${wordCounter.format(words.length)} 字`};
+  return {...post, body, contents, words: words.length, wordCount: `${wordCounter.format(words.length)} 字`};
 }
 
 function tagAttribute(tag) {
@@ -102,16 +102,28 @@ function tagsFor(tags) {
   return tags.map(tag => `<li data-tag="${tagAttribute(tag)}"><span aria-hidden="true">#</span> ${escape(tag)}</li>`).join('\n');
 }
 
-function articleRows(posts, isHome) {
+function coverFor(post, covers) {
+  for (const ext of ['webp', 'png', 'jpg', 'jpeg']) {
+    const filename = `${post.slug}.${ext}`;
+    if (covers.has(filename)) return `covers/${filename}`;
+  }
+  if (post.slug === 'how-this-site-was-built') return 'hu-tao-solid.svg';
+  if (post.tags.includes('Minecraft')) return 'print-blocks.svg';
+  if (post.tags.includes('网页排版') || post.tags.includes('CSS')) return 'print-grid.svg';
+  return 'print-paper.svg';
+}
+
+function articleRows(posts, isHome, covers) {
   const heading = isHome ? 'h3' : 'h2';
   const directory = isHome ? 'posts/' : '';
   return posts.map(post => {
     const id = `archive-title-${post.slug}`;
     const date = post.date.slice(0, 10);
+    const cover = isHome ? '' : `\n      <img class="entry-print" src="../assets/${coverFor(post, covers)}" width="320" height="200" alt="" loading="lazy">`;
     const summary = isHome ? '' : `\n        <p class="archive-summary">${escape(post.summary)}</p>`;
     return `<li>
   <article class="archive-entry">
-    <a class="archive-entry-link" href="${directory}${pathFor(post)}" aria-labelledby="${id}">
+    <a class="archive-entry-link" href="${directory}${pathFor(post)}" aria-labelledby="${id}">${cover}
       <div class="archive-entry-body">
         <${heading} id="${id}">${escape(post.title)}</${heading}>
         <div class="archive-entry-meta">
@@ -132,8 +144,8 @@ export function homeCards(posts) {
   return articleRows(posts.slice(0, 3), true);
 }
 
-export function archiveRows(posts) {
-  return articleRows(posts, false);
+export function archiveRows(posts, covers = new Set()) {
+  return articleRows(posts, false, covers);
 }
 
 export function archiveFilters(posts) {
