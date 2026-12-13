@@ -16,6 +16,12 @@
   --space: clamp(1.8rem, 3.4vw, 4rem);
   --column: min(90.8%, 1344px);
   --fine: clamp(.8rem, .72rem + .3vw, 1.04rem);
+  /* Leave room for the fixed mast. Long chapters grow with their contents. */
+  min-height: calc(100vh - var(--bar));
+  min-height: calc(100dvh - var(--bar));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
 }
 .edition-section .short-name { white-space: nowrap; }
 .edition-section::after {
@@ -120,7 +126,6 @@
   display: grid;
   grid-template-columns: 48% 1fr;
   align-content: center;
-  min-height: clamp(480px, 44vw, 704px);
 }
 .about-spread > * { grid-column: 1; }
 .profile-tabs { gap: clamp(1rem, 2vw, 2.25rem); }
@@ -182,7 +187,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 32% 34%;
+  object-position: 42% 34%;
   clip-path: polygon(40.5% 0, 100% 0, 100% 100%, 8.5% 100%);
 }
 .profile-print .profile-cover { opacity: 0; object-position: 41% center; }
@@ -214,7 +219,7 @@
 .practices article:first-child { padding-left: 0; }
 .practices article:last-child { padding-right: 0; }
 .practices article + article { border-left: 1px solid #625d55; }
-.study { width: 100%; height: clamp(112px, 12vw, 184px); margin-bottom: 1.5em; }
+.study { width: 100%; height: clamp(112px, min(15vw, 28dvh), 250px); margin-bottom: clamp(1.5em, 4dvh, 3em); }
 .practices h3 { font: 900 clamp(1.25rem, 2.1vw, 2.3rem)/1.3 var(--display); }
 .practices h3 .ink-link { width: 100%; font-weight: inherit; min-height: 0; }
 .practices .ink-link::after { font-size: .68em; }
@@ -267,7 +272,7 @@
   border-top: 3px solid;
 }
 .milestones li {
-  padding: 1.25em 0;
+  padding: clamp(1.25em, 3dvh, 2.5em) 0;
   display: grid;
   grid-template-columns: 19% minmax(0,1fr);
   gap: 1em;
@@ -291,7 +296,7 @@
   grid-template-columns: 9% minmax(0,1fr) auto;
   align-items: center;
   gap: 1.4em;
-  padding: clamp(1.4em, 2.2vw, 2.2em) .35em;
+  padding: clamp(1.4em, 4dvh, 3.5em) .35em;
   counter-increment: issue;
   background: transparent;
 }
@@ -311,7 +316,7 @@
 .journal .archive-list > li:last-child a { padding-bottom: .55em; }
 
 /* Correspondence and the shared footer. */
-.dispatch .edition-inner { align-items: start; }
+.dispatch .edition-inner { align-items: center; }
 .correspondence { position: relative; isolation: isolate; }
 .correspondence h3 {
   font: 900 clamp(3rem, 5.8vw, 6.75rem)/1.18 var(--display);
@@ -328,7 +333,7 @@
   grid-template-columns: 20% minmax(0,1fr) auto;
   align-items: center;
   gap: 1em;
-  padding-block: 1em;
+  padding-block: clamp(1em, 3dvh, 2.75em);
   text-decoration: none;
 }
 .address-book a span { font: 600 var(--fine)/1.4 var(--mono); color: #d5ccbb; }
@@ -351,7 +356,6 @@
 }
 
 @media (min-width: 761px) and (max-width: 1080px) {
-  .profile-print img { object-position: 41% 34%; }
   .profile-panel h3 { font-size: 10vw; }
   .profile-panel p { font-size: .94em; }
   .profile-panel .lead { font-size: 1.07em; }
@@ -371,11 +375,12 @@
   .journal .archive-entry-link::after { font-size: .88em; }
   .journal .archive-entry h3 { font-size: 1.19em; }
 }
-@media (max-width: 760px) {
-  .edition-section { --column: calc(100% - 2 * var(--edge)); --block: 2.65rem; }
+/* Keep the face and raised hand in frame when the illustration gets taller. */
+@media (max-aspect-ratio: 3/2) {
+  .profile-print img { object-position: 46% 34%; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 5/4) {
   .leaf-about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     padding-block: 1.4em 2em;
   }
   .about-spread { display: contents; }
@@ -390,34 +395,41 @@
     grid-row: 2;
     position: relative;
     inset: auto;
-    height: min(100vw, 440px);
+    height: min(100vw, max(440px, 55dvh));
     background: var(--carbon);
     clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
   }
   .profile-print img { clip-path: none; object-position: 48% 34%; }
   .profile-print::before { clip-path: polygon(0 97%, 100% 83%, 100% 86%, 0 100%); }
   .profile-print::after { clip-path: polygon(0 92%, 58% 88%, 0 96%); }
+}
+@media (max-width: 760px), (orientation: portrait) {
   .practices { grid-template-columns: minmax(0,1fr); }
   .practices article {
-    grid-template-columns: 1fr 29%;
-    grid-template-rows: auto auto;
+    grid-template-columns: 36% minmax(0, 1fr);
+    grid-template-rows: auto;
     align-items: center;
-    gap: .65em;
-    padding: 1.35em 0;
+    gap: 6%;
+    padding: clamp(1.35em, 4dvh, 4em) 0;
   }
   .practices article:first-child { padding-top: 0; }
   .practices article:last-child { padding-bottom: 0; }
   .practices article + article { border-left: 0; border-top: 1px solid #625d55; }
-  .practices article > div { display: contents; }
-  .practices h3 { grid-area: 1/1; }
-  .practices h3 .ink-link { width: fit-content; gap: .5em; min-height: 44px; }
-  .practices p { grid-column: 1/-1; margin-top: 0; }
-  .study { grid-area: 1/2; justify-self: end; margin: 0; max-width: 128px; height: auto; }
-  .chronicle .edition-inner, .dispatch .edition-inner { grid-template-columns: minmax(0,1fr); gap: 1.7em; }
+  .study { margin: 0; height: auto; }
+  .dispatch .edition-inner { grid-template-columns: minmax(0,1fr); gap: clamp(1.7em, 5dvh, 5em); }
+  .correspondence { display: grid; grid-template-columns: minmax(0, 1fr) 29%; column-gap: 4%; }
+  .correspondence .section-heading { grid-column: 1/-1; }
+  .correspondence h3 { font-size: clamp(3rem, 10vw, 8rem); }
+  .correspondence p { max-width: 26em; text-wrap: balance; }
+  .postmark { grid-area: 2/2/4; position: static; width: 100%; align-self: center; margin: 0; }
+}
+@media (max-width: 760px) {
+  .edition-section { --column: calc(100% - 2 * var(--edge)); --block: 2.65rem; }
+  .chronicle .edition-inner { grid-template-columns: minmax(0,1fr); gap: 1.7em; }
   .yearplate { display: grid; grid-template-columns: minmax(0,1fr) 27%; align-items: center; gap: 1em; }
   .yearplate .section-heading { margin-bottom: 0; }
   .year-figure { min-height: 0; aspect-ratio: 1.55; }
-  .milestones li { gap: .85em; padding: 1em 0; }
+  .milestones li { gap: .85em; padding: clamp(1em, 2.7dvh, 2.25em) 0; }
   .milestones time { font-size: clamp(1.5rem, 6.6vw, 2rem); }
   .milestones h3 { font-size: 1.08em; }
   .milestones p { font-size: .91em; }
@@ -427,8 +439,7 @@
   .journal .archive-entry h3 { font-size: 1.1rem; line-height: 1.5; }
   .journal .archive-entry .post-tags li { font-size: .78em; }
   .journal .section-heading .ink-link { font-size: .85rem; white-space: nowrap; }
-  .postmark { width: 29%; right: 0; top: 3.7em; bottom: auto; max-width: 9em; }
-  .correspondence p { font-size: .94em; max-width: min(69%,21em); }
+  .correspondence p { font-size: .94em; }
   .address-book a { gap: .6em; grid-template-columns: 22% minmax(0,1fr) auto; }
   .address-book a span { font-size: .78rem; }
   .address-book a strong { font-size: 1rem; }
@@ -437,6 +448,12 @@
 @media (max-width: 560px) {
   .section-heading h2 { font-size: 1.48rem; }
   .about-spread .section-heading small, .journal .section-heading small { display: none; }
+  .practices article { grid-template-columns: 1fr 29%; grid-template-rows: auto auto; gap: .65em; }
+  .practices article > div { display: contents; }
+  .practices h3 { grid-area: 1/1; }
+  .practices h3 .ink-link { width: fit-content; gap: .5em; min-height: 44px; }
+  .practices p { grid-column: 1/-1; margin-top: 0; }
+  .study { grid-area: 1/2; justify-self: end; max-width: 128px; }
 }
 @media (max-width: 374px) {
   .edition-section { --column: calc(100% - 2rem); }
