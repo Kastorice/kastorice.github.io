@@ -17,7 +17,7 @@ Click [here](https://kastorice.github.io) to visit it.
 
 `content/legacy/` 存放原有文章的 HTML 源稿。修改或删除这些文章时操作对应的源稿。`posts/` 下的文章页面与归档由程序生成。
 
-归档页会自动配图。想指定题图时，把同名的 `.webp`、`.png`、`.jpg` 或 `.jpeg` 图片放到 `assets/covers/`，例如 `my-first-post.md` 对应 `assets/covers/my-first-post.webp`。桌面端按 8∶5 展示，手机端会从中心裁切，适合把主体放在画面中间。
+归档页自动按发布日期从新到旧排列文章，并显示标题、日期、字数、摘要和标签。发布时只需提供文章，正文插图可选。
 
 ## 在本地管理文章
 

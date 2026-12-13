@@ -117,10 +117,6 @@ function planBuild(sources) {
     for (const [name, content] of Object.entries(sections)) html = fillSection(html, name, content);
     return [path, html];
   }
-  const coverDir = join(root, 'assets/covers');
-  const covers = existsSync(coverDir)
-    ? new Set(readdirSync(coverDir, {withFileTypes: true}).filter(entry => entry.isFile()).map(entry => entry.name))
-    : new Set();
   const tags = new Set(articles.flatMap(post => post.tags));
   const words = articles.reduce((sum, post) => sum + post.words, 0).toLocaleString('zh-CN');
   const outputs = new Map([
@@ -128,7 +124,7 @@ function planBuild(sources) {
     page(archive, {
       mast: mast('archive'),
       totals: `<span><b>${articles.length}</b> 篇文章</span><span><b>${tags.size}</b> 个标签</span><span><b>${words}</b> 字</span>`,
-      filters: archiveFilters(articles), archive: archiveRows(articles, covers), footer: archiveFooter
+      filters: archiveFilters(articles), archive: archiveRows(articles), footer: archiveFooter
     })
   ]);
   const postFiles = new Map(readdirSync(postsDir, {withFileTypes: true}).map(item => [item.name.toLowerCase(), item]));
