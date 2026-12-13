@@ -186,41 +186,41 @@
     });
   }
 
-  // Share the full experiment's renderer. Build its canvas layers only near the project.
-  const stage = document.getElementById('stage');
-  const modes = document.querySelector('.lens-modes');
-  const toggle = document.querySelector('.lens-toggle');
-  function loadPreview() {
-    const renderer = document.createElement('script');
-    renderer.src = 'stage.js?v=80cdb1c97d3c';
-    renderer.onload = () => {
-      if (!stage.getContext('2d')) return;
-      const signal = (name, detail) => window.dispatchEvent(new CustomEvent('stage-' + name, {detail}));
-      const selectMode = () => signal('mode', Number(modes.querySelector(':checked').value));
-      let playing;
-      function setPlayback(next) {
-        playing = next;
-        signal('motion', playing);
-        toggle.classList.toggle('paused', !playing);
-        toggle.setAttribute('aria-label', playing ? '暂停预览' : '播放预览');
+  const chart = document.getElementById('orbit-preview');
+  const deck = document.querySelector('.orbit-tools');
+  const preset = deck.querySelector('select');
+  const play = document.getElementById('preview-play');
+  const link = document.querySelector('.orbit-notes a');
+  const plate = document.querySelector('.plate-id');
+  function init() {
+    if (!chart.getContext('2d')) return;
+    const board = new OrbitBoard(chart, true);
+    Orbit.presets.forEach((p,i)=>preset.add(new Option(p.name, i)));
+    function sync() {
+      preset.value = board.index;
+      plate.textContent = 'FIG. ' + String(board.index+1).padStart(2, '0');
+      play.title = board.playing ? '暂停' : '继续';
+      play.setAttribute('aria-label',play.title);
+      play.classList.toggle('paused',!board.playing);
+      link.href = 'three-body.html#p=' + board.index;
+    }
+    board.onchange = kind => { if (kind !== 'tick') sync(); };
+    preset.onchange = () => board.load(Orbit.sample(+preset.value));
+    play.onclick = () => board.play(!board.playing);
+    document.getElementById('preview-reset').onclick = () => board.load(board.initial);
+    document.getElementById('preview-random').onclick = () => board.load(Orbit.sample(7));
+    link.addEventListener('click', () => {
+      if(board.edited || board.index === 7 || !board.playing) {
+        link.href = 'three-body.html#s=' + btoa(JSON.stringify(board.snapshot()));
       }
-      selectMode();
-      modes.addEventListener('change', selectMode);
-      setPlayback(!reducedMotion.matches);
-      reducedMotion.addEventListener('change', () => setPlayback(!reducedMotion.matches));
-      toggle.addEventListener('click', () => setPlayback(!playing));
-      toggle.hidden = modes.hidden = false;
-    };
-    document.head.append(renderer);
+    });
+    deck.hidden = false;
+    sync();
   }
   if ('IntersectionObserver' in window) {
-    const lazyPreview = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      lazyPreview.disconnect();
-      loadPreview();
-    }, {rootMargin: '400px 0px'});
-    lazyPreview.observe(stage);
-  } else {
-    loadPreview();
-  }
+    const near = new IntersectionObserver(([entry])=>{
+      if (entry.isIntersecting) { near.disconnect(); init(); }
+    }, {rootMargin: '600px 0px'});
+    near.observe(chart);
+  } else init();
 })();

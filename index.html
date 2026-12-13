@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f2e8d5">
-  <meta name="description" content="松川 Kastorice 的个人作品与手记。看平面设计和 Android 音乐标签编辑器「音签」，体验 Signal Engine 光学实验，阅读 Minecraft 与网页排版教程。">
+  <meta name="description" content="松川 Kastorice 的个人作品与手记。看平面设计和 Android 音乐标签编辑器「音签」，体验三体运动实验室，阅读 Minecraft 与网页排版教程。">
   <title>首页 - Kastorice's Blog</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preload" href="assets/hu-tao-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="style.css?v=a52662975429">
   <link rel="stylesheet" href="hero.css?v=55deb49da28f">
   <link rel="stylesheet" href="assets/folio-articles.css?v=58b8d2a9dd35">
-  <link rel="stylesheet" href="chapters.css?v=3fa165099693">
-  <link rel="stylesheet" href="projects.css?v=d933d5fdbf11">
+  <link rel="stylesheet" href="chapters.css?v=13a5f480da0d">
+  <link rel="stylesheet" href="projects.css?v=953abb0538b0">
   <script src="assets/site-nav.js" defer></script>
-  <script src="script.js?v=dcfb9dc0ca76" defer></script>
+  <script src="orbit-model.js?v=b1d47e694e6c" defer></script>
+  <script src="orbit-board.js?v=e999d3416eac" defer></script>
+  <script src="script.js?v=5d3bad46acb5" defer></script>
   <script src="hero.js?v=e57715a5dce1" defer></script>
 </head>
 <body>
@@ -152,7 +154,7 @@
         </div>
       </div>
       <div class="profile-print" aria-hidden="true">
-        <img src="assets/about-hutao-print.webp" alt="" width="960" height="1200" decoding="async">
+        <img src="assets/about-hutao-plum.webp" alt="" width="1672" height="940" decoding="async">
         <img class="profile-cover" src="assets/hu-tao-solid.svg" alt="" width="1672" height="941" decoding="async">
       </div>
     </section>
@@ -201,7 +203,7 @@
             </svg>
             <div>
               <h3><a class="ink-link down" href="#projects" aria-label="程序开发，查看项目选集">程序开发</a></h3>
-              <p>用 Kotlin 写 Android 应用，把歌词和封面存进音乐文件。在网页上，我用 SVG 叠出海报，用 Canvas 画转动的镜组。</p>
+              <p>用 Kotlin 写 Android 应用，把歌词和封面存进音乐文件。在网页上，我用 SVG 叠出海报，用 Canvas 画三颗天体的运行轨迹。</p>
             </div>
           </article>
           <article>
@@ -274,23 +276,26 @@
           <div class="viewer-frame"></div>
         </dialog>
 
-        <article class="engine" aria-labelledby="engine-title">
-          <div class="optics">
-            <img class="engine-still" src="assets/signal-engine-preview.webp" width="576" height="372" loading="lazy" decoding="async" alt="光学引擎的分光模式">
-            <canvas id="stage" data-preview aria-label="光学引擎实时预览，移动指针改变视角">光学引擎预览需要浏览器支持 Canvas。</canvas>
-            <button class="lens-toggle" type="button" aria-controls="stage" aria-label="暂停预览" hidden></button>
+        <article class="orbit-project" aria-labelledby="orbit-title">
+          <div class="orbit-view">
+            <canvas id="orbit-preview" aria-label="三体运动预览，可以拖动任意天体改变轨道">请启用 JavaScript 以运行模拟。</canvas>
+            <div class="plate-id" aria-hidden="true">FIG. 01</div>
           </div>
-          <div class="engine-notes">
-            <p class="work-type">Canvas 交互实验</p>
-            <h3 id="engine-title" lang="en">Signal Engine</h3>
-            <p>光圈、镜片和叶轮各占一层。切到<span class="short-name">「分光」</span>，光束就从镜片间散开。换成<span class="short-name">「回声」</span>，波纹会沿着镜圈起伏。</p>
-            <fieldset class="lens-modes" hidden>
-              <legend class="edition-sr">预览光学模式</legend>
-              <label><input type="radio" name="optics" value="0">转子</label>
-              <label><input type="radio" name="optics" value="1" checked>分光</label>
-              <label><input type="radio" name="optics" value="2">回声</label>
-            </fieldset>
-            <a class="ink-link" href="archive-engine.html">进入交互实验</a>
+          <div class="orbit-notes">
+            <p class="work-type">三体运动模拟器</p>
+            <h3 id="orbit-title" lang="en">Three Body</h3>
+            <p>三颗星，彼此牵引。拖动其中一颗，看看它们还能不能沿着原来的轨迹相遇。</p>
+            <div class="orbit-tools" hidden>
+              <select id="preview-preset" aria-label="选择轨道"></select>
+              <button id="preview-play" type="button" aria-label="暂停"></button>
+              <button id="preview-reset" type="button" aria-label="重置轨道" title="重置轨道">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              </button>
+              <button id="preview-random" type="button" aria-label="随机轨道" title="随机轨道">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4c4 0 7 12 11 12h4m-4-4 4 4-4 4M2 18h4c4 0 7-12 11-12h4m-4-4 4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              </button>
+            </div>
+            <a class="ink-link" href="three-body.html">进入三体实验室</a>
           </div>
         </article>
       </div>

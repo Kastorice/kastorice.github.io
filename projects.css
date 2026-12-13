@@ -1,11 +1,11 @@
 /* A record sleeve and two live interface views. */
-.mt-spread, .engine {
+.mt-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
   align-items: center;
   gap: clamp(2em, 5vw, 6em);
 }
-.mt-demo, .lens-modes {
+.mt-demo {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -149,9 +149,9 @@
 }
 .mt-viewer button::after { transform: rotate(-45deg); }
 body:has(.mt-viewer[open]) { overflow: hidden; }
-.mt-switch, .lens-modes { display: flex; }
+.mt-switch { display: flex; }
 .mt-switch { border: 1px solid; border-top: none; }
-.mt-switch label, .lens-modes label {
+.mt-switch label {
   position: relative;
   display: flex;
   align-items: center;
@@ -168,7 +168,7 @@ body:has(.mt-viewer[open]) { overflow: hidden; }
 .mt-switch label b { font: 900 1.45em/1 var(--press-display); color: var(--vermilion); }
 .mt-switch label:has(:checked) { color: var(--sheet); background: var(--carbon); }
 .mt-switch label:has(:checked) b { color: #ff7056; }
-.mt-switch input, .lens-modes input {
+.mt-switch input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -200,82 +200,45 @@ body:has(.mt-viewer[open]) { overflow: hidden; }
 .mt-specs div:last-child { border-bottom: 1px solid #bfb6a7; }
 .projects .ink-link { border-bottom: 2px solid; }
 
-/* Reuse the experiment's original Canvas renderer without loading its controls. */
-.engine {
-  --vermilion: #ff7659;
-  position: relative;
-  isolation: isolate;
+.orbit-project {
+  --vermilion: #ff785f;
   margin-top: var(--space);
-  background: #191a19;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  background: #1c1d1e;
   color: var(--sheet);
   overflow: clip;
 }
-.engine::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(110deg, transparent 0 54%, #ac211f 54.1% 56%, transparent 56.1% 57%, #ac211f 57.1% 57.5%, transparent 57.6%),
-    repeating-linear-gradient(0deg,#e3d2b815 0 1px,transparent 1px 36px),
-    repeating-linear-gradient(90deg,#e3d2b815 0 1px,transparent 1px 36px);
-  clip-path: polygon(44% 0, 100% 0, 100% 100%, 40% 100%);
+.orbit-notes { grid-area: 1 / 1; padding: clamp(2em, 3.6vw, 4em) 1.75em clamp(2em, 3.6vw, 4em) clamp(2em, 3.6vw, 4em); }
+.orbit-project h3 { font: 900 clamp(2.6rem, 5.25vw, 6rem)/.98 var(--press-display); letter-spacing: -.015em; }
+.orbit-project h3 + p { max-width: 23em; color: #e0d9cb; }
+.orbit-view { position: relative; overflow: clip; min-height: clamp(315px, 33vw, 470px); }
+.orbit-view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.orbit-view [data-grab] { position: absolute; inset: 0 auto auto 0; width: 44px; height: 44px; touch-action: none; cursor: grab; }
+.plate-id { position: absolute; left: 1.4em; top: 1.5em; font: 700 var(--fine)/1 var(--mono); color: #e7e0d1; pointer-events: none; }
+.plate-id::before { display: inline-block; content: ""; width: 1.8em; height: .82em; margin-right: .65em; background: repeating-linear-gradient(90deg,#f45138 0 23%,transparent 23% 35%); transform: skew(-22deg); }
+.orbit-tools { display: flex; gap: .42em; margin: 1.35em 0 .9em; }
+.orbit-tools :is(select,button) { font: inherit; font-size: .88em; color: inherit; border: 1px solid #908974; border-radius: 0; background: #1c1d1e; height: 44px; cursor: pointer; }
+.orbit-tools button { flex: none; width: 44px; display: grid; place-items: center; }
+.orbit-tools select { padding-inline: .5em; min-width: 0; }
+.orbit-tools svg { width: 20px; height: 20px; }
+#preview-play::before { content:""; width:5px; height:14px; border-inline:4px solid; }
+#preview-play.paused::before { width:14px; background:currentColor; border:0; clip-path:polygon(10% 0,100% 50%,10% 100%); }
+.orbit-tools :is(button,select):hover { color: var(--vermilion); }
+.orbit-notes:has(.orbit-tools[hidden]) a { margin-top: calc(2.25em + 44px); }
+@media (max-width: 1000px) {
+  .orbit-notes { padding-inline: 1.25em; }
 }
-.engine-notes { padding: clamp(2.25em, 4vw, 4.6em); }
-.engine h3 { font: 900 clamp(2.6rem, 5.25vw, 6rem)/.98 var(--press-display); letter-spacing: -.015em; }
-.engine h3 + p { max-width: 25em; color: #e0d9cb; }
-.optics { position: absolute; inset: 0 0 0 51%; }
-.optics canvas, .engine-still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.optics canvas { touch-action: pan-y; }
-.engine-still { object-fit: contain; }
-.optics:not(.ready) canvas, .optics.ready .engine-still { visibility: hidden; }
-.lens-toggle {
-  position: absolute;
-  right: 1em;
-  bottom: 1em;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--sheet);
-  background: #191a19;
-  border: 1px solid #938a7c;
-}
-.lens-toggle::before {
-  content: "";
-  width: 5px;
-  height: 14px;
-  border-inline: 4px solid;
-}
-.lens-toggle.paused::before { width: 14px; background: currentColor; border: 0; clip-path: polygon(12% 0,100% 50%,12% 100%); }
-.lens-toggle:hover { color: var(--vermilion); }
-.lens-modes { margin-block: 1.2em .85em; width: fit-content; }
-/* Keep the copy and all following chapter anchors stable while the preview loads. */
-@media (scripting: enabled) {
-  .engine-notes:has(.lens-modes[hidden]) .ink-link { margin-top: calc(2.05em + 40px); }
-}
-.lens-modes label {
-  min-height: 40px;
-  padding-inline: 1.15em;
-  border: 1px solid #8d867b;
-  color: #eee8dd;
-}
-.lens-modes label + label { border-left: 0; }
-.lens-modes label:has(:checked) { color: var(--carbon); background: var(--sheet); }
 @media (max-width: 760px) {
-  .mt-spread, .engine { grid-template-columns: minmax(0,1fr); gap: 1.5em; }
+  .mt-spread { grid-template-columns: minmax(0,1fr); gap: 1.5em; }
   .mt-switch label { font-size: .86em; }
   .mt-specs div { font-size: .85em; }
   .mt-notes h3 + p { max-width: none; }
   .projects h3 { font-size: clamp(2.2rem, 9vw, 3.5rem); }
-  .engine { gap: 0; }
-  .engine::before { inset: 0 0 auto; height: min(60vw, 330px); clip-path: none; }
-  .optics { position: relative; inset: auto; height: min(60vw, 330px); }
-  .lens-toggle { right: .65em; bottom: .65em; }
-  .engine-notes { padding: 1.5em; padding-top: 1em; }
-  .engine-notes h3 + p { max-width: none; }
-  .lens-modes label { font-size: .85em; }
+  .orbit-project { grid-template-columns: 100%; }
+  .orbit-notes { grid-area: auto; padding: 1.45em; }
+  .orbit-notes h3 + p { max-width: none; }
+  .orbit-view { min-height: clamp(242px, 70vw, 380px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .mt-proof img, .mt-disc b { transition: opacity .2s ease, visibility .2s; }

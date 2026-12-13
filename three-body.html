@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="松川的三体运动实验室。拖动天体和速度矢量，观察八字轨道、混沌与逃逸，回放、对照并导出你的引力实验。">
+  <title>三体运动实验室 - Kastorice's Blog</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/monospace.css">
+  <link rel="stylesheet" href="three-body.css?v=06d1ddfc2849">
+  <script defer src="orbit-model.js?v=b1d47e694e6c"></script>
+  <script defer src="orbit-board.js?v=e999d3416eac"></script>
+  <script defer src="three-body.js?v=d13c11f0c5f1"></script>
+</head>
+
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <a href="index.html#projects" class="back"><i data-icon="back"></i>返回项目</a>
+      <span class="brand" lang="en">KASTORICE <b>/</b> PHYSICS LAB</span>
+      <button data-dialog="help" title="操作说明" aria-label="操作说明"><i data-icon="help"></i><span>操作说明</span></button>
+      <button data-dialog="files" title="保存与分享" aria-label="保存与分享"><i data-icon="save"></i><span>保存与分享</span></button>
+      <button class="solid" data-dialog="output"><i data-icon="export"></i>导出</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="headline">
+      <h1>三体运动 <span lang="en">THREE BODY</span></h1>
+      <div class="themes" role="group" aria-label="画布主题">
+        <button data-theme="paper" aria-pressed="true">纸本</button>
+        <button data-theme="blue" aria-pressed="false">蓝图</button>
+        <button data-theme="night" aria-pressed="false">星空</button>
+      </div>
+    </div>
+    <noscript>启用 JavaScript 后就能运行引力模拟。</noscript>
+    <div class="workbench">
+      <section id="viewer" aria-label="模拟与回放">
+        <div class="plot">
+          <canvas id="chart" aria-label="引力轨道，拖动天体或速度箭头可修改运动，也可在右侧或下方参数栏输入数值。"></canvas>
+          <div class="chart-title"><b id="fig">01</b>
+            <h2 id="current">八字轨道</h2>
+          </div>
+          <div class="modes tools" role="group" aria-label="画布工具">
+            <button data-mode="move" aria-pressed="true" aria-label="移动视野" title="移动视野"><i
+                data-icon="move"></i></button>
+            <button data-mode="attract" aria-pressed="false" aria-label="按住吸引" title="按住吸引"><i
+                data-icon="in"></i>吸引</button>
+            <button data-mode="repel" aria-pressed="false" aria-label="按住排斥" title="按住排斥"><i
+                data-icon="out"></i>排斥</button>
+          </div>
+          <div class="zoom tools">
+            <button id="smaller" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+            <button id="larger" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+            <button id="fit" title="自动取景" aria-label="自动取景"><i data-icon="target"></i></button>
+            <button id="fullscreen" title="展开画布" aria-label="展开画布"><i data-icon="expand"></i></button>
+          </div>
+          <span id="comparing" hidden>虚线为对照组</span>
+        </div>
+        <div class="transport">
+          <button id="play" class="solid" aria-label="暂停"></button>
+          <button id="reset" aria-label="重置为初始状态" title="重置为初始状态"><i data-icon="reset"></i></button>
+          <button id="prev" aria-label="上一帧" title="上一帧"><i data-icon="prev"></i></button>
+          <button id="next" aria-label="下一帧" title="下一帧"><i data-icon="next"></i></button>
+          <div class="time">
+            <output id="time">T 0.00</output>
+            <input type="range" id="timeline" min="0" max="1" value="0" aria-label="时间回放">
+            <button id="latest" title="回到最新帧">当前</button>
+          </div>
+          <select id="speed" aria-label="时间倍率" title="时间倍率">
+            <option value=".1">0.1×</option>
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+      </section>
+
+      <aside aria-label="实验设置">
+        <nav class="panels" aria-label="选择控制面板">
+          <button aria-pressed="true" aria-controls="bodies">天体</button>
+          <button aria-pressed="false" aria-controls="settings">参数</button>
+          <button aria-pressed="false" aria-controls="compare">对照</button>
+        </nav>
+        <section class="panel" id="bodies" aria-label="编辑天体">
+          <div class="body-picks">
+            <div id="objects" role="group" aria-label="选择天体"></div>
+            <button id="remove" title="移除选中天体" aria-label="移除选中天体"><i data-icon="minus"></i></button>
+            <button id="add" title="添加天体" aria-label="添加天体"><i data-icon="plus"></i></button>
+          </div>
+          <div class="pair">
+            <label for="mass">质量 <small>m</small></label>
+            <input id="mass-range" type="range" min=".05" max="10" step=".05" aria-label="拖动调整质量">
+            <input id="mass" data-prop="m" type="number" min=".01" max="100" step="any" inputmode="decimal">
+          </div>
+          <div class="fields">
+            <span>位置</span>
+            <label>X<input type="number" data-prop="x" step="any" aria-label="位置 X"></label>
+            <label>Y<input type="number" data-prop="y" step="any" aria-label="位置 Y"></label>
+            <span>速度</span>
+            <label>Vx<input type="number" data-prop="u" step="any" aria-label="速度 X"></label>
+            <label>Vy<input type="number" data-prop="v" step="any" aria-label="速度 Y"></label>
+          </div>
+          <div class="actions">
+            <button id="follow" aria-pressed="false"><i data-icon="target"></i><span>跟随天体</span></button>
+            <button id="undo" disabled><i data-icon="back"></i>撤销修改</button>
+          </div>
+          <p class="tip" id="hint">拖动圆点改变位置，拖动箭头调整速度。暂停时可预演轨迹。</p>
+        </section>
+        <section class="panel" id="settings" aria-label="模拟参数" hidden>
+          <div class="pair">
+            <label for="gravity">引力 <small>G</small></label>
+            <input id="gravity" type="range" min=".05" max="5" step=".05"><output for="gravity"></output>
+          </div>
+          <div class="pair">
+            <label for="trail">尾迹</label>
+            <input id="trail" type="range" min="0" max="30" step=".1"><output for="trail"></output>
+          </div>
+          <div class="pair">
+            <label for="stroke">线宽</label>
+            <input id="stroke" type="range" min="1" max="10" step=".5"><output for="stroke"></output>
+          </div>
+          <div class="config">
+            <label>计算精度<select id="precision">
+                <option value="0">快速</option>
+                <option value="1">标准</option>
+                <option value="2">精细</option>
+              </select></label>
+            <label>碰撞方式<select id="collision">
+                <option value="point">质点</option>
+                <option value="bounce">弹开</option>
+                <option value="merge">合并</option>
+              </select></label>
+          </div>
+          <div class="switches">
+            <label><input type="checkbox" data-layer="arrows" checked>速度矢量</label>
+            <label><input type="checkbox" data-layer="guide" checked>引力连线</label>
+            <label><input type="checkbox" data-layer="grid" checked>坐标网格</label>
+            <label><input type="checkbox" data-layer="com" checked>系统质心</label>
+            <label><input type="checkbox" data-layer="labels" checked>天体编号</label>
+          </div>
+        </section>
+        <section class="panel" id="compare" aria-label="平行宇宙" hidden>
+          <h2>平行宇宙</h2>
+          <p>复制当前系统，将第一个天体稍向右移。实线和虚线会从同一时刻开始演化。</p>
+          <label class="shift">初始偏移 Δx<select id="delta">
+              <option value=".000001">0.000001</option>
+              <option value=".0001">0.0001</option>
+              <option value=".01" selected>0.01</option>
+              <option value=".1">0.1</option>
+            </select></label>
+          <button id="split" class="solid">开始对照</button>
+          <div class="difference"><span>最大位置偏差</span><output id="diff">—</output></div>
+          <canvas id="graph" width="576" height="100" aria-label="最近十个模拟时间单位的偏差曲线"></canvas>
+          <p class="tip">试试「混沌」轨道。编辑任一天体将结束当前对照。</p>
+        </section>
+        <div class="readout">
+          <div>总能量 E<output id="energy"></output></div>
+          <div>角动量 L<output id="moment"></output></div>
+          <div title="相对本段起点的能量变化绝对值">能量偏差<output id="error"></output></div>
+        </div>
+      </aside>
+
+      <section class="catalogue" aria-label="轨道图鉴">
+        <div class="section-head">
+          <h2>轨道图鉴</h2><span lang="en">ORBIT INDEX</span>
+        </div>
+        <div id="presets"></div>
+      </section>
+    </div>
+    <footer><span>© 2026 松川 / Kastorice</span><a href="archive-engine.html">其他实验 · Signal Engine</a></footer>
+  </main>
+  <dialog id="help">
+    <h2>操作说明</h2>
+    <h3>从一条轨道开始</h3>
+    <p>在图鉴中选择预设。拖动天体改变位置，拖动箭头调整速度。拖动时虚线会预演一小段轨迹，松手后恢复之前的播放状态。暂停后点选天体，可以精确输入数值。</p>
+    <h3>调整视角和施力</h3>
+    <p>拖动画布平移，滚轮或双指缩放。双击天体跟随它，用准星恢复自动取景。选择「吸引」或「排斥」后按住空白处施力，松手停止。</p>
+    <h3>回放和分支</h3>
+    <p>空格播放或暂停，左右键逐帧，R 重置。拖动时间轴回看最近 60 个模拟时间单位。在过去修改参数会从那里重新演化，可撤销最近一次修改。保存或分享记录当前天体状态，便于以后从这一刻继续。</p>
+    <h3>读图与模型</h3>
+    <p>长度 u、时间 T 和质量均为模拟单位。使用牛顿引力和自适应子步长的四阶龙格–库塔积分。距离小于 0.003 u 时对引力作线性平滑。图上的圆点只标记天体，弹开和合并的碰撞半径随质量的立方根变化。</p>
+    <p>能量偏差从最近一次编辑或合并后计算。经典轨道对初值敏感，长时间模拟会有数值误差。蝴蝶和阴阳初值参考<a href="https://arxiv.org/abs/1303.0181" target="_blank"
+        rel="noopener">Šuvakov 与 Dmitrašinović 的论文表一</a>，再进行数值校准。</p>
+  </dialog>
+  <dialog id="files">
+    <h2>实验记录</h2>
+    <p>在这台设备保存当前状态，或复制链接让别人从这一刻开始。回放历史只在当前页面保留。</p>
+    <div class="actions"><button id="save" class="solid">保存到本机</button><button id="share">复制实验链接</button></div>
+    <input id="url" readonly aria-label="实验链接" hidden>
+    <div id="records"></div>
+    <p id="file-status" role="status"></p>
+  </dialog>
+  <dialog id="output">
+    <h2>导出作品</h2>
+    <div class="config">
+      <label>文件格式<select id="format">
+          <option>PNG</option>
+          <option>SVG</option>
+          <option>GIF</option>
+          <option>WebM</option>
+        </select></label>
+      <label>绘制内容<select id="content">
+          <option value="plate">实验图纸</option>
+          <option value="art">纯轨迹</option>
+        </select></label>
+    </div>
+    <p id="format-note"></p>
+    <button id="download" class="solid">下载作品</button>
+    <p id="progress" role="status"></p>
+  </dialog>
+  <div id="message" role="status" hidden></div>
+</body>
+
+</html>

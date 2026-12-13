@@ -182,7 +182,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 34%;
+  object-position: 32% 34%;
   clip-path: polygon(40.5% 0, 100% 0, 100% 100%, 8.5% 100%);
 }
 .profile-print .profile-cover { opacity: 0; object-position: 41% center; }
@@ -351,6 +351,7 @@
 }
 
 @media (min-width: 761px) and (max-width: 1080px) {
+  .profile-print img { object-position: 41% 34%; }
   .profile-panel h3 { font-size: 10vw; }
   .profile-panel p { font-size: .94em; }
   .profile-panel .lead { font-size: 1.07em; }
@@ -372,21 +373,30 @@
 }
 @media (max-width: 760px) {
   .edition-section { --column: calc(100% - 2 * var(--edge)); --block: 2.65rem; }
-  .about-spread { grid-template-columns: minmax(0,1fr); min-height: 0; padding-bottom: 1.5em; }
+  .leaf-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.4em 2em;
+  }
+  .about-spread { display: contents; }
+  .about-spread > * { width: var(--column); margin-inline: auto; }
+  .about-spread .section-heading { margin-bottom: 1em; }
+  .profile-copy { grid-row: 3; margin-top: .6em; }
   .profile-panel h3 { font-size: clamp(4.5rem, 21vw, 7rem); }
   .profile-panel p { max-width: none; }
   .profile-panel .lead { font-size: clamp(1rem, 4.45vw, 1.35rem); letter-spacing: -.025em; }
   .profile-refs { margin-top: .75em; }
   .profile-print {
+    grid-row: 2;
     position: relative;
     inset: auto;
-    height: min(63vw, 296px);
+    height: min(100vw, 440px);
     background: var(--carbon);
-    clip-path: polygon(0 21%, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
   }
-  .profile-print img { clip-path: none; object-position: 50% 33%; }
-  .profile-print::before { clip-path: polygon(0 21%, 100% 0, 100% 4%, 0 25%); }
-  .profile-print::after { clip-path: polygon(0 26.5%, 48% 16.3%, 0 31%); }
+  .profile-print img { clip-path: none; object-position: 48% 34%; }
+  .profile-print::before { clip-path: polygon(0 97%, 100% 83%, 100% 86%, 0 100%); }
+  .profile-print::after { clip-path: polygon(0 92%, 58% 88%, 0 96%); }
   .practices { grid-template-columns: minmax(0,1fr); }
   .practices article {
     grid-template-columns: 1fr 29%;
