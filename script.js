@@ -110,7 +110,9 @@
     if (index >= 0) {
       activateTab(index);
       // Keep the heading and switch visible when the browser aligns the initial URL fragment.
-      panels[index].style.scrollMarginTop = profileCopy.offsetTop + 'px';
+      const panel = panels[index];
+      const inset = panel.getBoundingClientRect().top - about.getBoundingClientRect().top;
+      panel.style.scrollMarginTop = inset + 'px';
       about.scrollIntoView();
     } else if (target === about) {
       activateTab(0);
